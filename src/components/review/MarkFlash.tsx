@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { LABEL_COLOR } from '@/components/ui/Marks'
 import type { UserMark } from '@/lib/contract'
 import { useT, type Translate } from '@/lib/i18n'
-import { useReviewStore, type MarkFlash as Flash } from '@/store/review-store'
+import { useReviewStore } from '@/store/review-store'
 
 const SHOWN_MS = 800
 
@@ -63,20 +63,25 @@ function content(t: Translate, patch: Partial<UserMark>): ReactNode {
  * Brief confirmation when one photo is marked ("Gardée", "★★★", "Étiquette
  * rouge"…). Shown at the bottom of the window, centred on the same line as
  * the toasts ("Modification annulée"; `ToastProvider` in main.tsx), never over
- * the photo: culling goes straight on to the next one. Marks of a multi-selection
- * get a toast instead (review store).
+ * the photo: culling goes straight on to the next one. Undo takes it down at
+ * once. Marks of a multi-selection get a toast instead (review store).
  */
 export function MarkFlash() {
   const t = useT()
   const flash = useReviewStore((s) => s.flash)
   const reduce = useReducedMotion()
-  const [shown, setShown] = useState<Flash | null>(null)
+  const [shown, setShown] = useState<Partial<UserMark> | null>(null)
+  // Taken down by an undo: no fade, the "undone" toast takes over.
+  const [instant, setInstant] = useState(false)
   // Only the marks made while this view is up, not the last one when it mounts.
   const mountSeq = useRef(flash?.seq ?? 0)
 
   useEffect(() => {
     if (!flash || flash.seq <= mountSeq.current) return
-    setShown(flash)
+    // An undo (patch null) takes the confirmation down at once.
+    setInstant(!flash.patch)
+    setShown(flash.patch)
+    if (!flash.patch) return
     const timer = window.setTimeout(() => setShown(null), SHOWN_MS)
     return () => window.clearTimeout(timer)
   }, [flash])
@@ -84,17 +89,19 @@ export function MarkFlash() {
   // Portalled: fixed to the window, whatever transforms the loupe's ancestors use.
   return createPortal(
     <div role="status" className="pointer-events-none fixed inset-x-0 bottom-9 z-50 flex justify-center">
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} custom={instant}>
         {shown && (
           <motion.div
             key="flash"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.28, ease: 'easeOut' } }}
+            custom={instant}
+            variants={{ gone: (now: boolean) => ({ opacity: 0, transition: { duration: reduce || now ? 0 : 0.28, ease: 'easeOut' } }) }}
+            exit="gone"
             transition={reduce ? { duration: 0 } : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="flex h-11 items-center gap-2 rounded-2xl bg-black/65 px-4 text-[14px] font-semibold text-white shadow-lg shadow-black/25 backdrop-blur-md"
           >
-            {content(t, shown.patch)}
+            {content(t, shown)}
           </motion.div>
         )}
       </AnimatePresence>
