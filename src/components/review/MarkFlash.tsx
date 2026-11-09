@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, FlagOff, Star, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { LABEL_COLOR } from '@/components/ui/Marks'
 import type { UserMark } from '@/lib/contract'
 import { useT, type Translate } from '@/lib/i18n'
@@ -59,9 +60,11 @@ function content(t: Translate, patch: Partial<UserMark>): ReactNode {
 }
 
 /**
- * Brief confirmation centred over the photos when one photo is marked ("Gardée",
- * "★★★", "Étiquette rouge"…), like Lightroom. Marks of a multi-selection get a
- * toast instead (review store).
+ * Brief confirmation when one photo is marked ("Gardée", "★★★", "Étiquette
+ * rouge"…). Shown at the bottom of the window, centred on the same line as
+ * the toasts ("Modification annulée"; `ToastProvider` in main.tsx), never over
+ * the photo: culling goes straight on to the next one. Marks of a multi-selection
+ * get a toast instead (review store).
  */
 export function MarkFlash() {
   const t = useT()
@@ -78,14 +81,15 @@ export function MarkFlash() {
     return () => window.clearTimeout(timer)
   }, [flash])
 
-  return (
-    <div role="status" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+  // Portalled: fixed to the window, whatever transforms the loupe's ancestors use.
+  return createPortal(
+    <div role="status" className="pointer-events-none fixed inset-x-0 bottom-9 z-50 flex justify-center">
       <AnimatePresence initial={false}>
         {shown && (
           <motion.div
             key="flash"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.28, ease: 'easeOut' } }}
             transition={reduce ? { duration: 0 } : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="flex h-11 items-center gap-2 rounded-2xl bg-black/65 px-4 text-[14px] font-semibold text-white shadow-lg shadow-black/25 backdrop-blur-md"
@@ -94,6 +98,7 @@ export function MarkFlash() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </div>,
+    document.body,
   )
 }
