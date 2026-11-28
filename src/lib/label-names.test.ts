@@ -33,6 +33,8 @@ describe('label names', () => {
     expect(labelNamesSample('de')).toBe('Rot, Gelb, Grün…')
     expect(labelName('purple', 'it')).toBe('Viola')
     expect(labelName('none', 'en')).toBeNull()
+    expect(labelNamesSample('ru')).toBe('Красный, Желтый, Зеленый…')
+    expect(labelName('blue', 'ru')).toBe('Синий')
   })
 
   it('follows the app language until the photographer picks one', () => {

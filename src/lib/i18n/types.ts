@@ -1,7 +1,6 @@
 /**
  * Plural message, chosen with `Intl.PluralRules` from the `count` variable.
- * `few` and `many` are the extra forms some languages need (Polish: 2–4 and
- * 5+ photos); a missing form falls back to `other`.
+ * `few` and `many` are the extra forms some languages need (Polish and Russian); a missing form falls back to `other`.
  */
 export interface Plural {
   zero?: string

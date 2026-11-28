@@ -59,7 +59,9 @@ function digitOf(e: KeyInput): number | null {
  */
 export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutAction | null {
   const mod = e.metaKey || e.ctrlKey
-  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+  // Keep the advertised Lightroom keys usable on a Cyrillic keyboard.
+  const latinKey = /^[а-яё]$/i.test(e.key) ? /^Key([A-Z])$/.exec(e.code)?.[1] : undefined
+  const key = latinKey?.toLowerCase() ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
 
   if (mod && !e.altKey) {
     if (key === 'a') return { type: 'selectAll' }

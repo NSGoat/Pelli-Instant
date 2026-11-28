@@ -81,7 +81,7 @@ code), `mockCount=5000` (size of the shoot), `mockModels=missing`,
 `mockPack=ready` (`paused`, `failed`, `checkFailed`, `update`; absent by default), `mockDisk=low`
 (not enough space for the Maximum pack),
 `mockUpdate=available` (`offline`, `disabled`), `mockLang=en` (`fr`, `es`,
-`de`, `it`, `pt`, `nl`, `pl`, `sv`), `mockTheme=light` (`dark`, `system`),
+`de`, `it`, `pt`, `nl`, `pl`, `sv`, `zh`, `ru`), `mockTheme=light` (`dark`, `system`),
 `mockSpeed=4` (a faster analysis). They are all read in
 `src/lib/api/mock/index.ts`. Licence keys typed in the mock: one starting
 with 0 is `invalidKey`, 1 `otherDevice`, 2 `revoked`; any other well-formed
@@ -229,17 +229,22 @@ builds there.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org):
   `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, with the crate or area as
   scope when it helps (`fix(decode): …`). Say why, not only what.
-- **Interface strings** live in all 9 files of `src/lib/i18n/locales`
+- **Interface strings** live in all the catalogues of `src/lib/i18n/locales`
   (`fr.ts` is the reference: the types come from it); a test fails if a key
   or a `{placeholder}` is missing from one of them. Plurals take `one` and
-  `other`, plus `few` and `many` where the language needs them (Polish). A
+  `other`, plus `few` and `many` where the language needs them (Polish and Russian). A
   new language is a new file there, plus `CATALOGUES`, `LANGUAGES`,
   `LANGUAGE_NAMES` and `LOCALES` in `src/lib/i18n/index.ts`, `Language` in
   `src/lib/contract.ts`, `LANGUAGES` in `crates/cull-engine/src/settings.rs`,
   the installer languages (`bundle.windows.nsis.languages` in
   `src-tauri/tauri.conf.json`), and its voice and lines in
-  `scripts/voice/narration.json` (then `pnpm voices <language>`). If
-  photographers search in it, add its words to the glossary of
+  `scripts/voice/narration.json` (then `pnpm voices <language>` for ElevenLabs
+  voices). The Russian clips are recorded locally with Piper 1.5.0 and
+  [Dmitri Medium](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/dmitri/medium).
+  Feed each line to `piper -m ru_RU-dmitri-medium.onnx -f step.wav`, then
+  encode with `ffmpeg -i step.wav -af loudnorm=I=-17:TP=-1.5:LRA=7 -ar 44100 -b:a 64k step.mp3`.
+  Keep the MP3 files and their manifest entries together. If photographers
+  search in the new language, add its words to the glossary of
   `crates/cull-engine/src/query.rs`.
 - **The interface and the engine** share one contract,
   `src/lib/contract.ts`. A new command goes in `COMMANDS` there, in

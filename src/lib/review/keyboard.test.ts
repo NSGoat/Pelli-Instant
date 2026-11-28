@@ -17,6 +17,14 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut(key('9'), 'grid')).toEqual({ type: 'label', label: 'blue' })
   })
 
+  it('keeps Lightroom shortcuts on a Russian keyboard', () => {
+    expect(resolveShortcut(key('з', { code: 'KeyP' }), 'grid')).toEqual({ type: 'flag', flag: 'pick' })
+    expect(resolveShortcut(key('ч', { code: 'KeyX' }), 'loupe')).toEqual({ type: 'flag', flag: 'reject' })
+    expect(resolveShortcut(key('Г', { code: 'KeyU', shiftKey: true }), 'grid')).toEqual({ type: 'flag', flag: 'none' })
+    expect(resolveShortcut(key('у', { code: 'KeyE', ctrlKey: true }), 'grid')).toEqual({ type: 'export' })
+    expect(resolveShortcut(key('с', { code: 'KeyC' }), 'compare')).toEqual({ type: 'escape' })
+  })
+
   it('reads digits from the physical row on AZERTY keyboards', () => {
     // AZERTY: the "1" key without Shift produces "&".
     expect(resolveShortcut({ ...key('&'), code: 'Digit1' }, 'grid')).toEqual({ type: 'rating', rating: 1 })

@@ -30,6 +30,8 @@ The number at the end of each original's name is its Pexels photo id: `https://w
 
 ## Voice-over
 
-The welcome tour's voice-over (`voice/<language>/<step>.mp3`) was generated with [ElevenLabs](https://elevenlabs.io) (model Eleven v4) on a paid plan, which allows commercial use of the output. The voices come from the ElevenLabs voice library: Hope (English), Victoria (French), Cristina (Spanish), Carla Blum (German), Tiziana (Italian), Carla (Portuguese), Ruth (Dutch), Marta (Polish) and Malin (Swedish).
+The English, French, Spanish, German, Italian, Portuguese, Dutch, Polish and Swedish clips were generated with [ElevenLabs](https://elevenlabs.io) (model Eleven v4) on a paid plan, which allows commercial use of the output. The voices come from the ElevenLabs voice library: Hope (English), Victoria (French), Cristina (Spanish), Carla Blum (German), Tiziana (Italian), Carla (Portuguese), Ruth (Dutch), Marta (Polish) and Malin (Swedish).
 
-The lines are in `scripts/voice/narration.json`; `pnpm voices` (with `ELEVENLABS_API_KEY` set) generates again the lines that changed.
+The Russian clips were generated offline with [Piper 1.5.0](https://github.com/OHF-Voice/piper1-gpl) and [Dmitri Medium](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/dmitri/medium/MODEL_CARD), whose Russian training dataset is CC0. The app bundles the MP3 clips.
+
+The lines are in `scripts/voice/narration.json`. For the ElevenLabs voices, `pnpm voices` regenerates changed lines when `ELEVENLABS_API_KEY` is set.

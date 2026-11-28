@@ -128,7 +128,7 @@ export function useWorkspaceKeyboard(): void {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing) return
       const app = useAppStore.getState()
-      if ((e.metaKey || e.ctrlKey) && e.key === ',') {
+      if ((e.metaKey || e.ctrlKey) && (e.key === ',' || (e.code === 'Comma' && /^[бБ]$/.test(e.key)))) {
         e.preventDefault()
         app.openDialog('settings')
         return

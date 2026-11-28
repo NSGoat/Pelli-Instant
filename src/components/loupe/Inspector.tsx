@@ -6,7 +6,7 @@ import { DecisionDot, DECISION_ICON, DECISION_TEXT } from '@/components/ui/Decis
 import { ReasonIcon } from '@/components/ui/ReasonIcon'
 import type { FaceView, PhotoView, ScoreBreakdown } from '@/lib/contract'
 import { cn } from '@/lib/cn'
-import { formatAperture, formatBytes, formatCaptureDate, formatFocal, formatNumber, formatPercent } from '@/lib/format'
+import { formatAperture, formatBytes, formatCaptureDate, formatFocal, formatNumber, formatPercent, formatShutter } from '@/lib/format'
 import { useT } from '@/lib/i18n'
 import { effectiveSort, groupOrder } from '@/lib/review/view'
 import { useReviewStore } from '@/store/review-store'
@@ -170,7 +170,7 @@ export function Inspector({ photo, previewUrl, onFocusFace, onHoverFace }: { pho
           <Field label={t('inspector.camera')} value={photo.exif.camera} />
           <Field label={t('inspector.lens')} value={photo.exif.lens} />
           <Field label={t('inspector.iso')} value={photo.exif.iso !== null ? formatNumber(photo.exif.iso) : null} />
-          <Field label={t('inspector.shutter')} value={photo.exif.shutter ? `${photo.exif.shutter} s` : null} />
+          <Field label={t('inspector.shutter')} value={formatShutter(photo.exif.shutter)} />
           <Field label={t('inspector.aperture')} value={formatAperture(photo.exif.aperture)} />
           <Field label={t('inspector.focal')} value={formatFocal(photo.exif.focalLength)} />
           <div className="col-span-2">

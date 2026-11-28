@@ -181,8 +181,17 @@ export function formatAperture(value: number | null, language?: Language): strin
   return value === null ? null : `ƒ/${formatNumber(value, language, { maximumFractionDigits: 1 })}`
 }
 
+/** The engine provides a fraction ("1/250") or a number of seconds with a quote ("0.5""). */
+export function formatShutter(value: string | null, language?: Language): string | null {
+  if (!value) return null
+  if (lang(language) !== 'ru') return `${value} s`
+  return `${value.replace(/"$/, '').replace('.', ',')} с`
+}
+
 export function formatFocal(value: number | null, language?: Language): string | null {
-  return value === null ? null : `${formatNumber(value, language, { maximumFractionDigits: 0 })} mm`
+  if (value === null) return null
+  const unit = lang(language) === 'ru' ? ' мм' : ' mm'
+  return `${formatNumber(value, language, { maximumFractionDigits: 0 })}${unit}`
 }
 
 /** Middle-ellipsis for long paths: "/Users/camille/…/Mariage Léa & Thomas". */

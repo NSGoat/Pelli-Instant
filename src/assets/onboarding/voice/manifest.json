@@ -239,6 +239,36 @@
     "voice": "Carla",
     "bytes": 69006
   },
+  "ru/export": {
+    "hash": "31dedd5a359e63b8",
+    "voice": "Piper Dmitri",
+    "bytes": 44973
+  },
+  "ru/eye": {
+    "hash": "8965058bf1184bee",
+    "voice": "Piper Dmitri",
+    "bytes": 47481
+  },
+  "ru/keys": {
+    "hash": "80b75880f07d0530",
+    "voice": "Piper Dmitri",
+    "bytes": 55422
+  },
+  "ru/precision": {
+    "hash": "e3c25d78d38c43d8",
+    "voice": "Piper Dmitri",
+    "bytes": 69215
+  },
+  "ru/ready": {
+    "hash": "1716698750051a11",
+    "voice": "Piper Dmitri",
+    "bytes": 29509
+  },
+  "ru/welcome": {
+    "hash": "df7a60c309735f01",
+    "voice": "Piper Dmitri",
+    "bytes": 55004
+  },
   "sv/export": {
     "hash": "7ab4de223c416bc0",
     "voice": "Malin",

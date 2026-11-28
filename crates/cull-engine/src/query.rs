@@ -3,7 +3,7 @@
 //! The CLIP text tower only understands English, while photographers type
 //! "mariée bouquet" or "erster Tanz". A compact built-in glossary of the
 //! vocabulary of weddings, events and portraits (French, Spanish, German,
-//! Italian), with colours, clothing and places, translates the known words
+//! Italian, Russian), with colours, clothing and places, translates the known words
 //! and phrases; unknown words (names, English terms) pass through unchanged.
 //! Matching ignores case and accents. Colours are also matched inflected
 //! ("bleues", "rotes") and placed before their noun, as CLIP reads them best:
@@ -54,6 +54,51 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("abito da sposa", "wedding dress"),
     ("occhiali da sole", "sunglasses"),
     ("tramonto", "sunset"),
+    // ---- Russian --------------------------------------------------------
+    ("букет невесты", "bridal bouquet"),
+    ("первый танец", "first dance"),
+    ("первый танец молодожёнов", "first dance"),
+    ("первый танец молодоженов", "first dance"),
+    ("семья на закате", "family at sunset"),
+    ("обмен кольцами", "exchange of wedding rings"),
+    ("обручальные кольца", "wedding rings"),
+    ("свадебное платье", "wedding dress"),
+    ("белое платье", "white dress"),
+    ("синее платье", "blue dress"),
+    ("голубое платье", "light blue dress"),
+    ("красное платье", "red dress"),
+    ("чёрное платье", "black dress"),
+    ("черное платье", "black dress"),
+    ("свадебный торт", "wedding cake"),
+    ("групповой портрет", "group portrait"),
+    ("групповое фото", "group photo"),
+    ("групповой снимок", "group photo"),
+    ("чёрно-белое фото", "black and white"),
+    ("черно-белое фото", "black and white"),
+    ("жених и невеста", "bride and groom"),
+    ("невеста с букетом", "bride holding flowers"),
+    ("невеста", "bride"),
+    ("жених", "groom"),
+    ("молодожёны", "bride and groom"),
+    ("молодожены", "bride and groom"),
+    ("семья", "family"),
+    ("дети", "children"),
+    ("гости", "guests"),
+    ("собака", "dog"),
+    ("церемония", "ceremony"),
+    ("сборы", "getting ready"),
+    ("фуршет", "cocktail reception"),
+    ("букет", "bouquet of flowers"),
+    ("цветы", "flowers"),
+    ("платье", "dress"),
+    ("портрет", "portrait"),
+    ("поцелуй", "kiss"),
+    ("улыбка", "smiling"),
+    ("закат", "sunset"),
+    ("рассвет", "sunrise"),
+    ("дождь", "rain"),
+    ("снег", "snow"),
+    ("пляж", "beach"),
     // ---- people ---------------------------------------------------------
     ("mariee", "bride"),
     ("marie", "groom"),
@@ -536,6 +581,15 @@ mod tests {
         assert_eq!(to_clip_prompt("erster Tanz"), "a photo of first dance");
         assert_eq!(to_clip_prompt("la novia con flores"), "a photo of bride, flowers");
         assert_eq!(to_clip_prompt("coucher de soleil sur la plage"), "a photo of sunset, beach");
+    }
+
+    #[test]
+    fn translates_russian_search_examples() {
+        assert_eq!(to_clip_prompt("«Букет невесты»"), "a photo of bridal bouquet");
+        assert_eq!(to_clip_prompt("Первый танец молодожёнов"), "a photo of first dance");
+        assert_eq!(to_clip_prompt("семья на закате"), "a photo of family at sunset");
+        assert_eq!(to_clip_prompt("белое платье"), "a photo of white dress");
+        assert_eq!(to_clip_prompt("синее платье"), "a photo of blue dress");
     }
 
     #[test]

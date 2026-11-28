@@ -76,7 +76,7 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | **Reprendre là où vous en étiez** | Vos projets restent sur l'écran d'accueil. Rouvrir un dossier n'analyse que les photos nouvelles ou modifiées. |
 | **Vos statistiques** | *Statistiques*, sur l'écran d'accueil : les photos triées et les séances, depuis quand. Avec Plus, le détail sur toutes vos séances (voir plus bas). Calculées sur votre ordinateur à partir de sa propre bibliothèque, jamais envoyées. |
 | **Un démarrage guidé** | Une courte présentation au premier lancement, avec une voix que vous pouvez couper : comment il juge une photo, les raccourcis, les exports et la précision. À revoir depuis *Réglages → À propos*. |
-| **Pensé pour juger des photos** | Une interface sombre et neutre, comme Lightroom, pour juger les couleurs sur un fond neutre. En 9 langues. |
+| **Pensé pour juger des photos** | Une interface sombre et neutre, comme Lightroom, pour juger les couleurs sur un fond neutre. En 11 langues. |
 
 ### Clavier
 

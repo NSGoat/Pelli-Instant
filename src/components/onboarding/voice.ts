@@ -3,7 +3,7 @@ import type { Language } from '@/lib/contract'
 
 /*
  * Voice-over of the welcome tour: one line per step and language, made with
- * ElevenLabs (scripts/generate-voices.mjs) and shipped with the app. Only
+ * ElevenLabs or Piper (docs/contributing.md) and shipped with the app. Only
  * the clips of the language in use are loaded.
  */
 const CLIPS = import.meta.glob('../../assets/onboarding/voice/*/*.mp3', { query: '?url', import: 'default' }) as Record<string, () => Promise<string>>

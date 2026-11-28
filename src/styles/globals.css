@@ -14,6 +14,10 @@
   font-display: swap;
 }
 
+:root:lang(ru) {
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+}
+
 @theme {
   --font-sans: 'Cabinet Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', monospace;

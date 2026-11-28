@@ -76,7 +76,7 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | **Picks up where you left off** | Your projects stay on the home screen. Opening a folder again only analyses new or changed photos. |
 | **Your statistics** | *Statistics*, on the home screen: the photos sorted and the shoots, since when. With Plus, the details across all your shoots (see below). Computed on your computer from its own library, never sent. |
 | **A guided start** | A short tour on first launch, with a voice-over you can mute: how it judges a photo, the keys, the exports and the precision. Replay it from *Settings → About*. |
-| **Made for judging photos** | A dark, neutral interface, like Lightroom, so you judge colours on a neutral surround. In 9 languages. |
+| **Made for judging photos** | A dark, neutral interface, like Lightroom, so you judge colours on a neutral surround. In 11 languages. |
 
 ### Keyboard
 

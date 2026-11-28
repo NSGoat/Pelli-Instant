@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CATALOGUES, detectLanguage, LANGUAGES, translate } from './index'
+import { formatAperture, formatFocal, formatShutter } from '../format'
+import { CATALOGUES, detectLanguage, LANGUAGES, localeOf, translate } from './index'
 import type { MessageTree } from './types'
 
 function leaves(tree: MessageTree, prefix = ''): Map<string, string> {
@@ -7,12 +9,14 @@ function leaves(tree: MessageTree, prefix = ''): Map<string, string> {
   for (const [key, value] of Object.entries(tree)) {
     const path = prefix ? `${prefix}.${key}` : key
     if (typeof value === 'string') out.set(path, value)
-    else if ('other' in value && typeof value.other === 'string') {
+    else if ('one' in value && 'other' in value && typeof value.other === 'string') {
       for (const [form, text] of Object.entries(value)) out.set(`${path}#${form}`, String(text))
     } else for (const [k, v] of leaves(value as MessageTree, path)) out.set(k, v)
   }
   return out
 }
+
+const messagePaths = (messages: Map<string, string>) => [...new Set([...messages.keys()].map((key) => key.split('#')[0]))].sort()
 
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
@@ -21,6 +25,7 @@ describe('i18n', () => {
 
   it.each(LANGUAGES)('%s has every message, none empty, with the same placeholders', (language) => {
     const messages = leaves(CATALOGUES[language] as unknown as MessageTree)
+    expect(messagePaths(messages)).toEqual(messagePaths(reference))
     for (const [key, text] of reference) {
       const base = key.split('#')[0]
       const translated = messages.get(key) ?? messages.get(`${base}#other`)
@@ -30,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -55,8 +60,50 @@ describe('i18n', () => {
     expect(photos(22)).toBe('22 zdjęcia')
   })
 
+  it('provides every Russian plural form and keeps its interpolation variables', () => {
+    const russian = leaves(CATALOGUES.ru as unknown as MessageTree)
+    const plurals = messagePaths(new Map([...reference].filter(([key]) => key.endsWith('#other'))))
+    for (const path of plurals) {
+      const other = placeholders(reference.get(`${path}#other`)!)
+      const singular = placeholders(reference.get(`${path}#one`)!)
+      for (const form of ['one', 'few', 'many', 'other']) {
+        const key = `${path}#${form}`
+        const text = russian.get(key)
+        expect(text, key).toBeTruthy()
+        expect(placeholders(text!), key).toEqual(form === 'one' ? [...new Set([...singular, ...other])].sort() : other)
+      }
+    }
+  })
+
+  it('formats Russian counts, including teens, compounds and fractions', () => {
+    const projects = (count: number) => translate('ru', 'home.allCount', { count })
+    expect([0, 1, 2, 5, 11, 12, 14, 21, 24, 25, 1.5, 1284].map(projects)).toEqual([
+      '0 проектов', '1 проект', '2 проекта', '5 проектов', '11 проектов', '12 проектов', '14 проектов',
+      '21 проект', '24 проекта', '25 проектов', '1,5 проекта', '1 284 проекта',
+    ])
+    expect(translate('ru', 'marks.stars', { count: 0 })).toBe('Без звёзд')
+    expect(translate('ru', 'export.cards.copy', { count: 21 })).toBe('Скопировать 21 отобранный кадр')
+    expect(localeOf('ru')).toBe('ru-RU')
+  })
+
+  it('formats Russian EXIF units and decimals', () => {
+    expect(formatAperture(2.8, 'ru')).toBe('ƒ/2,8')
+    expect(formatShutter('1/250', 'ru')).toBe('1/250 с')
+    expect(formatShutter('0.5"', 'ru')).toBe('0,5 с')
+    expect(formatFocal(105, 'ru')).toBe('105 мм')
+    expect(formatShutter('1/250', 'en')).toBe('1/250 s')
+  })
+
+  it('lists the same languages in the interface and the persisted engine settings', () => {
+    const rust = readFileSync(new URL('../../../crates/cull-engine/src/settings.rs', import.meta.url), 'utf8')
+    const languages = rust.match(/const LANGUAGES: .*?= &\[([^\]]+)\]/)?.[1]
+    expect([...languages!.matchAll(/"(\w+)"/g)].map((match) => match[1])).toEqual(LANGUAGES)
+  })
+
   it('picks the computer language the app speaks, else English', () => {
     expect(detectLanguage(['pl-PL', 'en-US'])).toBe('pl')
+    expect(detectLanguage(['ru-RU', 'en-US'])).toBe('ru')
+    expect(detectLanguage(['ru_RU'])).toBe('ru')
     expect(detectLanguage(['pt-BR'])).toBe('pt')
     expect(detectLanguage(['ja-JP', 'sv-SE'])).toBe('sv')
     expect(detectLanguage(['zh-CN', 'en-US'])).toBe('zh')

@@ -8,7 +8,7 @@ import type { FinalDecision, ProjectSummary } from '@/lib/contract'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { formatNumber, formatRelative } from '@/lib/format'
-import { useT } from '@/lib/i18n'
+import { useLanguage, useT } from '@/lib/i18n'
 import { isMac } from '@/lib/platform'
 import { useAppStore } from '@/store/app-store'
 
@@ -46,6 +46,7 @@ export const ProjectCard = memo(function ProjectCard({
   fluid?: boolean
 }) {
   const t = useT()
+  const wrapMetadata = useLanguage() === 'ru'
   const openProject = useAppStore((s) => s.openProject)
   const removeProject = useAppStore((s) => s.removeProject)
   const [confirm, setConfirm] = useState(false)
@@ -94,8 +95,9 @@ export const ProjectCard = memo(function ProjectCard({
       <div className="px-3 pb-3 pt-1.5 text-left">
         <h3 className="truncate text-[13px] font-semibold text-white">{project.name}</h3>
         <div className="mt-1 flex items-center justify-between gap-2">
-          <span className="truncate text-[11px] text-white/40">
-            {t('common.photos', { count: project.photoCount })} · {formatRelative(project.lastOpenedAt)}
+          <span className={cn('min-w-0 text-[11px] text-white/40', !wrapMetadata && 'truncate')}>
+            {t('common.photos', { count: project.photoCount })}{' '}
+            <span className={wrapMetadata ? 'inline-block' : undefined}>· {formatRelative(project.lastOpenedAt)}</span>
           </span>
           {analyzed ? (
             <span className="flex shrink-0 items-center gap-2">

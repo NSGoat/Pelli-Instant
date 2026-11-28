@@ -3,26 +3,26 @@ import type { MockRecord } from './shoot'
 
 /**
  * Fake CLIP text search: keyword matching on per-photo tags with synonyms in
- * the five app languages, scored like a cosine similarity (≈ 0.15 … 0.35).
+ * several app languages, scored like a cosine similarity (≈ 0.15 … 0.35).
  */
 
 const SYNONYMS: Record<string, string[]> = {
-  mariee: ['bride', 'novia', 'braut', 'sposa', 'mariees'],
-  marie: ['groom', 'novio', 'brautigam', 'sposo'],
+  mariee: ['bride', 'novia', 'braut', 'sposa', 'mariees', 'невеста'],
+  marie: ['groom', 'novio', 'brautigam', 'sposo', 'жених'],
   maries: ['couple', 'newlyweds', 'novios', 'brautpaar', 'sposi', 'pareja', 'coppia', 'paar'],
-  bouquet: ['ramo', 'brautstrauss', 'strauss', 'mazzo'],
+  bouquet: ['ramo', 'brautstrauss', 'strauss', 'mazzo', 'букет', 'букет невесты'],
   fleurs: ['flowers', 'flores', 'blumen', 'fiori', 'fleur', 'flower'],
   alliances: ['rings', 'ring', 'anillos', 'ringe', 'anelli', 'bagues', 'alliance'],
   gateau: ['cake', 'tarta', 'pastel', 'torte', 'kuchen', 'torta'],
-  danse: ['dance', 'dancing', 'baile', 'tanz', 'ballo', 'danser'],
+  danse: ['dance', 'dancing', 'baile', 'tanz', 'ballo', 'danser', 'первый танец', 'танец'],
   soiree: ['party', 'fiesta', 'feier', 'festa', 'fete'],
   ceremonie: ['ceremony', 'ceremonia', 'zeremonie', 'trauung', 'cerimonia'],
-  'coucher de soleil': ['sunset', 'atardecer', 'sonnenuntergang', 'tramonto', 'golden hour'],
+  'coucher de soleil': ['sunset', 'atardecer', 'sonnenuntergang', 'tramonto', 'golden hour', 'закат', 'семья на закате'],
   champagne: ['champan', 'sekt', 'prosecco', 'toast', 'brindis'],
   enfant: ['child', 'kid', 'kids', 'children', 'nino', 'kind', 'bambino', 'enfants'],
-  groupe: ['group', 'grupo', 'gruppe', 'gruppo', 'famille', 'family', 'familia', 'familie', 'famiglia'],
+  groupe: ['group', 'grupo', 'gruppe', 'gruppo', 'famille', 'family', 'familia', 'familie', 'famiglia', 'семья', 'групповое фото'],
   diner: ['dinner', 'cena', 'abendessen', 'repas', 'meal'],
-  robe: ['dress', 'gown', 'vestido', 'kleid', 'abito'],
+  robe: ['dress', 'gown', 'vestido', 'kleid', 'abito', 'платье', 'белое платье', 'синее платье'],
   costume: ['suit', 'traje', 'anzug', 'abito'],
   sourire: ['smile', 'smiling', 'sonrisa', 'lacheln', 'sorriso', 'rires', 'laugh', 'laughing'],
   portrait: ['retrato', 'portrat', 'ritratto'],
@@ -39,7 +39,7 @@ export function normalise(text: string): string {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/[^a-zа-я0-9 ]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
