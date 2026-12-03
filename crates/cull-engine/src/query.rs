@@ -3,8 +3,8 @@
 //! The CLIP text tower only understands English, while photographers type
 //! "mariée bouquet" or "erster Tanz". A compact built-in glossary of the
 //! vocabulary of weddings, events and portraits (French, Spanish, German,
-//! Italian, Russian), with colours, clothing and places, translates the known words
-//! and phrases; unknown words (names, English terms) pass through unchanged.
+//! Italian, Simplified Chinese, Russian), with colours, clothing and places,
+//! translates the known words and phrases; unknown words (names, English terms) pass through unchanged.
 //! Matching ignores case and accents. Colours are also matched inflected
 //! ("bleues", "rotes") and placed before their noun, as CLIP reads them best:
 //! "haut rouge" and "rotes Kleid" become "red top" and "red dress".
@@ -54,6 +54,141 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("abito da sposa", "wedding dress"),
     ("occhiali da sole", "sunglasses"),
     ("tramonto", "sunset"),
+    // Simplified Chinese is commonly typed without spaces, so frequent
+    // compounds live beside their individual words.
+    ("第一支舞", "first dance"),
+    ("婚礼蛋糕", "wedding cake"),
+    ("交换戒指", "exchange of wedding rings"),
+    ("交换婚戒", "exchange of wedding rings"),
+    ("集体照", "group photo"),
+    ("合影", "group photo"),
+    ("情侣肖像", "couple portrait"),
+    ("情侣照", "couple portrait"),
+    ("黑白照片", "black and white photo"),
+    ("黑白", "black and white"),
+    ("抛手捧花", "bouquet toss"),
+    ("抛花球", "bouquet toss"),
+    ("新娘礼服", "wedding dress"),
+    ("婚纱", "wedding dress"),
+    ("领结", "bow tie"),
+    ("太阳镜", "sunglasses"),
+    ("日落", "sunset"),
+    ("夕阳", "sunset"),
+    ("日出", "sunrise"),
+    ("新娘手捧花", "bride holding a bouquet of flowers"),
+    ("红色连衣裙", "red dress"),
+    ("蓝色连衣裙", "blue dress"),
+    ("白色连衣裙", "white dress"),
+    // ---- Simplified Chinese: people ----------------------------------
+    ("新娘", "bride"),
+    ("新郎", "groom"),
+    ("新人", "bride and groom"),
+    ("情侣", "couple"),
+    ("儿童", "child"),
+    ("孩子", "child"),
+    ("婴儿", "baby"),
+    ("宝宝", "baby"),
+    ("家人", "family"),
+    ("家庭", "family"),
+    ("宾客", "guests"),
+    ("父亲", "father"),
+    ("母亲", "mother"),
+    ("父母", "parents"),
+    ("祖母", "grandmother"),
+    ("祖父", "grandfather"),
+    ("伴郎", "groomsman"),
+    ("伴娘", "bridesmaid"),
+    ("男人", "man"),
+    ("女人", "woman"),
+    ("女孩", "girl"),
+    ("男孩", "boy"),
+    ("朋友", "friends"),
+    ("狗", "dog"),
+    ("猫", "cat"),
+    // ---- Simplified Chinese: things and clothing ---------------------
+    ("手捧花", "bouquet of flowers"),
+    ("花束", "bouquet of flowers"),
+    ("鲜花", "flowers"),
+    ("婚戒", "wedding ring"),
+    ("戒指", "ring"),
+    ("蛋糕", "cake"),
+    ("香槟", "champagne"),
+    ("蜡烛", "candles"),
+    ("汽车", "car"),
+    ("化妆", "makeup"),
+    ("发型", "hairstyle"),
+    ("装饰", "decoration"),
+    ("连衣裙", "dress"),
+    ("裙子", "dress"),
+    ("头纱", "veil"),
+    ("西装", "suit"),
+    ("鞋", "shoes"),
+    ("上衣", "top"),
+    ("衬衫", "shirt"),
+    ("夹克", "jacket"),
+    ("外套", "coat"),
+    ("裤子", "trousers"),
+    ("帽子", "hat"),
+    ("领带", "tie"),
+    ("眼镜", "glasses"),
+    // ---- Simplified Chinese: colours ---------------------------------
+    ("红色", "red"),
+    ("蓝色", "blue"),
+    ("绿色", "green"),
+    ("黄色", "yellow"),
+    ("黑色", "black"),
+    ("白色", "white"),
+    ("粉色", "pink"),
+    ("紫色", "purple"),
+    ("橙色", "orange"),
+    ("灰色", "gray"),
+    ("棕色", "brown"),
+    ("金色", "gold"),
+    ("银色", "silver"),
+    ("米色", "beige"),
+    // ---- Simplified Chinese: places ----------------------------------
+    ("教堂", "church"),
+    ("海滩", "beach"),
+    ("沙滩", "beach"),
+    ("大海", "sea"),
+    ("山", "mountain"),
+    ("森林", "forest"),
+    ("花园", "garden"),
+    ("城堡", "castle"),
+    ("大厅", "hall"),
+    ("城市", "city"),
+    ("街道", "street"),
+    ("田野", "field"),
+    ("公园", "park"),
+    ("湖", "lake"),
+    ("河流", "river"),
+    ("舞台", "stage"),
+    ("餐厅", "restaurant"),
+    // ---- Simplified Chinese: moments, light and style ----------------
+    ("仪式", "ceremony"),
+    ("婚礼", "wedding"),
+    ("舞蹈", "dancing"),
+    ("跳舞", "dancing"),
+    ("亲吻", "kiss"),
+    ("接吻", "kiss"),
+    ("拥抱", "hug"),
+    ("微笑", "smiling"),
+    ("大笑", "laughing"),
+    ("哭泣", "crying"),
+    ("眼泪", "tears"),
+    ("演讲", "speech"),
+    ("致辞", "speech"),
+    ("敬酒", "toast"),
+    ("晚宴", "dinner"),
+    ("派对", "party"),
+    ("准备", "getting ready"),
+    ("肖像", "portrait"),
+    ("夜晚", "night"),
+    ("太阳", "sun"),
+    ("雨", "rain"),
+    ("雪", "snow"),
+    ("逆光", "backlit"),
+    ("剪影", "silhouette"),
     // ---- Russian --------------------------------------------------------
     ("букет невесты", "bridal bouquet"),
     ("первый танец", "first dance"),
@@ -433,11 +568,11 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("neve", "snow"),
 ];
 
-/// French/Spanish/German/Italian little words that carry no meaning for CLIP.
+/// Little words that carry no meaning for CLIP.
 const STOP_WORDS: &[&str] = &[
     "le", "la", "les", "l", "un", "une", "des", "de", "du", "d", "et", "avec", "sur", "dans", "en", "au", "aux", "el",
     "los", "las", "una", "y", "con", "del", "der", "die", "das", "ein", "eine", "und", "mit", "im", "il", "lo", "gli",
-    "e", "con", "nel", "della", "dei",
+    "e", "con", "nel", "della", "dei", "的", "在", "和", "与", "有",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -449,8 +584,10 @@ const COLOURS: &[&str] = &[
 
 /// German colours come before their noun ("rotes Kleid"); French, Spanish
 /// and Italian ones after it ("robe rouge").
-const COLOURS_BEFORE: &[&str] =
-    &["rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern"];
+const COLOURS_BEFORE: &[&str] = &[
+    "rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern", "红色", "蓝色", "绿色",
+    "黄色", "黑色", "白色", "粉色", "紫色", "橙色", "灰色", "棕色", "金色", "银色", "米色",
+];
 
 fn fold(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -581,6 +718,9 @@ mod tests {
         assert_eq!(to_clip_prompt("erster Tanz"), "a photo of first dance");
         assert_eq!(to_clip_prompt("la novia con flores"), "a photo of bride, flowers");
         assert_eq!(to_clip_prompt("coucher de soleil sur la plage"), "a photo of sunset, beach");
+        assert_eq!(to_clip_prompt("新娘 手捧花"), "a photo of bride, bouquet of flowers");
+        assert_eq!(to_clip_prompt("新娘手捧花"), "a photo of bride holding a bouquet of flowers");
+        assert_eq!(to_clip_prompt("第一支舞 新人"), "a photo of first dance, bride and groom");
     }
 
     #[test]
@@ -615,6 +755,8 @@ mod tests {
         assert_eq!(to_clip_prompt("abito rosso"), "a photo of red dress");
         assert_eq!(to_clip_prompt("camicia bianca e cravatta nera"), "a photo of white shirt, black tie");
         assert_eq!(to_clip_prompt("sposa con il cane"), "a photo of bride, dog");
+        assert_eq!(to_clip_prompt("红色 连衣裙"), "a photo of red dress");
+        assert_eq!(to_clip_prompt("夕阳 海滩"), "a photo of sunset, beach");
     }
 
     #[test]

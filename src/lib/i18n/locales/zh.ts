@@ -119,7 +119,7 @@ export const zh: Catalogue<typeof fr> = {
     },
     tabsLabel: '按判定筛选',
     search: {
-      placeholder: 'AI 搜索（关键词建议使用英文）：bride bouquet',
+      placeholder: 'AI 搜索：“新娘 手捧花”',
       badge: 'AI 搜索',
       none: '没有与“{query}”匹配的照片',
       clear: '清除搜索',
@@ -223,7 +223,7 @@ export const zh: Catalogue<typeof fr> = {
     flash: {
       picked: '已保留',
       rejected: '已剔除',
-      unflagged: '已取消标记',
+      unflagged: '已移除旗标',
       labels: {
         red: '红色色标',
         yellow: '黄色色标',
@@ -249,7 +249,7 @@ export const zh: Catalogue<typeof fr> = {
     loading: '正在加载预览…',
     previous: '上一张照片',
     next: '下一张照片',
-    filmstrip: '缩略图条',
+    filmstrip: '胶片显示窗格',
     groupPosition: '连拍组中第 {index} 张，共 {total} 张 · 按 {keys} 可逐张切换',
     fullscreen: '全屏',
     exitFullscreen: '退出全屏',
@@ -317,7 +317,7 @@ export const zh: Catalogue<typeof fr> = {
     rows: '上一行 / 下一行（网格）',
     pick: '保留',
     reject: '剔除',
-    unflag: '取消标记',
+    unflag: '移除旗标',
     stars: '星级',
     labels: '红色、黄色、绿色、蓝色色标',
     loupe: '放大视图',
@@ -585,13 +585,13 @@ export const zh: Catalogue<typeof fr> = {
   plus: {
     name: 'Pelli Instant Plus',
     badge: 'Plus',
-    headline: '为最重要的图集而生。',
+    headline: '重要的拍摄，值得更精细的选片。',
     lead: '婚礼、合影、活动：Plus 能看清免费版可能错过的细节。',
     includes: 'Plus 增加了什么',
     benefits: {
       maximum: { title: '最高精度', body: '额外 5 个 AI 模型，能识别合影中的小脸、背影和动物。' },
-      duplicates: { title: '更懂连拍的分组', body: '区分重复照片与不同场景的清晰度翻倍。' },
-      search: { title: 'AI 搜索', body: '输入“first dance”或“blue dress”（关键词建议使用英文），对应照片随即出现。' },
+      duplicates: { title: '更懂连拍的分组', body: '区分重复照片与不同场景的准确度提高一倍。' },
+      search: { title: 'AI 搜索', body: '输入“第一支舞”或“蓝色连衣裙”，即可找到照片。' },
       stats: { title: '详细统计', body: '汇总所有图集的保留率、剔除原因、相机和筛选速度。' },
       noPromo: { title: '只有你的照片', body: '应用内没有任何推广。' },
     },
@@ -604,7 +604,7 @@ export const zh: Catalogue<typeof fr> = {
     soon: 'Plus 即将推出：本地 AI 建议。',
     accountTitle: '使用 Pelli Pro 或 Ultra？',
     accountBody: 'Plus 已包含在内：用你的账户登录即可。',
-    showcase: { q1: 'first dance', q2: 'white dress', q3: 'family at sunset' },
+    showcase: { q1: '第一支舞', q2: '白色连衣裙', q3: '夕阳下的家人' },
     close: '关闭',
     back: '返回',
     key: {
