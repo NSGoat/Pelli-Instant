@@ -351,7 +351,7 @@ export const pt: Catalogue<typeof fr> = {
       gallery: { one: 'Enviar a foto selecionada para a Pelli', other: 'Enviar as {count} selecionadas para a Pelli' },
     },
     xmp: {
-      noRaw: 'Nenhum RAW nesta pasta: o Lightroom lê as classificações dos JPEG no próprio arquivo. Use a lista de nomes de arquivo para encontrar a seleção.',
+      noRaw: 'Nenhum RAW nesta pasta: o Lightroom lê as classificações dos JPEG no próprio arquivo. Copie a seleção para uma pasta, envie-a para a Pelli ou separe as fotos rejeitadas.',
     },
     xmpMap: {
       title: 'O que é gravado nos XMP para cada decisão',

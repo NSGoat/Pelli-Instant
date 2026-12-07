@@ -351,7 +351,7 @@ export const sv: Catalogue<typeof fr> = {
       gallery: { one: 'Skicka den valda bilden till Pelli', other: 'Skicka de {count} valda till Pelli' },
     },
     xmp: {
-      noRaw: 'Inga RAW-filer i den här mappen: Lightroom läser betygen för JPEG-filer i själva filen. Använd listan med filnamn för att hitta urvalet.',
+      noRaw: 'Inga RAW-filer i den här mappen: Lightroom läser betygen för JPEG-filer i själva filen. Kopiera urvalet till en mapp, skicka det till Pelli eller lägg undan de avvisade bilderna.',
     },
     xmpMap: {
       title: 'Det som skrivs i XMP för varje beslut',

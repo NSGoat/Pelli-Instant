@@ -386,7 +386,7 @@ export const pl: Catalogue<typeof fr> = {
       },
     },
     xmp: {
-      noRaw: 'Brak plików RAW w tym folderze: Lightroom odczytuje oceny JPEG z samego pliku. Użyj listy nazw plików, aby odnaleźć wybór.',
+      noRaw: 'Brak plików RAW w tym folderze: Lightroom odczytuje oceny JPEG z samego pliku. Skopiuj wybór do folderu, wyślij go do Pelli lub odłóż odrzucone zdjęcia.',
     },
     xmpMap: {
       title: 'Co trafia do plików XMP dla każdej decyzji',

@@ -351,7 +351,7 @@ export const de: Catalogue<typeof fr> = {
       gallery: { one: 'Das ausgewählte Foto an Pelli senden', other: 'Die {count} ausgewählten an Pelli senden' },
     },
     xmp: {
-      noRaw: 'Keine RAW-Dateien in diesem Ordner: Lightroom liest die Bewertungen eines JPEG in der Datei selbst. Nutzen Sie die Dateinamenliste, um die Auswahl wiederzufinden.',
+      noRaw: 'Keine RAW-Dateien in diesem Ordner: Lightroom liest die Bewertungen eines JPEG in der Datei selbst. Sie können die Auswahl in einen Ordner kopieren, an Pelli senden oder die abgelehnten Fotos beiseitelegen.',
     },
     xmpMap: {
       title: 'Was je Entscheidung in die XMP geschrieben wird',
