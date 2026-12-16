@@ -349,7 +349,7 @@ export const fr = {
       gallery: { one: 'Envoyer la photo sélectionnée vers Pelli', other: 'Envoyer les {count} sélectionnées vers Pelli' },
     },
     xmp: {
-      noRaw: 'Aucun RAW dans ce dossier : Lightroom lit les notes des JPEG dans le fichier lui-même. Utilisez la liste des noms de fichiers pour retrouver la sélection.',
+      noRaw: 'Aucun RAW dans ce dossier : Lightroom lit les notes des JPEG dans le fichier lui-même. Copiez la sélection dans un dossier, envoyez-la vers Pelli ou rangez les rejets à part.',
     },
     xmpMap: {
       title: 'Écrit dans les XMP pour chaque décision',

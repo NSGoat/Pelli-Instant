@@ -351,7 +351,7 @@ export const en: Catalogue<typeof fr> = {
       gallery: { one: 'Send the selected photo to Pelli', other: 'Send the {count} selected to Pelli' },
     },
     xmp: {
-      noRaw: 'No RAW in this folder: Lightroom reads a JPEG’s ratings inside the file itself. Use the file name list to find the selection.',
+      noRaw: 'No RAW in this folder: Lightroom reads a JPEG’s ratings inside the file itself. Copy the selection to a folder, send it to Pelli or put the rejects aside.',
     },
     xmpMap: {
       title: 'Written in the XMP for each decision',

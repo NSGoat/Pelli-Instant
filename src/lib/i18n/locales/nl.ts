@@ -351,7 +351,7 @@ export const nl: Catalogue<typeof fr> = {
       gallery: { one: 'De geselecteerde foto naar Pelli sturen', other: 'De {count} geselecteerde foto’s naar Pelli sturen' },
     },
     xmp: {
-      noRaw: 'Geen RAW in deze map: Lightroom leest de beoordelingen van een JPEG uit het bestand zelf. Gebruik de lijst met bestandsnamen om de selectie terug te vinden.',
+      noRaw: 'Geen RAW in deze map: Lightroom leest de beoordelingen van een JPEG uit het bestand zelf. Je kunt de selectie naar een map kopiëren, naar Pelli sturen of de afgewezen foto’s apart zetten.',
     },
     xmpMap: {
       title: 'Wat er per beslissing in de XMP komt',
