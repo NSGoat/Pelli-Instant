@@ -1426,6 +1426,144 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("siluetti", "silhouette"),
     ("mekossa", "dress"),
     ("puvussa", "suit"),
+    // ---- Czech -------------------------------------------------------------
+    ("nevesta", "bride"),
+    ("nevesty", "bride"),
+    ("nevestu", "bride"),
+    ("nevestou", "bride"),
+    ("zenich", "groom"),
+    ("zenicha", "groom"),
+    ("zenichem", "groom"),
+    ("novomanzele", "bride and groom"),
+    ("snoubenci", "couple"),
+    ("par", "couple"),
+    ("rodina", "family"),
+    ("rodiny", "family"),
+    ("rodinou", "family"),
+    ("dite", "child"),
+    ("deti", "children"),
+    ("detmi", "children"),
+    ("miminko", "baby"),
+    ("hoste", "guests"),
+    ("svatebcane", "guests"),
+    ("rodice", "parents"),
+    ("maminka", "mother"),
+    ("matka", "mother"),
+    ("tatinek", "father"),
+    ("otec", "father"),
+    ("babicka", "grandmother"),
+    ("dedecek", "grandfather"),
+    ("druzicka", "bridesmaid"),
+    ("druzicky", "bridesmaids"),
+    ("svedek", "best man"),
+    ("zena", "woman"),
+    ("muz", "man"),
+    ("holcicka", "girl"),
+    ("chlapec", "boy"),
+    ("pratele", "friends"),
+    ("kamaradi", "friends"),
+    ("pes", "dog"),
+    ("psem", "dog"),
+    ("kocka", "cat"),
+    ("kytice", "bouquet of flowers"),
+    ("kytici", "bouquet of flowers"),
+    ("svatebni kytice", "bridal bouquet"),
+    ("hazeni kytice", "bouquet toss"),
+    ("kvetiny", "flowers"),
+    ("kvetinami", "flowers"),
+    ("kvetina", "flower"),
+    ("prsten", "ring"),
+    ("prstynek", "ring"),
+    ("prsteny", "rings"),
+    ("prstynky", "rings"),
+    ("snubni prsteny", "wedding rings"),
+    ("vymena prstenu", "exchange of wedding rings"),
+    ("dort", "cake"),
+    ("svatebni dort", "wedding cake"),
+    ("sampanske", "champagne"),
+    ("svicky", "candles"),
+    ("liceni", "makeup"),
+    ("vyzdoba", "decoration"),
+    ("saty", "dress"),
+    ("satech", "dress"),
+    ("svatebni saty", "wedding dress"),
+    ("zavoj", "veil"),
+    ("oblek", "suit"),
+    ("obleku", "suit"),
+    ("kosile", "shirt"),
+    ("sako", "jacket"),
+    ("kabat", "coat"),
+    ("kalhoty", "trousers"),
+    ("sukne", "skirt"),
+    ("boty", "shoes"),
+    ("klobouk", "hat"),
+    ("kravata", "tie"),
+    ("motylek", "bow tie"),
+    ("bryle", "glasses"),
+    ("slunecni bryle", "sunglasses"),
+    ("destnik", "umbrella"),
+    ("kostel", "church"),
+    ("kostele", "church"),
+    ("kaple", "chapel"),
+    ("radnice", "town hall"),
+    ("plaz", "beach"),
+    ("plazi", "beach"),
+    ("more", "sea"),
+    ("hory", "mountains"),
+    ("horach", "mountains"),
+    ("lese", "forest"),
+    ("zahrada", "garden"),
+    ("zahrade", "garden"),
+    ("zamek", "castle"),
+    ("zamku", "castle"),
+    ("hrad", "castle"),
+    ("mesto", "city"),
+    ("meste", "city"),
+    ("ulice", "street"),
+    ("jezero", "lake"),
+    ("reka", "river"),
+    ("parku", "park"),
+    ("jeviste", "stage"),
+    ("restaurace", "restaurant"),
+    ("obrad", "ceremony"),
+    ("svatba", "wedding"),
+    ("svatby", "wedding"),
+    ("svatbe", "wedding"),
+    ("prvni tanec", "first dance"),
+    ("tanec", "dancing"),
+    ("polibek", "kiss"),
+    ("libani", "kiss"),
+    ("objeti", "hug"),
+    ("usmev", "smiling"),
+    ("smich", "laughing"),
+    ("slzy", "tears"),
+    ("proslov", "speech"),
+    ("pripitek", "toast"),
+    ("vecere", "dinner"),
+    ("vecirek", "party"),
+    ("oslava", "party"),
+    ("pripravy", "getting ready"),
+    ("portret", "portrait"),
+    ("skupinova fotka", "group photo"),
+    ("skupinove foto", "group photo"),
+    ("cernobila", "black and white"),
+    ("cernobile", "black and white"),
+    ("narozeniny", "birthday party"),
+    ("zapad slunce", "sunset"),
+    ("zapadu slunce", "sunset"),
+    ("vychod slunce", "sunrise"),
+    ("slunce", "sun"),
+    ("noc", "night"),
+    ("noci", "night"),
+    ("dest", "rain"),
+    ("desti", "rain"),
+    ("snih", "snow"),
+    ("snehu", "snow"),
+    ("protisvetlo", "backlit"),
+    ("silueta", "silhouette"),
+    ("sedy", "gray"),
+    ("sede", "gray"),
+    ("sedych", "gray"),
 ];
 
 /// Little words that carry no meaning for CLIP.
@@ -1436,7 +1574,7 @@ const STOP_WORDS: &[&str] = &[
     "на", "с", "со", "и", "у", "к", "по", "под", "для", "из", "от", "за", "の", "と", "を", "に", "で", "は", "が",
     "も", "や", "へ", "た", "から", "まで", "은", "는", "이", "가", "을", "를", "과", "와", "의", "에", "도", "만",
     "로", "들", "랑", "에서", "으로", "하고", "속", "위", "與", "著", "裡", "裏", "穿著", "og", "på", "med", "av",
-    "det", "af", "ved", "ja", "kanssa",
+    "det", "af", "ved", "ja", "kanssa", "v", "ve", "pri",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -1494,6 +1632,9 @@ const COLOURS_BEFORE: &[&str] = &[
     "ruskea",
     "kultainen",
     "hopeinen",
+    "sedy",
+    "sede",
+    "sedych",
 ];
 
 /// Whether this colour of the glossary comes before its noun: also in every
@@ -1541,7 +1682,7 @@ fn fold(s: &str) -> String {
 /// Keys that are also first names or English words once accents are folded
 /// ("Marie", "scene"): they only match when the photographer typed the
 /// accent ("marié", "scène").
-const ACCENT_REQUIRED: &[&str] = &["marie", "maries", "scene"];
+const ACCENT_REQUIRED: &[&str] = &["marie", "maries", "scene", "more", "par"];
 
 /// Endings of an inflected colour. The Cyrillic ones never match a Latin word.
 const COLOUR_ENDINGS: &[&str] = &[
@@ -1552,7 +1693,27 @@ const COLOUR_ENDINGS: &[&str] = &[
 /// Colours that take endings of their own: the stems of a language, and the
 /// endings that only go with them ("cerven" + "ou").
 type ColourStems = (&'static [(&'static str, &'static str)], &'static [&'static str]);
-const COLOUR_STEMS: &[ColourStems] = &[];
+const COLOUR_STEMS: &[ColourStems] = &[
+    // Czech.
+    (
+        &[
+            ("cerven", "red"),
+            ("modr", "blue"),
+            ("zelen", "green"),
+            ("zlut", "yellow"),
+            ("cern", "black"),
+            ("bil", "white"),
+            ("ruzov", "pink"),
+            ("fialov", "purple"),
+            ("oranzov", "orange"),
+            ("hned", "brown"),
+            ("zlat", "gold"),
+            ("stribrn", "silver"),
+            ("bezov", "beige"),
+        ],
+        &["y", "a", "e", "ou", "eho", "emu", "ym", "ych", "ymi"],
+    ),
+];
 
 /// Glossary entry of an inflected colour: "bleues" → "bleu", "rotes" → "rot",
 /// "rojas" → "roja", "красное" → "красн".
@@ -1888,6 +2049,17 @@ mod tests {
         assert_eq!(to_clip_prompt("häävalssi"), "a photo of first dance");
         assert_eq!(to_clip_prompt("morsian valkoisessa mekossa"), "a photo of bride, white dress");
         assert_eq!(to_clip_prompt("ÄITI ja lapsi"), "a photo of mother, child");
+    }
+
+    #[test]
+    fn czech_search() {
+        assert_eq!(to_clip_prompt("nevěsta kytice"), "a photo of bride, bouquet of flowers");
+        assert_eq!(to_clip_prompt("modré šaty"), "a photo of blue dress");
+        assert_eq!(to_clip_prompt("rodina při západu slunce"), "a photo of family, sunset");
+        assert_eq!(to_clip_prompt("Nevěsta v bílých šatech"), "a photo of bride, white dress");
+        assert_eq!(to_clip_prompt("moře"), "a photo of sea");
+        assert_eq!(to_clip_prompt("more flowers"), "more flowers");
+        assert_eq!(to_clip_prompt("červená kytice"), "a photo of red bouquet of flowers");
     }
 
     #[test]

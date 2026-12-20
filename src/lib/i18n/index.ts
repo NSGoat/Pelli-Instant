@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { Language } from '@/lib/contract'
+import { cs } from './locales/cs'
 import { da } from './locales/da'
 import { de } from './locales/de'
 import { en } from './locales/en'
@@ -23,9 +24,9 @@ export type Messages = Catalogue<typeof fr>
 export type TKey = MessageKey<typeof fr>
 export type Translate = (key: TKey, vars?: Vars) => string
 
-export const CATALOGUES: Record<Language, Messages> = { en, fr, es, de, it, pt, nl, pl, sv, zh, ru, ja, ko, 'zh-Hant': zhHant, nb, da, fi }
+export const CATALOGUES: Record<Language, Messages> = { en, fr, es, de, it, pt, nl, pl, sv, zh, ru, ja, ko, 'zh-Hant': zhHant, nb, da, fi, cs }
 /** The languages of Pelli, in Pelli's order. */
-export const LANGUAGES: Language[] = ['en', 'fr', 'es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi']
+export const LANGUAGES: Language[] = ['en', 'fr', 'es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi', 'cs']
 
 /** Each language in its own words, for the language menu. */
 export const LANGUAGE_NAMES: Record<Language, string> = {
@@ -46,6 +47,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   nb: 'Norsk bokmål',
   da: 'Dansk',
   fi: 'Suomi',
+  cs: 'Čeština',
 }
 
 const LOCALES: Record<Language, string> = {
@@ -66,6 +68,7 @@ const LOCALES: Record<Language, string> = {
   nb: 'nb-NO',
   da: 'da-DK',
   fi: 'fi-FI',
+  cs: 'cs-CZ',
 }
 
 export function isLanguage(value: unknown): value is Language {

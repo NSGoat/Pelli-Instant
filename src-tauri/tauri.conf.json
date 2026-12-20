@@ -103,11 +103,13 @@
           "TradChinese",
           "Norwegian",
           "Danish",
-          "Finnish"
+          "Finnish",
+          "Czech"
         ],
         "customLanguageFiles": {
           "Danish": "installer/Danish.nsh",
-          "Finnish": "installer/Finnish.nsh"
+          "Finnish": "installer/Finnish.nsh",
+          "Czech": "installer/Czech.nsh"
         },
         "displayLanguageSelector": false
       }

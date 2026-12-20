@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi', 'cs'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -164,6 +164,18 @@ describe('i18n', () => {
     expect(formatShutter('1/250', 'fi')).toBe('1/250 s')
     expect(formatShutter('0.5"', 'fi')).toBe('0,5 s')
     expect(detectLanguage(['fi-FI'])).toBe('fi')
+  })
+
+  it('speaks Czech', () => {
+    const photos = (count: number) => translate('cs', 'common.photos', { count })
+    expect(photos(0)).toBe('0 fotek')
+    expect(photos(1)).toBe('1 fotka')
+    expect(photos(3)).toBe('3 fotky')
+    expect(photos(5)).toBe('5 fotek')
+    expect(photos(22)).toBe('22 fotek')
+    expect(formatShutter('1/250', 'cs')).toBe('1/250 s')
+    expect(formatShutter('0.5"', 'cs')).toBe('0,5 s')
+    expect(detectLanguage(['cs-CZ'])).toBe('cs')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {
