@@ -125,13 +125,16 @@ pub struct Sampling {
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum Event {
     /// The model is loaded and runs on this computer, on `device` (the GPU
-    /// that has some of its layers, else the processor).
+    /// that has some of its layers, else the processor). `gpu`: some of its
+    /// layers are on a GPU.
     #[serde(rename_all = "camelCase")]
     Ready {
         load_ms: u64,
         n_ctx: u32,
         #[serde(default)]
         device: String,
+        #[serde(default)]
+        gpu: bool,
     },
     /// Run `id` started: the image and the prompt are being read.
     Started {
@@ -221,5 +224,8 @@ mod tests {
         assert_eq!(image, Image::Path { path: "/tmp/a.jpg".into() });
         let image: Image = serde_json::from_str(r#"{"width":2,"height":1,"rgb":"AAAAAAAA"}"#).unwrap();
         assert!(matches!(image, Image::Rgb { width: 2, height: 1, .. }));
+        // An older helper does not say where the model runs.
+        let ready: Event = serde_json::from_str(r#"{"type":"ready","loadMs":5,"nCtx":6144}"#).unwrap();
+        assert_eq!(ready, Event::Ready { load_ms: 5, n_ctx: 6144, device: String::new(), gpu: false });
     }
 }

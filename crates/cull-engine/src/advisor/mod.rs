@@ -31,8 +31,11 @@
 //!   the processor's (`pelli-advisor-cpu.exe`, for a computer without
 //!   Vulkan, where the first cannot start). The model goes on the GPU as far
 //!   as its memory allows. When a graphics driver fails (the helper does not
-//!   start or crashes on the GPU), the advisor goes on on the processor, and
-//!   stays there for this version of the app.
+//!   start or crashes on the GPU, and the same build then works on the
+//!   processor), the advisor goes on on the processor, and stays there for
+//!   this version of the app, until its pack is prepared again. A failure
+//!   the processor shares (a missing file, too little memory) changes
+//!   nothing.
 
 mod clean;
 mod facts;
@@ -190,6 +193,9 @@ pub(crate) struct Advisor {
     devices: OnceLock<Option<Vec<Device>>>,
     /// The GPU failed in this session: the processor runs the model.
     cpu_only: AtomicBool,
+    /// The helper crashed on the GPU: the next one runs on the processor,
+    /// and its first comment there says the GPU was the trouble.
+    cpu_trial: AtomicBool,
     /// Kills the helper last started, whatever it is doing.
     live: Mutex<Option<Killer>>,
     /// The app is being updated: no helper starts.
@@ -205,6 +211,7 @@ impl Advisor {
             run_id: AtomicU64::new(1),
             devices: OnceLock::new(),
             cpu_only: AtomicBool::new(false),
+            cpu_trial: AtomicBool::new(false),
             live: Mutex::new(None),
             halted: AtomicBool::new(false),
         }
@@ -486,13 +493,36 @@ impl Engine {
             || self.kv_get(CPU_KEY).ok().flatten().is_some_and(|v| v == APP_VERSION)
     }
 
-    /// From now on the processor runs the model, for this version.
+    /// From now on the processor runs the model, for this version: the GPU
+    /// failed where the processor did not.
     fn fall_back_to_cpu(&self, why: &str) {
         if !self.gpu_failed() {
             log::warn!("advisor: the GPU failed ({}): the processor runs the model", crate::redact::redact(why));
         }
         self.advisor.cpu_only.store(true, Ordering::SeqCst);
         let _ = self.kv_set(CPU_KEY, APP_VERSION);
+    }
+
+    /// The end of a trial on the processor after a crash on the GPU:
+    /// `passed`, the processor did what the GPU could not.
+    fn end_cpu_trial(&self, passed: bool) {
+        if !self.advisor.cpu_trial.swap(false, Ordering::SeqCst) {
+            return;
+        }
+        if passed {
+            self.fall_back_to_cpu("the helper crashed on the GPU, not on the processor");
+        } else {
+            log::info!("advisor: the processor fails too: the GPU was not the trouble");
+        }
+    }
+
+    /// Forget the processor mode and the time measured: the pack is removed,
+    /// or prepared again (which tries the GPU and measures anew).
+    pub(crate) fn forget_advisor_measures(&self) {
+        self.advisor.cpu_only.store(false, Ordering::SeqCst);
+        self.advisor.cpu_trial.store(false, Ordering::SeqCst);
+        let _ = self.kv_delete(CPU_KEY);
+        let _ = self.kv_delete(SECONDS_KEY);
     }
 
     /// Threads for the processor's share of the work: a few when the GPU
@@ -511,31 +541,43 @@ impl Engine {
     }
 
     /// The helper with the model loaded: each build in turn (on Windows,
-    /// Vulkan then the processor's), on the GPU unless it failed here, then
-    /// on the processor.
+    /// Vulkan then the processor's), on the GPU unless it failed here. A
+    /// build that fails on the GPU is tried with `--cpu`: when it starts
+    /// there, the GPU was the trouble, and the processor runs the model from
+    /// now on. When it fails there too (a missing file, too little memory, a
+    /// build that cannot start), nothing is remembered.
     fn start_helper(&self) -> std::result::Result<(Helper, u64, String), String> {
         let bins = helper::binaries();
         if bins.is_empty() {
             return Err("this build of the app has no advisor".into());
         }
+        let trial = self.advisor.cpu_trial.load(Ordering::SeqCst);
+        let loaded = |(h, load_ms, device): (Helper, u64, String)| {
+            log::info!("advisor: model loaded in {load_ms} ms on {device}");
+            (h, load_ms, device)
+        };
         let mut last = String::new();
-        for cpu in [false, true] {
-            if !cpu && self.gpu_failed() {
-                continue;
-            }
-            for bin in &bins {
-                match self.start_one(bin, self.helper_mode(cpu)) {
-                    Ok((h, load_ms, device)) => {
-                        log::info!("advisor: model loaded in {load_ms} ms on {device}");
-                        return Ok((h, load_ms, device));
-                    }
-                    Err(e) => last = e,
+        for bin in &bins {
+            let gpu = !trial && !self.gpu_failed();
+            let mut gpu_error = None;
+            if gpu {
+                match self.start_one(bin, self.helper_mode(false)) {
+                    Ok(started) => return Ok(loaded(started)),
+                    Err(e) => gpu_error = Some(e),
                 }
             }
-            if !cpu {
-                self.fall_back_to_cpu(&last);
+            match self.start_one(bin, self.helper_mode(true)) {
+                Ok(started) => {
+                    if let Some(e) = gpu_error {
+                        self.fall_back_to_cpu(&e);
+                    }
+                    return Ok(loaded(started));
+                }
+                Err(e) => last = gpu_error.unwrap_or(e),
             }
         }
+        // Not even the processor runs it: the trial says nothing of the GPU.
+        self.end_cpu_trial(false);
         Err(last)
     }
 
@@ -690,23 +732,31 @@ impl Engine {
                 Some(Line::Event(Event::Failed { message, .. })) => return fail("advisorFailed", message),
                 Some(Line::Closed) => {
                     let why = h.why_closed();
+                    let on_gpu = h.gpu;
                     *helper = None;
                     if self.advisor.halted.load(Ordering::SeqCst) {
                         return;
                     }
-                    // A graphics driver that crashes: the photo again, on
-                    // the processor.
-                    if !self.gpu_failed() {
-                        self.fall_back_to_cpu(&why);
+                    // Crashed on the GPU, perhaps its driver: the photo
+                    // again, on the processor. Crashed there too (out of
+                    // memory…): the GPU was not the trouble.
+                    if on_gpu && !self.advisor.cpu_trial.swap(true, Ordering::SeqCst) {
+                        log::warn!("advisor: {}: once more on the processor", crate::redact::redact(&why));
                         let mut q = self.advisor.queue.lock();
                         if q.running_wanted {
                             q.wanted.push_front(job.clone());
                         }
                         return;
                     }
+                    if !on_gpu {
+                        self.end_cpu_trial(false);
+                    }
                     return fail("advisorFailed", why);
                 }
                 Some(Line::Event(Event::Done { text, .. })) => {
+                    if !h.gpu {
+                        self.end_cpu_trial(true);
+                    }
                     let seconds = started.elapsed().as_secs_f32();
                     return self.finish_advice(job, &input, &text, seconds);
                 }
@@ -836,6 +886,9 @@ impl Engine {
                     self.emit_chat(job, ChatState::Writing { text: text.trim_start().to_string() });
                 }
                 Some(Line::Event(Event::Done { text, .. })) => {
+                    if !h.gpu {
+                        self.end_cpu_trial(true);
+                    }
                     return self.emit_chat(job, ChatState::Done { text, seconds: started.elapsed().as_secs_f32() });
                 }
                 Some(Line::Event(Event::Cancelled { .. })) => return,
@@ -862,13 +915,21 @@ impl Engine {
             return Err(("unsupported", None, "this build of the app has no advisor helper".to_string()));
         }
         progress(0.05);
-        let on_gpu = !self.gpu_failed();
+        // New files, or the same ones again: the GPU gets a new chance, and
+        // the time a photo takes is measured anew.
+        self.forget_advisor_measures();
         match self.try_prepare(progress) {
             // A GPU that loads the model but crashes or fails computing on
-            // it: once more, on the processor.
-            Err(Prep::Gpu(message)) if on_gpu => {
-                self.fall_back_to_cpu(&message);
-                self.try_prepare(progress).map_err(Prep::into_failure)
+            // it: once more, on the processor, which stays when it works.
+            Err(Prep::Gpu(message)) => {
+                log::warn!(
+                    "advisor: the test comment failed on the GPU ({}): once more on the processor",
+                    crate::redact::redact(&message)
+                );
+                self.advisor.cpu_trial.store(true, Ordering::SeqCst);
+                let r = self.try_prepare(progress);
+                self.end_cpu_trial(r.is_ok());
+                r.map_err(Prep::into_failure)
             }
             r => r.map_err(Prep::into_failure),
         }
@@ -879,6 +940,9 @@ impl Engine {
         // start_helper already falls back to the processor when the GPU
         // cannot start.
         let (mut h, load_ms, device) = self.start_helper().map_err(Prep::Other)?;
+        // What fails once the model runs may be the GPU's doing only there.
+        let gpu = h.gpu;
+        let crashed = move |m: String| if gpu { Prep::Gpu(m) } else { Prep::Other(m) };
         progress(0.4);
         let language = prompt::comment_language(&self.settings.read().language);
         let request = Request::Run(RunRequest {
@@ -891,7 +955,7 @@ impl Engine {
             schema: prompt::schema(language),
             sampling: prompt::sampling(0),
         });
-        h.send(&request).map_err(Prep::Gpu)?;
+        h.send(&request).map_err(crashed)?;
         let started = Instant::now();
         loop {
             match h.recv(RUN_TIMEOUT.saturating_sub(started.elapsed())) {
@@ -912,8 +976,11 @@ impl Engine {
                     progress(1.0);
                     return Ok(());
                 }
-                Some(Line::Event(Event::Failed { message, .. })) => return Err(Prep::Gpu(message)),
-                Some(Line::Closed) => return Err(Prep::Gpu(h.why_closed())),
+                Some(Line::Event(Event::Failed { message, .. })) => return Err(crashed(message)),
+                Some(Line::Closed) => {
+                    let why = h.why_closed();
+                    return Err(crashed(why));
+                }
                 Some(Line::Event(_)) => {}
                 None => return Err(Prep::Other("the test comment took too long".into())),
             }
@@ -922,7 +989,8 @@ impl Engine {
 }
 
 /// Why a preparation failed: what the GPU may have caused (the helper crashed
-/// or failed computing), or anything else (a wrong answer, too slow).
+/// or failed computing on it), or anything else (a wrong answer, too slow,
+/// a failure on the processor).
 enum Prep {
     Gpu(String),
     Other(String),

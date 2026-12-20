@@ -114,6 +114,8 @@ impl Killer {
 }
 
 pub(crate) struct Helper {
+    /// Some of the model's layers are on a GPU.
+    pub(crate) gpu: bool,
     child: Arc<Mutex<Child>>,
     stdin: Option<ChildStdin>,
     lines: Receiver<Line>,
@@ -186,11 +188,14 @@ impl Helper {
         let stdin = child.stdin.take();
         let child = Arc::new(Mutex::new(child));
         spawned(Killer(child.clone()));
-        let mut helper = Helper { stdin, child, lines: rx, stderr };
+        let mut helper = Helper { gpu: false, stdin, child, lines: rx, stderr };
         let deadline = Instant::now() + timeout;
         loop {
             match helper.recv(deadline.saturating_duration_since(Instant::now())) {
-                Some(Line::Event(Event::Ready { load_ms, device, .. })) => return Ok((helper, load_ms, device)),
+                Some(Line::Event(Event::Ready { load_ms, device, gpu, .. })) => {
+                    helper.gpu = gpu;
+                    return Ok((helper, load_ms, device));
+                }
                 Some(Line::Event(Event::Failed { message, .. })) => {
                     helper.stop();
                     return Err(message);
@@ -291,6 +296,7 @@ mod tests {
         let mode = Mode { cpu: false, threads: 4 };
         let (h, _, device) = Helper::start(&bin, model, mmproj, mode, timeout, |k| killer = Some(k)).unwrap();
         assert_eq!(device, "Test GPU");
+        assert!(h.gpu);
         let started = Instant::now();
         killer.expect("the killer comes with the process").kill();
         assert!(matches!(h.recv(Duration::from_secs(5)), Some(Line::Closed)));

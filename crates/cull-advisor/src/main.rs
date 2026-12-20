@@ -205,7 +205,12 @@ fn run(args: Args) -> Result<(), String> {
     if !mtmd.support_vision() {
         return Err("the projector has no vision encoder".into());
     }
-    send(&Event::Ready { load_ms: started.elapsed().as_millis() as u64, n_ctx: ctx.n_ctx(), device: device_used(gpu) });
+    send(&Event::Ready {
+        load_ms: started.elapsed().as_millis() as u64,
+        n_ctx: ctx.n_ctx(),
+        device: device_used(gpu),
+        gpu,
+    });
 
     // Requests arrive on their own thread, so that a cancel reaches a run
     // under way; the standard input closing ends the helper at once.

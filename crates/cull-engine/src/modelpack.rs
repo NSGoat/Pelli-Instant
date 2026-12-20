@@ -808,7 +808,11 @@ impl Engine {
                 *p.models.lock() = None;
                 *p.text.lock() = None;
             }
-            PackId::Advisor => self.shut_advisor_down(),
+            PackId::Advisor => {
+                self.shut_advisor_down();
+                // A new pack measures again, and tries the GPU again.
+                self.forget_advisor_measures();
+            }
         }
         if p.dir.exists() {
             std::fs::remove_dir_all(&p.dir).map_err(|e| EngineError::io(&p.dir, e))?;
