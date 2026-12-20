@@ -4,10 +4,12 @@
 //! "mariée bouquet" or "erster Tanz". A compact built-in glossary of the
 //! vocabulary of weddings, events and portraits (French, Spanish, German,
 //! Italian, Simplified Chinese, Russian), with colours, clothing and places,
-//! translates the known words and phrases; unknown words (names, English terms) pass through unchanged.
+//! translates the known words and phrases; unknown words (names, English
+//! terms) pass through unchanged.
 //! Matching ignores case and accents. Colours are also matched inflected
 //! ("bleues", "rotes") and placed before their noun, as CLIP reads them best:
-//! "haut rouge" and "rotes Kleid" become "red top" and "red dress".
+//! "haut rouge" and "rotes Kleid" become "red top" and "red dress". Chinese is
+//! typed without spaces: its known words are first set apart ([`segment_han`]).
 //!
 //! A multilingual text encoder aligned with CLIP would remove the need for
 //! this glossary (v2); the glossary costs nothing and covers the frequent
@@ -79,6 +81,13 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("红色连衣裙", "red dress"),
     ("蓝色连衣裙", "blue dress"),
     ("白色连衣裙", "white dress"),
+    ("红裙子", "red dress"),
+    ("白裙子", "white dress"),
+    ("蓝裙子", "blue dress"),
+    ("黑裙子", "black dress"),
+    ("男性", "man"),
+    ("女性", "woman"),
+    ("雨伞", "umbrella"),
     // ---- Simplified Chinese: people ----------------------------------
     ("新娘", "bride"),
     ("新郎", "groom"),
@@ -192,7 +201,6 @@ const GLOSSARY: &[(&str, &str)] = &[
     // ---- Russian --------------------------------------------------------
     ("букет невесты", "bridal bouquet"),
     ("первый танец", "first dance"),
-    ("первый танец молодожёнов", "first dance"),
     ("первый танец молодоженов", "first dance"),
     ("семья на закате", "family at sunset"),
     ("обмен кольцами", "exchange of wedding rings"),
@@ -202,19 +210,16 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("синее платье", "blue dress"),
     ("голубое платье", "light blue dress"),
     ("красное платье", "red dress"),
-    ("чёрное платье", "black dress"),
     ("черное платье", "black dress"),
     ("свадебный торт", "wedding cake"),
     ("групповой портрет", "group portrait"),
     ("групповое фото", "group photo"),
     ("групповой снимок", "group photo"),
-    ("чёрно-белое фото", "black and white"),
     ("черно-белое фото", "black and white"),
     ("жених и невеста", "bride and groom"),
     ("невеста с букетом", "bride holding flowers"),
     ("невеста", "bride"),
     ("жених", "groom"),
-    ("молодожёны", "bride and groom"),
     ("молодожены", "bride and groom"),
     ("семья", "family"),
     ("дети", "children"),
@@ -234,6 +239,166 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("дождь", "rain"),
     ("снег", "snow"),
     ("пляж", "beach"),
+    ("черно-белый", "black and white"),
+    ("черно-белая", "black and white"),
+    ("черно-белые", "black and white"),
+    ("день рождения", "birthday party"),
+    ("закрытые глаза", "closed eyes"),
+    ("бросок букета", "bouquet toss"),
+    ("солнечные очки", "sunglasses"),
+    ("невесты", "bride"),
+    ("невесту", "bride"),
+    ("невестой", "bride"),
+    ("невесте", "bride"),
+    ("жениха", "groom"),
+    ("женихом", "groom"),
+    ("жениху", "groom"),
+    ("молодоженов", "bride and groom"),
+    ("молодоженами", "bride and groom"),
+    ("пара", "couple"),
+    ("пары", "couple"),
+    ("пару", "couple"),
+    ("семьи", "family"),
+    ("семью", "family"),
+    ("семьей", "family"),
+    ("детей", "children"),
+    ("детьми", "children"),
+    ("детям", "children"),
+    ("ребенок", "child"),
+    ("ребенка", "child"),
+    ("ребенком", "child"),
+    ("малыш", "baby"),
+    ("младенец", "baby"),
+    ("гостей", "guests"),
+    ("гостями", "guests"),
+    ("отец", "father"),
+    ("папа", "father"),
+    ("мама", "mother"),
+    ("мать", "mother"),
+    ("бабушка", "grandmother"),
+    ("дедушка", "grandfather"),
+    ("подружка", "bridesmaid"),
+    ("мужчина", "man"),
+    ("мужчины", "man"),
+    ("женщина", "woman"),
+    ("женщины", "woman"),
+    ("девочка", "girl"),
+    ("девушка", "girl"),
+    ("мальчик", "boy"),
+    ("друзья", "friends"),
+    ("друзей", "friends"),
+    ("собаки", "dog"),
+    ("собаку", "dog"),
+    ("собакой", "dog"),
+    ("кошка", "cat"),
+    ("кот", "cat"),
+    ("свадьба", "wedding"),
+    ("свадьбы", "wedding"),
+    ("свадьбе", "wedding"),
+    ("кольцо", "ring"),
+    ("кольца", "rings"),
+    ("торт", "cake"),
+    ("торта", "cake"),
+    ("тортом", "cake"),
+    ("шампанское", "champagne"),
+    ("свечи", "candles"),
+    ("машина", "car"),
+    ("автомобиль", "car"),
+    ("макияж", "makeup"),
+    ("фата", "veil"),
+    ("фату", "veil"),
+    ("фате", "veil"),
+    ("фатой", "veil"),
+    ("платья", "dress"),
+    ("платьем", "dress"),
+    ("костюм", "suit"),
+    ("костюме", "suit"),
+    ("туфли", "shoes"),
+    ("обувь", "shoes"),
+    ("рубашка", "shirt"),
+    ("рубашке", "shirt"),
+    ("куртка", "jacket"),
+    ("пиджак", "jacket"),
+    ("шляпа", "hat"),
+    ("шляпе", "hat"),
+    ("галстук", "tie"),
+    ("бабочка", "bow tie"),
+    ("очки", "glasses"),
+    ("очках", "glasses"),
+    ("церковь", "church"),
+    ("церкви", "church"),
+    ("храм", "church"),
+    ("пляже", "beach"),
+    ("море", "sea"),
+    ("моря", "sea"),
+    ("гора", "mountain"),
+    ("горы", "mountain"),
+    ("горах", "mountain"),
+    ("лес", "forest"),
+    ("лесу", "forest"),
+    ("сад", "garden"),
+    ("саду", "garden"),
+    ("замок", "castle"),
+    ("город", "city"),
+    ("городе", "city"),
+    ("улица", "street"),
+    ("улице", "street"),
+    ("поле", "field"),
+    ("парк", "park"),
+    ("парке", "park"),
+    ("озеро", "lake"),
+    ("озере", "lake"),
+    ("река", "river"),
+    ("сцена", "stage"),
+    ("сцене", "stage"),
+    ("ресторан", "restaurant"),
+    ("ресторане", "restaurant"),
+    ("танец", "dancing"),
+    ("танцы", "dancing"),
+    ("танцуют", "dancing"),
+    ("объятия", "hug"),
+    ("объятие", "hug"),
+    ("обнимаются", "hug"),
+    ("смех", "laughing"),
+    ("смеются", "laughing"),
+    ("улыбки", "smiling"),
+    ("улыбкой", "smiling"),
+    ("слезы", "tears"),
+    ("речь", "speech"),
+    ("тост", "toast"),
+    ("ужин", "dinner"),
+    ("вечеринка", "party"),
+    ("ночь", "night"),
+    ("ночью", "night"),
+    ("закате", "sunset"),
+    ("закатом", "sunset"),
+    ("рассвете", "sunrise"),
+    ("снегу", "snow"),
+    ("снегом", "snow"),
+    ("дождем", "rain"),
+    ("солнце", "sun"),
+    ("силуэт", "silhouette"),
+    ("букетом", "bouquet of flowers"),
+    ("букеты", "bouquet of flowers"),
+    ("цветами", "flowers"),
+    ("цветов", "flowers"),
+    ("портреты", "portrait"),
+    // Stems of the colours: their endings are in [`COLOUR_ENDINGS`].
+    ("красн", "red"),
+    ("син", "blue"),
+    ("голуб", "blue"),
+    ("зелен", "green"),
+    ("желт", "yellow"),
+    ("черн", "black"),
+    ("бел", "white"),
+    ("розов", "pink"),
+    ("фиолетов", "purple"),
+    ("оранжев", "orange"),
+    ("сер", "gray"),
+    ("коричнев", "brown"),
+    ("золот", "gold"),
+    ("серебрян", "silver"),
+    ("бежев", "beige"),
     // ---- people ---------------------------------------------------------
     ("mariee", "bride"),
     ("marie", "groom"),
@@ -572,7 +737,8 @@ const GLOSSARY: &[(&str, &str)] = &[
 const STOP_WORDS: &[&str] = &[
     "le", "la", "les", "l", "un", "une", "des", "de", "du", "d", "et", "avec", "sur", "dans", "en", "au", "aux", "el",
     "los", "las", "una", "y", "con", "del", "der", "die", "das", "ein", "eine", "und", "mit", "im", "il", "lo", "gli",
-    "e", "con", "nel", "della", "dei", "的", "在", "和", "与", "有",
+    "e", "con", "nel", "della", "dei", "的", "在", "和", "与", "有", "下", "上", "里", "中", "穿", "着", "в", "во",
+    "на", "с", "со", "и", "у", "к", "по", "под", "для", "из", "от", "за",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -584,10 +750,14 @@ const COLOURS: &[&str] = &[
 
 /// German colours come before their noun ("rotes Kleid"); French, Spanish
 /// and Italian ones after it ("robe rouge").
-const COLOURS_BEFORE: &[&str] = &[
-    "rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern", "红色", "蓝色", "绿色",
-    "黄色", "黑色", "白色", "粉色", "紫色", "橙色", "灰色", "棕色", "金色", "银色", "米色",
-];
+const COLOURS_BEFORE: &[&str] =
+    &["rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern"];
+
+/// Whether this colour of the glossary comes before its noun: also in every
+/// language of the glossary that isn't written in the Latin alphabet.
+fn colour_first(key: &str) -> bool {
+    !key.is_ascii() || COLOURS_BEFORE.contains(&key)
+}
 
 fn fold(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -600,6 +770,7 @@ fn fold(s: &str) -> String {
             'ù' | 'û' | 'ü' | 'ú' => out.push('u'),
             'ç' => out.push('c'),
             'ñ' => out.push('n'),
+            'ё' => out.push('е'),
             'ß' => out.push_str("ss"),
             'œ' => out.push_str("oe"),
             'æ' => out.push_str("ae"),
@@ -615,13 +786,66 @@ fn fold(s: &str) -> String {
 /// accent ("marié", "scène").
 const ACCENT_REQUIRED: &[&str] = &["marie", "maries", "scene"];
 
+/// Endings of an inflected colour. The Cyrillic ones never match a Latin word.
+const COLOUR_ENDINGS: &[&str] = &[
+    "s", "e", "es", "en", "er", "em", "ый", "ий", "ой", "ая", "яя", "ое", "ее", "ые", "ие", "ого", "его", "ому", "ему",
+    "ым", "им", "ом", "ем", "ую", "юю", "ых", "их", "ыми", "ими",
+];
+
 /// Glossary entry of an inflected colour: "bleues" → "bleu", "rotes" → "rot",
-/// "rojas" → "roja".
+/// "rojas" → "roja", "красное" → "красн".
 fn inflected_colour(word: &str) -> Option<(&'static str, &'static str)> {
-    ["s", "e", "es", "en", "er", "em"].iter().find_map(|end| {
+    COLOUR_ENDINGS.iter().find_map(|end| {
         let stem = word.strip_suffix(end)?;
         GLOSSARY.iter().copied().find(|&(key, en)| key == stem && COLOURS.contains(&en))
     })
+}
+
+fn is_han(c: char) -> bool {
+    ('\u{4e00}'..='\u{9fff}').contains(&c)
+}
+
+/// The query with its known Chinese words set apart by spaces, longest first:
+/// "海滩上的新娘" → "海滩 新娘". Characters between two known words are kept
+/// whole (a name), or dropped when they are only little words. A query without
+/// Chinese, or without a known word in it, is left as it is.
+fn segment_han(query: &str) -> String {
+    fn flush(out: &mut String, unknown: &mut String) {
+        if !unknown.chars().all(|c| STOP_WORDS.iter().any(|w| w.chars().eq([c]))) {
+            out.push(' ');
+            out.push_str(unknown);
+        }
+        out.push(' ');
+        unknown.clear();
+    }
+    let mut out = String::with_capacity(query.len() * 2);
+    let mut unknown = String::new();
+    let mut rest = query;
+    while let Some(c) = rest.chars().next() {
+        let known = is_han(c).then(|| {
+            GLOSSARY.iter().map(|&(key, _)| key).filter(|key| rest.starts_with(key)).max_by_key(|key| key.len())
+        });
+        if let Some(Some(key)) = known {
+            flush(&mut out, &mut unknown);
+            out.push_str(key);
+            out.push(' ');
+            rest = &rest[key.len()..];
+            continue;
+        }
+        if is_han(c) {
+            unknown.push(c);
+        } else {
+            if !unknown.is_empty() {
+                flush(&mut out, &mut unknown);
+            }
+            out.push(if "，。、；：！？（）“”《》".contains(c) { ' ' } else { c });
+        }
+        rest = &rest[c.len_utf8()..];
+    }
+    if !unknown.is_empty() {
+        flush(&mut out, &mut unknown);
+    }
+    out
 }
 
 /// Items of the prompt, each colour joined to its noun.
@@ -665,9 +889,10 @@ impl Items {
 /// English prompt for CLIP. Returns the query unchanged when nothing was
 /// recognised (already English, or names).
 pub fn to_clip_prompt(query: &str) -> String {
-    let folded = fold(query);
+    let segmented = if query.contains(is_han) { segment_han(query) } else { query.to_string() };
+    let folded = fold(&segmented);
     let words: Vec<&str> = folded.split_whitespace().collect();
-    let originals: Vec<String> = query
+    let originals: Vec<String> = segmented
         .split(|c: char| c.is_whitespace() || "'’,;.!?\"«»()".contains(c))
         .filter(|w| !w.is_empty())
         .map(str::to_lowercase)
@@ -686,7 +911,7 @@ pub fn to_clip_prompt(query: &str) -> String {
             }
             let entry = GLOSSARY.iter().copied().find(|&(key, _)| key == phrase);
             if let Some((key, en)) = entry.or_else(|| inflected_colour(&phrase)) {
-                items.push(en.to_string(), COLOURS_BEFORE.contains(&key));
+                items.push(en.to_string(), colour_first(key));
                 translated = true;
                 i += n;
                 continue 'outer;
@@ -757,6 +982,32 @@ mod tests {
         assert_eq!(to_clip_prompt("sposa con il cane"), "a photo of bride, dog");
         assert_eq!(to_clip_prompt("红色 连衣裙"), "a photo of red dress");
         assert_eq!(to_clip_prompt("夕阳 海滩"), "a photo of sunset, beach");
+    }
+
+    #[test]
+    fn chinese_without_spaces() {
+        assert_eq!(to_clip_prompt("新娘，合影"), "a photo of bride, group photo");
+        assert_eq!(to_clip_prompt("新郎手捧花"), "a photo of groom, bouquet of flowers");
+        assert_eq!(to_clip_prompt("绿色连衣裙"), "a photo of green dress");
+        assert_eq!(to_clip_prompt("红色的裙子"), "a photo of red dress");
+        assert_eq!(to_clip_prompt("夕阳下的家人"), "a photo of sunset, family");
+        assert_eq!(to_clip_prompt("海滩上的新娘和新郎"), "a photo of beach, bride, groom");
+        assert_eq!(to_clip_prompt("“蓝色连衣裙”"), "a photo of blue dress");
+        // Names and unknown words stay whole.
+        assert_eq!(to_clip_prompt("王小中和新娘"), "a photo of 王小中和, bride");
+        assert_eq!(to_clip_prompt("吉他"), "吉他");
+        assert_eq!(to_clip_prompt("iPhone 新娘"), "a photo of iphone, bride");
+    }
+
+    #[test]
+    fn russian_inflected_words() {
+        assert_eq!(to_clip_prompt("невеста в белом платье"), "a photo of bride, white dress");
+        assert_eq!(to_clip_prompt("красные цветы"), "a photo of red flowers");
+        assert_eq!(to_clip_prompt("Жених с собакой на пляже"), "a photo of groom, dog, beach");
+        assert_eq!(to_clip_prompt("чёрное платье"), "a photo of black dress");
+        assert_eq!(to_clip_prompt("молодожёны"), to_clip_prompt("молодожены"));
+        assert_eq!(to_clip_prompt("синяя рубашка"), "a photo of blue shirt");
+        assert_eq!(to_clip_prompt("гитара"), "гитара");
     }
 
     #[test]

@@ -7,22 +7,22 @@ import type { MockRecord } from './shoot'
  */
 
 const SYNONYMS: Record<string, string[]> = {
-  mariee: ['bride', 'novia', 'braut', 'sposa', 'mariees', 'невеста'],
-  marie: ['groom', 'novio', 'brautigam', 'sposo', 'жених'],
+  mariee: ['bride', 'novia', 'braut', 'sposa', 'mariees', 'невеста', '新娘'],
+  marie: ['groom', 'novio', 'brautigam', 'sposo', 'жених', '新郎'],
   maries: ['couple', 'newlyweds', 'novios', 'brautpaar', 'sposi', 'pareja', 'coppia', 'paar'],
-  bouquet: ['ramo', 'brautstrauss', 'strauss', 'mazzo', 'букет', 'букет невесты'],
+  bouquet: ['ramo', 'brautstrauss', 'strauss', 'mazzo', 'букет', 'букет невесты', '手捧花', '新娘手捧花'],
   fleurs: ['flowers', 'flores', 'blumen', 'fiori', 'fleur', 'flower'],
   alliances: ['rings', 'ring', 'anillos', 'ringe', 'anelli', 'bagues', 'alliance'],
   gateau: ['cake', 'tarta', 'pastel', 'torte', 'kuchen', 'torta'],
-  danse: ['dance', 'dancing', 'baile', 'tanz', 'ballo', 'danser', 'первый танец', 'танец'],
+  danse: ['dance', 'dancing', 'baile', 'tanz', 'ballo', 'danser', 'первый танец', 'танец', '第一支舞', '跳舞'],
   soiree: ['party', 'fiesta', 'feier', 'festa', 'fete'],
   ceremonie: ['ceremony', 'ceremonia', 'zeremonie', 'trauung', 'cerimonia'],
-  'coucher de soleil': ['sunset', 'atardecer', 'sonnenuntergang', 'tramonto', 'golden hour', 'закат', 'семья на закате'],
+  'coucher de soleil': ['sunset', 'atardecer', 'sonnenuntergang', 'tramonto', 'golden hour', 'закат', 'семья на закате', '日落', '夕阳', '夕阳下的家人'],
   champagne: ['champan', 'sekt', 'prosecco', 'toast', 'brindis'],
   enfant: ['child', 'kid', 'kids', 'children', 'nino', 'kind', 'bambino', 'enfants'],
-  groupe: ['group', 'grupo', 'gruppe', 'gruppo', 'famille', 'family', 'familia', 'familie', 'famiglia', 'семья', 'групповое фото'],
+  groupe: ['group', 'grupo', 'gruppe', 'gruppo', 'famille', 'family', 'familia', 'familie', 'famiglia', 'семья', 'групповое фото', '家人', '合影'],
   diner: ['dinner', 'cena', 'abendessen', 'repas', 'meal'],
-  robe: ['dress', 'gown', 'vestido', 'kleid', 'abito', 'платье', 'белое платье', 'синее платье'],
+  robe: ['dress', 'gown', 'vestido', 'kleid', 'abito', 'платье', 'белое платье', 'синее платье', '连衣裙', '白色连衣裙', '蓝色连衣裙'],
   costume: ['suit', 'traje', 'anzug', 'abito'],
   sourire: ['smile', 'smiling', 'sonrisa', 'lacheln', 'sorriso', 'rires', 'laugh', 'laughing'],
   portrait: ['retrato', 'portrat', 'ritratto'],
@@ -39,7 +39,7 @@ export function normalise(text: string): string {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-zа-я0-9 ]+/g, ' ')
+    .replace(/[^a-zа-я\u4e00-\u9fff0-9 ]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -61,7 +61,7 @@ export function concepts(query: string): string[] {
       q = q.replace(` ${phrase} `, ' ')
     }
   }
-  for (const word of q.split(' ').filter((w) => w.length >= 3)) {
+  for (const word of q.split(' ').filter((w) => w.length >= 3 || /[\u4e00-\u9fff]/.test(w))) {
     found.push(CANONICAL.get(word) ?? word)
   }
   return [...new Set(found)]
