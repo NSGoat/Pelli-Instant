@@ -5,6 +5,7 @@ import { DecisionDot } from '@/components/ui/Decision'
 import type { Advice, ChatMessage, ChatState, PhotoView } from '@/lib/contract'
 import { cn } from '@/lib/cn'
 import { useT, type TKey } from '@/lib/i18n'
+import { composing, sendsMessage } from '@/lib/review/keyboard'
 import { adviceKey, useAdvisorStore, type Conversation } from '@/store/advisor-store'
 
 const EMPTY: Conversation = { messages: [], answer: null }
@@ -139,10 +140,11 @@ export function AdvisorChat({ photo, previewUrl }: { photo: PhotoView; previewUr
   const busy = conversation.answer !== null && conversation.answer.status !== 'failed'
   const advice = adviceState?.status === 'done' ? adviceState.advice : null
 
-  // Esc closes, from anywhere (the workspace's keys rest while a dialog is open).
+  // Esc closes, from anywhere (the workspace's keys rest while a dialog is
+  // open), but not while it cancels an input method's word.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !composing(e)) {
         e.preventDefault()
         closeChat()
       }
@@ -177,7 +179,7 @@ export function AdvisorChat({ photo, previewUrl }: { photo: PhotoView; previewUr
     setDraft('')
   }
   const onKeyDown = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+    if (sendsMessage(e.nativeEvent)) {
       e.preventDefault()
       send(draft)
     }

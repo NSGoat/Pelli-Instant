@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { leftToControl, resolveShortcut, resultEnterReviews, type KeyInput, type KeyTarget } from './keyboard'
+import {
+  composing,
+  leftToControl,
+  resolveShortcut,
+  resultEnterReviews,
+  sendsMessage,
+  type KeyInput,
+  type KeyTarget,
+} from './keyboard'
 
 function key(k: string, extra: Partial<KeyInput> = {}): KeyInput {
   const code = /^\d$/.test(k) ? `Digit${k}` : k.length === 1 ? `Key${k.toUpperCase()}` : k
@@ -48,6 +56,18 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut(key('Process', { code: 'Digit1' }), 'grid')).toBeNull()
     expect(resolveShortcut(key('1', { keyCode: 229 }), 'grid')).toBeNull()
     expect(resolveShortcut(key(' ', { code: 'Space', isComposing: true }), 'grid')).toBeNull()
+  })
+
+  it('sends a message with Enter, but not the Enter that ends an input method’s word', () => {
+    expect(sendsMessage(key('Enter'))).toBe(true)
+    expect(sendsMessage(key('Enter', { shiftKey: true }))).toBe(false)
+    expect(sendsMessage(key('Enter', { isComposing: true }))).toBe(false)
+    // WebKit (macOS): isComposing is false, keyCode says 229.
+    expect(sendsMessage(key('Enter', { isComposing: false, keyCode: 229 }))).toBe(false)
+    expect(sendsMessage(key('Enter', { keyCode: 13 }))).toBe(true)
+    // Esc that cancels the word is no Esc for the dialog.
+    expect(composing(key('Escape', { keyCode: 229 }))).toBe(true)
+    expect(composing(key('Escape', { keyCode: 27 }))).toBe(false)
   })
 
   it('reads digits from the physical row on AZERTY keyboards', () => {

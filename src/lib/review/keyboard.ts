@@ -48,6 +48,20 @@ export interface KeyInput {
 const LABEL_KEYS: Record<number, ColorLabel> = { 6: 'red', 7: 'yellow', 8: 'green', 9: 'blue' }
 const ARROWS: Record<string, Direction> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
 
+/**
+ * A key typed into an input method's text (Japanese, Chinese, Korean), not a
+ * command. WebKit (macOS) reports the key that ends a word with
+ * `isComposing` false: `keyCode` 229 or the key "Process" give it away.
+ */
+export function composing(e: Pick<KeyInput, 'key' | 'isComposing' | 'keyCode'>): boolean {
+  return Boolean(e.isComposing) || e.key === 'Process' || e.keyCode === 229
+}
+
+/** In a message field, Enter sends (⇧Enter breaks the line), unless it ends an input method's word. */
+export function sendsMessage(e: Pick<KeyInput, 'key' | 'shiftKey' | 'isComposing' | 'keyCode'>): boolean {
+  return e.key === 'Enter' && !e.shiftKey && !composing(e)
+}
+
 /** Digit of the physical number row / keypad (AZERTY users need no Shift). */
 function digitOf(e: KeyInput): number | null {
   const m = /^(?:Digit|Numpad)(\d)$/.exec(e.code)
@@ -67,8 +81,7 @@ function digitOf(e: KeyInput): number | null {
  * full screen (Lightroom's key).
  */
 export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutAction | null {
-  // A key typed into an input method's text (229, "Process" in WebKit) is no shortcut.
-  if (e.isComposing || e.key === 'Process' || e.keyCode === 229) return null
+  if (composing(e)) return null
   const mod = e.metaKey || e.ctrlKey
   // Keep the advertised Lightroom keys usable on a keyboard of another
   // script (Russian, Ukrainian, Korean, Japanese kana…): its physical key.
