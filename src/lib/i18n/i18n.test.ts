@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -130,6 +130,20 @@ describe('i18n', () => {
     expect(detectLanguage(['zh-Hans-HK'])).toBe('zh')
     expect(detectLanguage(['zh-SG'])).toBe('zh')
     expect(detectLanguage(['zh-CN', 'zh-TW'])).toBe('zh')
+  })
+
+  it('speaks Norwegian Bokmål', () => {
+    const photos = (count: number) => translate('nb', 'common.photos', { count })
+    expect(photos(0)).toBe('0 bilder')
+    expect(photos(1)).toBe('1 bilde')
+    expect(photos(1284)).toBe('1 284 bilder')
+    expect(formatShutter('1/250', 'nb')).toBe('1/250 s')
+    expect(formatShutter('0.5"', 'nb')).toBe('0,5 s')
+    expect(detectLanguage(['nb-NO'])).toBe('nb')
+    expect(detectLanguage(['no'])).toBe('nb')
+    expect(detectLanguage(['no-NO'])).toBe('nb')
+    expect(detectLanguage(['nn-NO'])).toBe('nb')
+    expect(detectLanguage(['nn'])).toBe('nb')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {

@@ -7,6 +7,7 @@ import { fr } from './locales/fr'
 import { it } from './locales/it'
 import { ja } from './locales/ja'
 import { ko } from './locales/ko'
+import { nb } from './locales/nb'
 import { nl } from './locales/nl'
 import { pl } from './locales/pl'
 import { pt } from './locales/pt'
@@ -20,9 +21,9 @@ export type Messages = Catalogue<typeof fr>
 export type TKey = MessageKey<typeof fr>
 export type Translate = (key: TKey, vars?: Vars) => string
 
-export const CATALOGUES: Record<Language, Messages> = { en, fr, es, de, it, pt, nl, pl, sv, zh, ru, ja, ko, 'zh-Hant': zhHant }
+export const CATALOGUES: Record<Language, Messages> = { en, fr, es, de, it, pt, nl, pl, sv, zh, ru, ja, ko, 'zh-Hant': zhHant, nb }
 /** The languages of Pelli, in Pelli's order. */
-export const LANGUAGES: Language[] = ['en', 'fr', 'es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant']
+export const LANGUAGES: Language[] = ['en', 'fr', 'es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb']
 
 /** Each language in its own words, for the language menu. */
 export const LANGUAGE_NAMES: Record<Language, string> = {
@@ -40,6 +41,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   ja: '日本語',
   ko: '한국어',
   'zh-Hant': '繁體中文',
+  nb: 'Norsk bokmål',
 }
 
 const LOCALES: Record<Language, string> = {
@@ -57,6 +59,7 @@ const LOCALES: Record<Language, string> = {
   ja: 'ja-JP',
   ko: 'ko-KR',
   'zh-Hant': 'zh-TW',
+  nb: 'nb-NO',
 }
 
 export function isLanguage(value: unknown): value is Language {
@@ -68,6 +71,8 @@ function languageOf(tag: string): string {
   const [base, ...subtags] = tag.toLowerCase().split(/[-_]/)
   // Traditional Chinese by its script, else by its region.
   if (base === 'zh' && !subtags.includes('hans') && subtags.some((s) => ['hant', 'tw', 'hk', 'mo'].includes(s))) return 'zh-Hant'
+  // Norwegian, Nynorsk included: Bokmål.
+  if (base === 'no' || base === 'nn') return 'nb'
   return base
 }
 

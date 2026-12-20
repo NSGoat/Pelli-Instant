@@ -1105,6 +1105,128 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("合照", "group photo"),
     ("生日", "birthday party"),
     ("夕陽", "sunset"),
+    // ---- Norwegian Bokmål --------------------------------------------------
+    ("brud", "bride"),
+    ("bruden", "bride"),
+    ("brudgom", "groom"),
+    ("brudgommen", "groom"),
+    ("brudepar", "bride and groom"),
+    ("brudeparet", "bride and groom"),
+    ("paret", "couple"),
+    ("barna", "children"),
+    ("barnet", "child"),
+    ("familien", "family"),
+    ("gjester", "guests"),
+    ("gjestene", "guests"),
+    ("foreldre", "parents"),
+    ("mor", "mother"),
+    ("mamma", "mother"),
+    ("pappa", "father"),
+    ("bestemor", "grandmother"),
+    ("bestefar", "grandfather"),
+    ("forlover", "best man"),
+    ("forlovere", "witnesses"),
+    ("brudepike", "bridesmaid"),
+    ("brudepiker", "bridesmaids"),
+    ("kvinne", "woman"),
+    ("mann", "man"),
+    ("jente", "girl"),
+    ("gutt", "boy"),
+    ("venner", "friends"),
+    ("venninner", "friends"),
+    ("hunden", "dog"),
+    ("katt", "cat"),
+    ("katten", "cat"),
+    ("brudebukett", "bridal bouquet"),
+    ("brudebuketten", "bridal bouquet"),
+    ("bukett", "bouquet of flowers"),
+    ("buketten", "bouquet of flowers"),
+    ("blomster", "flowers"),
+    ("blomst", "flower"),
+    ("gifteringer", "wedding rings"),
+    ("ringer", "rings"),
+    ("bryllupskake", "wedding cake"),
+    ("kake", "cake"),
+    ("stearinlys", "candles"),
+    ("bil", "car"),
+    ("bilen", "car"),
+    ("sminke", "makeup"),
+    ("pynt", "decoration"),
+    ("brudekjole", "wedding dress"),
+    ("kjole", "dress"),
+    ("kjolen", "dress"),
+    ("slør", "veil"),
+    ("jakke", "jacket"),
+    ("skjorte", "shirt"),
+    ("bukse", "trousers"),
+    ("skjørt", "skirt"),
+    ("sko", "shoes"),
+    ("sløyfe", "bow tie"),
+    ("briller", "glasses"),
+    ("solbriller", "sunglasses"),
+    ("paraply", "umbrella"),
+    ("bunad", "norwegian folk costume"),
+    ("rød", "red"),
+    ("rødt", "red"),
+    ("blå", "blue"),
+    ("blått", "blue"),
+    ("grønn", "green"),
+    ("grønt", "green"),
+    ("gul", "yellow"),
+    ("gult", "yellow"),
+    ("svart", "black"),
+    ("hvit", "white"),
+    ("hvitt", "white"),
+    ("lilla", "purple"),
+    ("oransje", "orange"),
+    ("grå", "gray"),
+    ("grått", "gray"),
+    ("sølv", "silver"),
+    ("kirke", "church"),
+    ("kirken", "church"),
+    ("rådhus", "town hall"),
+    ("stranden", "beach"),
+    ("hav", "sea"),
+    ("havet", "sea"),
+    ("fjell", "mountain"),
+    ("fjellet", "mountain"),
+    ("skog", "forest"),
+    ("skogen", "forest"),
+    ("slott", "castle"),
+    ("innsjø", "lake"),
+    ("elv", "river"),
+    ("byen", "city"),
+    ("scenen", "stage"),
+    ("vielse", "ceremony"),
+    ("seremoni", "ceremony"),
+    ("bryllup", "wedding"),
+    ("brudevals", "first dance"),
+    ("første dans", "first dance"),
+    ("dansen", "dancing"),
+    ("kyss", "kiss"),
+    ("kysset", "kiss"),
+    ("klem", "hug"),
+    ("smil", "smiling"),
+    ("tårer", "tears"),
+    ("skål", "toast"),
+    ("middag", "dinner"),
+    ("fest", "party"),
+    ("forberedelser", "getting ready"),
+    ("portrett", "portrait"),
+    ("gruppebilde", "group photo"),
+    ("gruppebilder", "group photo"),
+    ("svart-hvitt", "black and white"),
+    ("svarthvitt", "black and white"),
+    ("bursdag", "birthday party"),
+    ("solnedgang", "sunset"),
+    ("solnedgangen", "sunset"),
+    ("soloppgang", "sunrise"),
+    ("natt", "night"),
+    ("regn", "rain"),
+    ("snø", "snow"),
+    ("snøen", "snow"),
+    ("motlys", "backlit"),
+    ("silhuett", "silhouette"),
 ];
 
 /// Little words that carry no meaning for CLIP.
@@ -1114,7 +1236,8 @@ const STOP_WORDS: &[&str] = &[
     "e", "con", "nel", "della", "dei", "的", "在", "和", "与", "有", "下", "上", "里", "中", "穿", "着", "в", "во",
     "на", "с", "со", "и", "у", "к", "по", "под", "для", "из", "от", "за", "の", "と", "を", "に", "で", "は", "が",
     "も", "や", "へ", "た", "から", "まで", "은", "는", "이", "가", "을", "를", "과", "와", "의", "에", "도", "만",
-    "로", "들", "랑", "에서", "으로", "하고", "속", "위", "與", "著", "裡", "裏", "穿著",
+    "로", "들", "랑", "에서", "으로", "하고", "속", "위", "與", "著", "裡", "裏", "穿著", "og", "på", "med", "av",
+    "det",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -1126,8 +1249,10 @@ const COLOURS: &[&str] = &[
 
 /// German colours come before their noun ("rotes Kleid"); French, Spanish
 /// and Italian ones after it ("robe rouge").
-const COLOURS_BEFORE: &[&str] =
-    &["rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern"];
+const COLOURS_BEFORE: &[&str] = &[
+    "rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern", "gul", "gult", "svart",
+    "hvit", "hvitt", "lilla", "oransje", "gull",
+];
 
 /// Whether this colour of the glossary comes before its noun: also in every
 /// language of the glossary that isn't written in the Latin alphabet.
@@ -1491,6 +1616,16 @@ mod tests {
         assert_eq!(to_clip_prompt("穿著婚紗的新娘"), "a photo of wedding dress, bride");
         assert_eq!(to_clip_prompt("海邊的小孩和狗"), "a photo of beach, child, dog");
         assert_eq!(to_clip_prompt("第一支舞"), "a photo of first dance");
+    }
+
+    #[test]
+    fn norwegian_bokmal_search() {
+        assert_eq!(to_clip_prompt("brud bukett"), "a photo of bride, bouquet of flowers");
+        assert_eq!(to_clip_prompt("blå kjole"), "a photo of blue dress");
+        assert_eq!(to_clip_prompt("hvit kjole"), "a photo of white dress");
+        assert_eq!(to_clip_prompt("familie i solnedgang"), "a photo of family, i, sunset");
+        assert_eq!(to_clip_prompt("røde blomster"), "a photo of red flowers");
+        assert_eq!(to_clip_prompt("brudevals"), "a photo of first dance");
     }
 
     #[test]

@@ -6,7 +6,7 @@ Sorting never calls this API: the app sorts without an account, without a quota 
 
 - Base URL: `https://app.pelli.io`. Routes are `POST {base}/api/cull/<route>` with a JSON body (send `{}` when a route takes no input), except `GET plus/offer`; answers are JSON (`telemetry` answers `204` without body).
 - Another Pelli (staging, local, the fake): set `PELLI_API_URL`. **Release builds read it when they are compiled, never at run time**, so an official build always talks to the Pelli it was built for (a fake Pelli would hand out Plus); debug builds (`pnpm tauri dev`, `pnpm app:fake-pelli`, the dev bridge) also read it at run time (`cull_engine::pelli::api_url`).
-- Headers: `User-Agent: PelliInstant/<version> (<macos|windows|linux>)` and `Accept-Language`: the app language (`en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `sv`, `zh`, `ru`, `ja`, `ko`, `zh-Hant`), which localises `account.planLabel`, the price label and error messages.
+- Headers: `User-Agent: PelliInstant/<version> (<macos|windows|linux>)` and `Accept-Language`: the app language (`en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `sv`, `zh`, `ru`, `ja`, `ko`, `zh-Hant`, `nb`), which localises `account.planLabel`, the price label and error messages.
 - Bearer routes take `Authorization: Bearer <accessToken>` (the token from `auth/check-session`, valid 30 days). There is no refresh token: on `401` sign in again.
 
 ## Errors
