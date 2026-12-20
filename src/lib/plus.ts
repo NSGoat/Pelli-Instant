@@ -62,7 +62,7 @@ const EURO_REGIONS = new Set(
 )
 
 /** Languages spoken mostly in Europe, for a locale tag without region. */
-const EURO_LANGUAGES = new Set(['fr', 'es', 'de', 'it', 'nl', 'pl', 'sv'])
+const EURO_LANGUAGES = new Set(['fr', 'es', 'de', 'it', 'nl', 'pl', 'sv', 'nb', 'no', 'nn', 'da', 'fi', 'cs', 'uk'])
 
 /** Currency of the offline price, from the computer's locales (region first, then language). */
 export function fallbackCurrency(locales: readonly string[] = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language])): 'eur' | 'usd' {

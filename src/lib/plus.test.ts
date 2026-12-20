@@ -32,6 +32,8 @@ describe('Plus helpers', () => {
     expect(fallbackCurrency(['en-US'])).toBe('usd')
     expect(fallbackCurrency(['pt-BR'])).toBe('usd')
     expect(fallbackCurrency(['sv'])).toBe('eur')
+    for (const tag of ['nb', 'da', 'fi', 'cs', 'uk']) expect(fallbackCurrency([tag])).toBe('eur')
+    for (const tag of ['ja', 'ko', 'zh', 'tr']) expect(fallbackCurrency([tag])).toBe('usd')
     expect(fallbackCurrency(['en'])).toBe('usd')
     expect(fallbackCurrency([])).toBe('usd')
   })
