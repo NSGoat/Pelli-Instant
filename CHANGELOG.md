@@ -5,6 +5,24 @@ becomes the text of its GitHub release and the `notes` of `latest.json`: the
 in-app announcement of a new version shows its first points, in English, or
 in French from the `Français` block.
 
+## 1.2.0 — 2026-12-20
+
+- **The AI advisor, with Plus**: a frank comment on the photo in the loupe, at most two strengths and two weaknesses, each tied to something you can see, and a conversation to ask it about the photo. It runs on your computer, even offline, and never changes the verdict; your photos are never sent. Install it from *Settings → AI advisor* (a 3.4 GB download). On a Mac with Apple silicon or a Windows PC with a graphics card it takes a few seconds per photo; without a usable graphics card it runs on the processor, more slowly.
+- **Eleven new languages**: Japanese, Korean, Simplified Chinese, Traditional Chinese, Russian, Ukrainian, Turkish, Czech, Finnish, Danish and Norwegian, for twenty in all. AI search also understands Chinese and Russian, and the shortcuts work on every keyboard layout.
+- **A large close-up of the main face** beside a portrait photo in the loupe, to check the eyes and the expression without zooming: V switches between the eyes, the face and the whole head (the framing stays from one photo to the next), ⇧V goes to the next face.
+- The confirmation of a mark now shows at the bottom of the screen instead of over the photo, and goes away when you undo.
+- The Windows installer now closes the advisor before replacing it, so updates install even while it is commenting a photo.
+
+<details><summary>Français</summary>
+
+- **Le conseiller IA, avec Plus** : un commentaire franc sur la photo dans la loupe, au plus deux points forts et deux points faibles, chacun lié à un détail visible, et une conversation pour l'interroger sur la photo. Il tourne sur votre ordinateur, même hors ligne, et ne change jamais le verdict ; vos photos ne sont jamais envoyées. Installez-le depuis *Réglages → Conseiller IA* (un téléchargement de 3,4 Go). Sur un Mac Apple Silicon ou un PC Windows avec carte graphique, il prend quelques secondes par photo ; sans carte graphique utilisable, il tourne sur le processeur, plus lentement.
+- **Onze nouvelles langues** : japonais, coréen, chinois simplifié, chinois traditionnel, russe, ukrainien, turc, tchèque, finnois, danois et norvégien, soit vingt en tout. La recherche IA comprend aussi le chinois et le russe, et les raccourcis fonctionnent avec toutes les dispositions de clavier.
+- **Un grand gros plan du visage principal** à côté d'une photo en portrait dans la loupe, pour vérifier les yeux et l'expression sans zoomer : V passe des yeux au visage puis à la tête entière (le cadrage reste d'une photo à l'autre), ⇧V passe au visage suivant.
+- La confirmation d'une note s'affiche maintenant en bas de l'écran au lieu de recouvrir la photo, et disparaît quand vous annulez.
+- L'installeur Windows ferme maintenant le conseiller avant de le remplacer : les mises à jour s'installent même pendant qu'il commente une photo.
+
+</details>
+
 ## 1.1.3 — 2026-12-16
 
 - **On Windows, Pelli Instant now opens on computers without Microsoft's Visual C++ runtime.** It installed, then didn't start, with *MSVCP140.dll was not found* (or MSVCP140_1.dll): the runtime is now installed with the app. If the previous version didn't open, download this one and install it over it.
