@@ -1,8 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import type { ColorLabel, FinalDecision, Language, XmpExportOptions } from '@/lib/contract'
-import { isLanguage } from '@/lib/i18n'
-import { resolveLabelLanguage } from '@/lib/label-names'
+import { LABEL_LANGUAGES, resolveLabelLanguage } from '@/lib/label-names'
 import type { Framing } from '@/lib/review/close-up'
 
 /** Stars (0..5, -1 = rejected) and colour label the XMP sidecars get for each decision. */
@@ -83,7 +82,8 @@ export function migratePrefs(persisted: unknown): Partial<PrefsState> {
     xmpMapping: {
       rating: { ...DEFAULT_XMP_MAPPING.rating, ...mapping.rating },
       label: { ...DEFAULT_XMP_MAPPING.label, ...mapping.label },
-      labelLanguage: isLanguage(mapping.labelLanguage) ? mapping.labelLanguage : null,
+      // Only a language Lightroom names labels in (not Japanese, say): else the app language's.
+      labelLanguage: LABEL_LANGUAGES.find((l) => l === mapping.labelLanguage) ?? null,
     },
   }
 }
