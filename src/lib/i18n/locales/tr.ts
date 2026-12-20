@@ -55,7 +55,7 @@ export const tr: Catalogue<typeof fr> = {
     emptyBody: 'Pelli Instant JPEG, TIFF, PNG ve tüm büyük markaların RAW dosyalarını okur. Alt klasörleri dahil etmeyi deneyin.',
     chooseAnother: 'Başka bir klasör seç',
     title: 'Ayıklamaya hazır',
-    criteria: 'Yapay zekânın baktıkları',
+    criteria: 'Yapay zekânın kontrol ettikleri',
     customize: 'Özelleştir',
     start: { one: 'Fotoğrafı ayıkla', other: '{count} fotoğrafı ayıkla' },
     remember: 'Sonraki çekimler için hatırla',
@@ -214,7 +214,7 @@ export const tr: Catalogue<typeof fr> = {
   marks: {
     pick: 'Tut',
     reject: 'Ele',
-    rating: 'Puan',
+    rating: 'Derecelendirme',
     stars: { zero: 'Yıldız yok', one: '{count} yıldız', other: '{count} yıldız' },
     label: 'Etiket',
     labels: {
@@ -225,7 +225,7 @@ export const tr: Catalogue<typeof fr> = {
       blue: 'Mavi',
       purple: 'Mor',
     },
-    noRating: 'Puan yok',
+    noRating: 'Derecelendirme yok',
     noLabel: 'Etiket yok',
     flash: {
       picked: 'Tutuldu',
@@ -362,7 +362,7 @@ export const tr: Catalogue<typeof fr> = {
   export: {
     title: 'Ayıklamayı dışa aktar',
     cards: {
-      xmp: 'Lightroom için puanlar',
+      xmp: 'Lightroom için derecelendirmeler',
       xmpBody: 'Her RAW dosyasının yanındaki .xmp dosyasında yıldızlar, renk etiketleri ve bayraklar. Fotoğraflarınız asla değiştirilmez.',
       copy: { one: 'Seçilen fotoğrafı kopyala', other: 'Seçilen {count} fotoğrafı kopyala' },
       copyBody: 'RAW ve JPEG, istediğiniz klasöre. Orijinaller yerinde kalır.',
@@ -373,7 +373,7 @@ export const tr: Catalogue<typeof fr> = {
       gallery: { one: 'Seçilen fotoğrafı Pelli’ye gönder', other: 'Seçilen {count} fotoğrafı Pelli’ye gönder' },
     },
     xmp: {
-      noRaw: 'Bu klasörde RAW yok: Lightroom, JPEG puanlarını dosyanın içinden okur. Seçimi bir klasöre kopyalayın, Pelli’ye gönderin ya da elenenleri kenara ayırın.',
+      noRaw: 'Bu klasörde RAW yok: Lightroom, JPEG derecelendirmelerini dosyanın içinden okur. Seçimi bir klasöre kopyalayın, Pelli’ye gönderin ya da elenenleri kenara ayırın.',
     },
     xmpMap: {
       title: 'Her karar için XMP’ye yazılanlar',
@@ -523,7 +523,7 @@ export const tr: Catalogue<typeof fr> = {
         detailsCopied: 'Ayrıntılar kopyalandı',
         readyToast: 'Maksimum hassasiyet hazır',
       },
-      intro: 'Yapay zekânın her yeni çekimde baktıkları. Her çekim kendi ölçütlerini korur: analizden önce ve inceleme sırasında değiştirebilirsiniz.',
+      intro: 'Yapay zekânın her yeni çekimde kontrol ettikleri. Her çekim kendi ölçütlerini korur: analizden önce ve inceleme sırasında değiştirebilirsiniz.',
       reset: 'Varsayılanlara dön',
     },
     general: {
@@ -810,7 +810,7 @@ export const tr: Catalogue<typeof fr> = {
     voiceOn: 'Sesi aç',
     welcome: {
       eyebrow: 'Ücretsiz · Sınırsız · Hesap gerekmez',
-      title: 'Çekiminiz bir anda ayıklanmış.',
+      title: 'Çekiminiz bir anda ayıklandı.',
       body: 'Pelli Instant bulanık kareleri, kapalı gözleri ve kopyaları kenara ayırır, en iyileri öne çıkarır.',
       facts: {
         local: '%100 bilgisayarınızda',
@@ -842,7 +842,7 @@ export const tr: Catalogue<typeof fr> = {
       title: 'Ayıklamanız doğrudan Lightroom’da.',
       body: 'Yıldızlar ve renk etiketleri Lightroom, Capture One ve Bridge’de görünür. Seçimi bir klasöre de kopyalayabilirsiniz. Orijinalleriniz asla değiştirilmez.',
       window: 'Ekim çekimleri',
-      done: 'Puanlar eklendi',
+      done: 'Derecelendirmeler eklendi',
     },
     precision: {
       title: 'Hassas ya da çok hassas.',
@@ -861,7 +861,7 @@ export const tr: Catalogue<typeof fr> = {
     section: 'Danışman',
     strengths: 'Güçlü yanlar',
     issues: 'Zayıf yanlar',
-    nothing: 'Bu fotoğraf hakkında söylenecek özel bir şey yok.',
+    nothing: 'Bu fotoğrafla ilgili belirgin bir yorum yok.',
     local: 'Bilgisayarınızda yazıldı',
     localSeconds: 'Bilgisayarınızda {seconds} içinde yazıldı',
     failed: 'Danışman bu fotoğrafı yorumlayamadı.',
