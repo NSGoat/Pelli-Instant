@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi', 'cs', 'tr'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi', 'cs', 'tr', 'uk'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -186,6 +186,16 @@ describe('i18n', () => {
     expect(formatShutter('1/250', 'tr')).toBe('1/250 sn')
     expect(formatShutter('0.5"', 'tr')).toBe('0,5 sn')
     expect(detectLanguage(['tr-TR'])).toBe('tr')
+  })
+
+  it('speaks Ukrainian', () => {
+    const photos = (count: number) => translate('uk', 'common.photos', { count })
+    expect(photos(0)).toBe('0 фото')
+    expect(photos(1)).toBe('1 фото')
+    expect(photos(1284)).toBe('1 284 фото')
+    expect(formatShutter('1/250', 'uk')).toBe('1/250 с')
+    expect(formatShutter('0.5"', 'uk')).toBe('0,5 с')
+    expect(detectLanguage(['uk-UA', 'ru-RU'])).toBe('uk')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {

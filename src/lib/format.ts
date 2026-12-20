@@ -182,8 +182,8 @@ export function formatAperture(value: number | null, language?: Language): strin
 }
 
 /** Seconds and millimetres where they aren't written "s" and "mm". */
-const SECONDS: Partial<Record<Language, string>> = { ru: 'с', ja: '秒', ko: '초', 'zh-Hant': '秒', nb: 's', da: 's', fi: 's', cs: 's', tr: 'sn' }
-const MILLIMETRES: Partial<Record<Language, string>> = { ru: 'мм' }
+const SECONDS: Partial<Record<Language, string>> = { ru: 'с', ja: '秒', ko: '초', 'zh-Hant': '秒', nb: 's', da: 's', fi: 's', cs: 's', tr: 'sn', uk: 'с' }
+const MILLIMETRES: Partial<Record<Language, string>> = { ru: 'мм', uk: 'мм' }
 
 /** The engine provides a fraction ("1/250") or a number of seconds with a quote ("0.5""). */
 export function formatShutter(value: string | null, language?: Language): string | null {

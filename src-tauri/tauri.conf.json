@@ -105,7 +105,8 @@
           "Danish",
           "Finnish",
           "Czech",
-          "Turkish"
+          "Turkish",
+          "Ukrainian"
         ],
         "customLanguageFiles": {
           "Danish": "installer/Danish.nsh",

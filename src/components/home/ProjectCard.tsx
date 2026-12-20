@@ -46,7 +46,7 @@ export const ProjectCard = memo(function ProjectCard({
   fluid?: boolean
 }) {
   const t = useT()
-  const wrapMetadata = useLanguage() === 'ru'
+  const wrapMetadata = ['ru', 'uk'].includes(useLanguage())
   const openProject = useAppStore((s) => s.openProject)
   const removeProject = useAppStore((s) => s.removeProject)
   const [confirm, setConfirm] = useState(false)

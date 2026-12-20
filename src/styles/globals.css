@@ -20,7 +20,8 @@
 }
 
 /* Cabinet Grotesk has no Cyrillic. */
-:lang(ru) {
+:lang(ru),
+:lang(uk) {
   --font-sans: 'Segoe UI', system-ui, sans-serif;
 }
 
