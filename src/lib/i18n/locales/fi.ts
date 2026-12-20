@@ -74,7 +74,7 @@ export const fi: Catalogue<typeof fr> = {
     subjectOutOfFocusArtistic: 'Ei tarkisteta, kun taiteellista epäterävyyttä kunnioitetaan.',
     artisticBlur: 'Kunnioita taiteellista epäterävyyttä',
     artisticBlurHint: 'Hylkää epäterävyyden vuoksi vain, kun mikään ei ole terävää.',
-    artisticBlurDetail: 'Bokehia, lyhyttä syväterävyyttä ja tarkoituksellista epäterävyyttä varten: selvästi pehmeä kuva siirtyy kohtaan ”Tarkistettavat” eikä hylättyihin, lievää pehmeyttä ei enää merkitä eikä kohteen tarkennusta tarkisteta.',
+    artisticBlurDetail: 'Bokehia, kapeaa syväterävyyttä ja tarkoituksellista epäterävyyttä varten: selvästi pehmeä kuva siirtyy kohtaan ”Tarkistettavat” eikä hylättyihin, lievää pehmeyttä ei enää merkitä eikä kohteen tarkennusta tarkisteta.',
     artisticBlurShort: 'Taiteellinen epäterävyys',
     eyesClosedHint: 'Räpäytys, myös ryhmäkuvassa.',
     underexposed: 'Alivalotus',
@@ -214,7 +214,7 @@ export const fi: Catalogue<typeof fr> = {
   marks: {
     pick: 'Säilytä',
     reject: 'Hylkää',
-    rating: 'Arvostelu',
+    rating: 'Luokitus',
     stars: { zero: 'Ei tähtiä', one: '{count} tähti', other: '{count} tähteä' },
     label: 'Värimerkki',
     labels: {
@@ -225,18 +225,18 @@ export const fi: Catalogue<typeof fr> = {
       blue: 'Sininen',
       purple: 'Violetti',
     },
-    noRating: 'Ei arvostelua',
+    noRating: 'Ei luokitusta',
     noLabel: 'Ei värimerkkiä',
     flash: {
       picked: 'Säilytetty',
       rejected: 'Hylätty',
       unflagged: 'Lippu poistettu',
       labels: {
-        red: 'Punainen merkki',
-        yellow: 'Keltainen merkki',
-        green: 'Vihreä merkki',
-        blue: 'Sininen merkki',
-        purple: 'Violetti merkki',
+        red: 'Punainen värimerkki',
+        yellow: 'Keltainen värimerkki',
+        green: 'Vihreä värimerkki',
+        blue: 'Sininen värimerkki',
+        purple: 'Violetti värimerkki',
       },
     },
     applied: { one: '{count} kuva päivitetty', other: '{count} kuvaa päivitetty' },
@@ -338,7 +338,7 @@ export const fi: Catalogue<typeof fr> = {
     reject: 'Hylkää',
     unflag: 'Poista lippu',
     stars: 'Tähdet',
-    labels: 'Punainen, keltainen, vihreä ja sininen merkki',
+    labels: 'Punainen, keltainen, vihreä ja sininen värimerkki',
     loupe: 'Luuppi',
     compare: 'Vertaa',
     group: 'Avaa sarja',
@@ -362,7 +362,7 @@ export const fi: Catalogue<typeof fr> = {
   export: {
     title: 'Vie lajittelu',
     cards: {
-      xmp: 'Arvostelut Lightroomiin',
+      xmp: 'Luokitukset Lightroomiin',
       xmpBody: 'Tähdet, värimerkit ja liput .xmp-tiedostoon jokaisen RAW-kuvan viereen. Kuviasi ei koskaan muuteta.',
       copy: { one: 'Kopioi valittu kuva', other: 'Kopioi {count} valittua kuvaa' },
       copyBody: 'RAW ja JPEG valitsemaasi kansioon. Alkuperäiset jäävät paikoilleen.',
@@ -373,7 +373,7 @@ export const fi: Catalogue<typeof fr> = {
       gallery: { one: 'Lähetä valittu kuva Pelliin', other: 'Lähetä {count} valittua Pelliin' },
     },
     xmp: {
-      noRaw: 'Kansiossa ei ole RAW-kuvia: Lightroom lukee JPEG-kuvan arvostelut itse tiedostosta. Kopioi valitut kansioon, lähetä ne Pelliin tai siirrä hylätyt sivuun.',
+      noRaw: 'Kansiossa ei ole RAW-kuvia: Lightroom lukee JPEG-kuvan luokitukset itse tiedostosta. Kopioi valitut kansioon, lähetä ne Pelliin tai siirrä hylätyt sivuun.',
     },
     xmpMap: {
       title: 'XMP:hen kirjoitetaan jokaisesta päätöksestä',
@@ -492,7 +492,7 @@ export const fi: Catalogue<typeof fr> = {
           body: 'Nopea ja jo hyvin tarkka. Sisältyy sovellukseen.',
         },
         maximum: {
-          title: 'Enimmäis',
+          title: 'Maksimi',
           body: 'Suuremmat mallit tarkimpiin valintoihin: ryhmäkuvat, sarjat ja kohteet ilman kasvoja. Analyysi on hitaampi.',
         },
         toDownload: '{size} ladattavaa',
@@ -842,7 +842,7 @@ export const fi: Catalogue<typeof fr> = {
       title: 'Lajittelusi suoraan Lightroomiin.',
       body: 'Tähdet ja värimerkit näkyvät Lightroomissa, Capture Onessa ja Bridgessä. Voit myös kopioida valitut kansioon. Alkuperäisiä ei koskaan muuteta.',
       window: 'Lokakuun kuvaukset',
-      done: 'Arvostelut lisätty',
+      done: 'Luokitukset lisätty',
     },
     precision: {
       title: 'Tarkka tai hyvin tarkka.',
@@ -861,7 +861,7 @@ export const fi: Catalogue<typeof fr> = {
     section: 'Neuvoja',
     strengths: 'Vahvuudet',
     issues: 'Heikkoudet',
-    nothing: 'Tästä kuvasta ei ole mitään erityistä sanottavaa.',
+    nothing: 'Tästä kuvasta ei ole erityistä huomautettavaa.',
     local: 'Kirjoitettu tietokoneellasi',
     localSeconds: 'Kirjoitettu tietokoneellasi ajassa {seconds}',
     failed: 'Neuvoja ei voinut kommentoida tätä kuvaa.',
