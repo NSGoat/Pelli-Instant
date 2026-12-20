@@ -261,11 +261,18 @@ fn native(language: &str) -> &'static [Script] {
     }
 }
 
+/// Modifier letters of no script: Ukrainian's apostrophe (ʼ, U+02BC) and
+/// its neighbours (ʹ ʺ ʻ ʽ ʾ ʿ), which any language may write.
+fn neutral(c: char) -> bool {
+    matches!(c as u32, 0x02B9..=0x02BF)
+}
+
 /// A letter of a script `language` does not write in (the model sometimes
 /// slips a Chinese character into a French or a Korean sentence).
 fn foreign_script(s: &str, language: &str) -> bool {
     s.chars().any(|c| {
         c.is_alphabetic()
+            && !neutral(c)
             && match script(c) {
                 Some(Script::Latin) => false,
                 Some(sc) => !native(language).contains(&sc),
@@ -439,11 +446,15 @@ mod tests {
         for (text, language) in [
             (r#"{"strengths":["улыбка невесты слева, мягкий свет"],"issues":[]}"#, "ru"),
             (r#"{"strengths":["усмішка нареченої ліворуч, м’яке світло"],"issues":[]}"#, "uk"),
+            // The Ukrainian apostrophe, a modifier letter (U+02BC).
+            (r#"{"strengths":["Мʼяке світло падає на обличчя…"],"issues":["Пʼять облич у тіні."]}"#, "uk"),
             (r#"{"strengths":["brudens smil til venstre, mykt lys"],"issues":[]}"#, "nb"),
             (r#"{"strengths":["nevěstin úsměv vlevo, měkké světlo"],"issues":[]}"#, "cs"),
         ] {
             assert_eq!(keep(text, language).retry, None, "{language}");
         }
+        let c = keep(r#"{"strengths":["Мʼяке світло падає на обличчя…"],"issues":[]}"#, "uk");
+        assert_eq!(c.advice.strengths, ["Мʼяке світло падає на обличчя…"]);
         // Turkish keeps the dot of i in capitals.
         let c = keep(
             r#"{"strengths":["ışık yumuşak ve gelin solda gülümsüyor"],"issues":["iki kişinin gözü kapalı"]}"#,
