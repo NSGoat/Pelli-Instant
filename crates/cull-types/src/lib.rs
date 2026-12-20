@@ -612,7 +612,7 @@ pub enum LabelLanguage {
 }
 
 impl LabelLanguage {
-    pub const ALL: [LabelLanguage; 10] = [
+    pub const ALL: [LabelLanguage; 11] = [
         LabelLanguage::En,
         LabelLanguage::Fr,
         LabelLanguage::Es,

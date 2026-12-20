@@ -232,7 +232,7 @@ builds there.
 - **Interface strings** live in all the catalogues of `src/lib/i18n/locales`
   (`fr.ts` is the reference: the types come from it); a test fails if a key
   or a `{placeholder}` is missing from one of them. Plurals take `one` and
-  `other`, plus `few` and `many` where the language needs them (Polish and Russian). A
+  `other`, plus `few` and `many` where the language needs them (Polish, Russian). A
   new language is a new file there, plus `CATALOGUES`, `LANGUAGES`,
   `LANGUAGE_NAMES` and `LOCALES` in `src/lib/i18n/index.ts`, `Language` in
   `src/lib/contract.ts`, `LANGUAGES` in `crates/cull-engine/src/settings.rs`,
