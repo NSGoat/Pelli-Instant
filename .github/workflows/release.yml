@@ -271,6 +271,16 @@ jobs:
           pnpm tauri build ${{ matrix.config }} ${PELLI_NO_UPDATER_CONFIG:-} \
             --target ${{ matrix.target }} --features ${{ matrix.features }}
 
+      # A DLL that only Visual Studio installs would go unnoticed here, and the
+      # app or the advisor wouldn't start on a fresh Windows.
+      - name: Every DLL is shipped (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          node scripts/check-windows-dlls.mjs src-tauri/windows \
+            "target/${{ matrix.target }}/release/Pelli Instant.exe" \
+            src-tauri/binaries/*.exe src-tauri/windows/*.dll
+
       # Nothing is published unless Apple accepted the build and the ticket is
       # stapled into the DMG users download. A congested notary service
       # delays the release rather than shipping an unverifiable one. Polled
