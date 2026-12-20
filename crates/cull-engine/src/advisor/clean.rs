@@ -186,7 +186,8 @@ const VAGUE: &[&str] = &[
     "균형 잡힌 구도",
 ];
 
-/// What the rules forbid to mention (the engine and its numbers).
+/// What the rules forbid to mention (the engine and its numbers). Latin
+/// words count whole only ("artifacts" is no "facts").
 const ENGINE_WORDS: &[&str] = &[
     "facts",
     "moteur de tri",
@@ -194,6 +195,7 @@ const ENGINE_WORDS: &[&str] = &[
     "the engine",
     "le moteur",
     "score",
+    "scores",
     "%",
     "分数",
     "分數",
@@ -206,6 +208,18 @@ const ENGLISH_MARKERS: &[&str] = &[" the ", " and ", " with ", " is ", " are ", 
 
 /// Sentence ends, Chinese and Japanese ones included.
 const ENDS: [char; 7] = ['.', '!', '?', '…', '。', '！', '？'];
+
+/// `text` mentions `word`: as a whole word when it starts or ends with a
+/// Latin letter or digit (the other scripts, and `%`, anywhere).
+fn mentions(text: &str, word: &str) -> bool {
+    let bounded_start = word.chars().next().is_some_and(|c| c.is_ascii_alphanumeric());
+    let bounded_end = word.chars().next_back().is_some_and(|c| c.is_ascii_alphanumeric());
+    text.match_indices(word).any(|(i, _)| {
+        let glued_before = bounded_start && text[..i].chars().next_back().is_some_and(char::is_alphanumeric);
+        let glued_after = bounded_end && text[i + word.len()..].chars().next().is_some_and(char::is_alphanumeric);
+        !glued_before && !glued_after
+    })
+}
 
 fn normalise(s: &str) -> String {
     s.trim().trim_end_matches(['.', '!', '…', '。', '！']).trim().to_lowercase()
@@ -293,7 +307,7 @@ fn tidy(item: &str, strength: bool, language: &str) -> Option<String> {
     if lower.chars().count() < if dense { 3 } else { 4 } || PLACEHOLDERS.contains(&lower.as_str()) {
         return None;
     }
-    if ENGINE_WORDS.iter().any(|w| lower.contains(w)) {
+    if ENGINE_WORDS.iter().any(|w| mentions(&lower, w)) {
         return None;
     }
     if strength && VAGUE.iter().any(|w| lower.contains(w)) {
@@ -468,6 +482,22 @@ mod tests {
         assert_eq!((c.advice.issues.len(), c.retry), (1, None));
         // An empty answer is no wrong language.
         assert_eq!(keep(r#"{"strengths":[],"issues":[]}"#, "zh").retry, None);
+    }
+
+    #[test]
+    fn engine_words_count_whole() {
+        let c = clean(
+            r#"{"strengths":["The sky is clean, without compression artifacts."],
+                "issues":["Les artefacts du bruit se voient dans les ombres.","The facts say it is soft.","Its scores are low."]}"#,
+            Verdict::Keep,
+            "en",
+        )
+        .unwrap();
+        assert_eq!(c.advice.strengths, ["The sky is clean, without compression artifacts."]);
+        assert_eq!(c.advice.issues, ["Les artefacts du bruit se voient dans les ombres."]);
+        assert!(mentions("le score est bas", "score") && mentions("90% net", "%"));
+        assert!(!mentions("underscored", "score") && !mentions("the engineer", "the engine"));
+        assert!(mentions("分数很低", "分数"));
     }
 
     #[test]
