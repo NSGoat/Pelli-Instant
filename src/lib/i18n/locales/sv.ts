@@ -867,6 +867,7 @@ export const sv: Catalogue<typeof fr> = {
         intelMac: 'Rådgivaren kräver en Mac med Apple-chip (M1 eller senare).',
         noGpu: 'Inget användbart grafikkort: rådgivaren körs på processorn, långsamt.',
         helperMissing: 'Den här versionen av appen innehåller inte rådgivaren.',
+        oldProcessor: 'Rådgivaren kräver en processor med AVX2-instruktioner, och den här saknar dem.',
       },
       enabled: 'Kommentera bilderna i lupen',
       enabledHint: 'Avstängd kommenterar rådgivaren ingenting och dess avsnitt försvinner från inspektören. Modellen förblir installerad.',

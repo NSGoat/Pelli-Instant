@@ -867,6 +867,7 @@ export const es: Catalogue<typeof fr> = {
         intelMac: 'El asesor necesita un Mac con chip de Apple (M1 o posterior).',
         noGpu: 'Ninguna tarjeta gráfica utilizable: el asesor funcionará con el procesador, despacio.',
         helperMissing: 'Esta versión de la app no incluye el asesor.',
+        oldProcessor: 'El asesor necesita un procesador con instrucciones AVX2, y este no las tiene.',
       },
       enabled: 'Comentar las fotos en la lupa',
       enabledHint: 'Desactivado, el asesor no comenta nada y su sección desaparece del inspector. Su modelo sigue instalado.',

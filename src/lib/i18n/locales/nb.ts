@@ -919,6 +919,7 @@ export const nb: Catalogue<typeof fr> = {
         intelMac: 'Rådgiveren trenger en Mac med Apple-brikke (M1 eller nyere).',
         noGpu: 'Ikke noe brukbart skjermkort: rådgiveren kjører på prosessoren, sakte.',
         helperMissing: 'Denne versjonen av appen har ikke rådgiveren.',
+        oldProcessor: 'Rådgiveren trenger en prosessor med AVX2-instruksjoner, og denne mangler dem.',
       },
       enabled: 'Kommenter bilder i lupen',
       enabledHint: 'Av: rådgiveren kommenterer ingenting, og delen dens forsvinner fra detaljpanelet. Modellen forblir installert.',

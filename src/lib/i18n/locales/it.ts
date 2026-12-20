@@ -867,6 +867,7 @@ export const it: Catalogue<typeof fr> = {
         intelMac: 'Il consulente richiede un Mac con chip Apple (M1 o successivo).',
         noGpu: 'Nessuna scheda grafica utilizzabile: il consulente userà il processore, lentamente.',
         helperMissing: 'Questa versione dell’app non include il consulente.',
+        oldProcessor: 'Il consulente richiede un processore con istruzioni AVX2, che questo non ha.',
       },
       enabled: 'Commenta le foto nella lente',
       enabledHint: 'Disattivato, il consulente non commenta più nulla e la sua sezione sparisce dall’ispettore. Il suo modello resta installato.',

@@ -867,6 +867,7 @@ export const en: Catalogue<typeof fr> = {
         intelMac: 'The advisor needs a Mac with Apple silicon (M1 or later).',
         noGpu: 'No usable graphics card: the advisor will run on the processor, slowly.',
         helperMissing: 'This version of the app does not include the advisor.',
+        oldProcessor: 'The advisor needs a processor with AVX2 instructions, which this one lacks.',
       },
       enabled: 'Comment on photos in the loupe',
       enabledHint: 'Off, the advisor comments on nothing and its section leaves the inspector. Its model stays installed.',

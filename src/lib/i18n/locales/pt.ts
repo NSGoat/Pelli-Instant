@@ -867,6 +867,7 @@ export const pt: Catalogue<typeof fr> = {
         intelMac: 'O consultor precisa de um Mac com chip da Apple (M1 ou mais recente).',
         noGpu: 'Nenhuma placa de vídeo utilizável: o consultor vai rodar no processador, devagar.',
         helperMissing: 'Esta versão do app não inclui o consultor.',
+        oldProcessor: 'O consultor precisa de um processador com instruções AVX2, que este não tem.',
       },
       enabled: 'Comentar as fotos na lupa',
       enabledHint: 'Desativado, o consultor não comenta mais nada e a seção dele some do inspetor. O modelo continua instalado.',

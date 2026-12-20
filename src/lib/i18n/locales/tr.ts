@@ -919,6 +919,7 @@ export const tr: Catalogue<typeof fr> = {
         intelMac: 'Danışman, Apple çipli (M1 veya daha yeni) bir Mac gerektirir.',
         noGpu: 'Kullanılabilir ekran kartı yok: danışman işlemcide, yavaş çalışacak.',
         helperMissing: 'Uygulamanın bu sürümünde danışman yok.',
+        oldProcessor: 'Danışman, AVX2 komutlarını destekleyen bir işlemci gerektirir; bu işlemci desteklemiyor.',
       },
       enabled: 'Büyüteçteki fotoğrafları yorumla',
       enabledHint: 'Kapalıyken danışman hiçbir şeyi yorumlamaz ve bölümü ayrıntılar panelinden kalkar. Modeli yüklü kalır.',

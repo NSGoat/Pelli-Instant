@@ -681,6 +681,13 @@ impl Engine {
         if !self.plus_active() && debug_base_url().is_none() {
             return Err(EngineError::PlusRequired);
         }
+        // 3.4 GB this processor could not run (the app says so before).
+        if id == PackId::Advisor && !crate::advisor::fit::processor_supported() {
+            return Err(EngineError::Remote {
+                code: "unsupported".into(),
+                message: "the advisor needs a processor with AVX2".into(),
+            });
+        }
         let p = self.pack_of(id);
         match *p.state.lock() {
             ModelPackState::Ready | ModelPackState::Downloading { .. } | ModelPackState::Preparing { .. } => {

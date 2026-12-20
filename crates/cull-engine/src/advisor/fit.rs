@@ -13,6 +13,9 @@
 //!   few seconds a photo); a smaller one holds part of it; an integrated GPU
 //!   shares the computer's memory; without any, the processor runs it (an M4's
 //!   processor takes 16 s a photo, a usual PC two or three times as long).
+//!   The helper's builds need AVX2 (with FMA, F16C and BMI2: Intel Haswell,
+//!   AMD Excavator and later), llama.cpp being built for them rather than
+//!   for the computer that builds it: an older processor cannot run them.
 
 use cull_advisor::{Device, DeviceKind};
 use serde::Serialize;
@@ -53,6 +56,8 @@ pub enum FitReason {
     IntelMac,
     /// This build of the app has no `pelli-advisor` helper.
     HelperMissing,
+    /// A PC processor without AVX2, which the helper's builds need.
+    OldProcessor,
 }
 
 /// Contract `AdvisorFit`.
@@ -147,6 +152,22 @@ fn chip_name() -> Option<String> {
     None
 }
 
+/// The processor runs the helper's builds: on x86-64, llama.cpp is compiled
+/// for AVX2, FMA, F16C and BMI2 (its instructions would crash the helper).
+pub(crate) fn processor_supported() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    {
+        std::arch::is_x86_feature_detected!("avx2")
+            && std::arch::is_x86_feature_detected!("fma")
+            && std::arch::is_x86_feature_detected!("f16c")
+            && std::arch::is_x86_feature_detected!("bmi2")
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        true
+    }
+}
+
 /// The verdict from what was found: the worst of the reasons.
 fn verdict_of(reasons: &[(FitVerdict, FitReason)]) -> FitVerdict {
     if reasons.iter().any(|(v, _)| *v == FitVerdict::Unsupported) {
@@ -162,8 +183,18 @@ fn verdict_of(reasons: &[(FitVerdict, FitReason)]) -> FitVerdict {
 /// this build has no helper, or none of its builds answered), `measured`
 /// the seconds a photo measured here.
 pub(crate) fn fit(devices: Option<&[Device]>, measured: Option<f32>) -> AdvisorFit {
+    fit_on(devices, measured, processor_supported())
+}
+
+/// [`fit`], `processor` saying whether the processor runs the helper.
+fn fit_on(devices: Option<&[Device]>, measured: Option<f32>, processor: bool) -> AdvisorFit {
     let memory = crate::system::total_memory_bytes();
     let mut found: Vec<(FitVerdict, FitReason)> = Vec::new();
+    // Not on a Mac: an Intel Mac has its own reason.
+    let old_processor = !processor && !cfg!(target_os = "macos");
+    if old_processor {
+        found.push((FitVerdict::Unsupported, FitReason::OldProcessor));
+    }
     let (device, estimated, holds_model) = if cfg!(target_os = "macos") {
         if std::env::consts::ARCH != "aarch64" {
             found.push((FitVerdict::Unsupported, FitReason::IntelMac));
@@ -187,7 +218,9 @@ pub(crate) fn fit(devices: Option<&[Device]>, measured: Option<f32>) -> AdvisorF
             None => (None, None, false),
         }
     };
-    if devices.is_none() && !(cfg!(target_os = "macos") && std::env::consts::ARCH != "aarch64") {
+    // Without AVX2 the helper cannot even list the devices: the processor
+    // says why.
+    if devices.is_none() && !old_processor && !(cfg!(target_os = "macos") && std::env::consts::ARCH != "aarch64") {
         found.push((FitVerdict::Unsupported, FitReason::HelperMissing));
     }
     match memory {
@@ -262,5 +295,20 @@ mod tests {
         assert!(missing.reasons.contains(&FitReason::HelperMissing) || missing.reasons.contains(&FitReason::IntelMac));
         let json = serde_json::to_value(&missing).unwrap();
         assert!(json["verdict"].is_string() && json["reasons"].is_array() && json.get("device").is_some());
+    }
+
+    #[test]
+    fn a_processor_without_avx2_is_said_unsupported() {
+        if cfg!(target_os = "macos") {
+            return;
+        }
+        // The helper crashed listing the devices: the processor is the reason.
+        let f = fit_on(None, None, false);
+        assert_eq!(f.verdict, FitVerdict::Unsupported);
+        assert!(f.reasons.contains(&FitReason::OldProcessor) && !f.reasons.contains(&FitReason::HelperMissing));
+        assert_eq!(serde_json::to_value(FitReason::OldProcessor).unwrap(), "oldProcessor");
+        let devices = [dev(DeviceKind::Gpu, "NVIDIA GeForce RTX 4070", 12)];
+        assert_eq!(fit_on(Some(&devices), None, false).verdict, FitVerdict::Unsupported);
+        assert!(!fit_on(Some(&devices), None, true).reasons.contains(&FitReason::OldProcessor));
     }
 }

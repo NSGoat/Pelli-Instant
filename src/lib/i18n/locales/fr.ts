@@ -865,6 +865,7 @@ export const fr = {
         intelMac: 'Le conseiller a besoin d’un Mac avec puce Apple (M1 ou plus récent).',
         noGpu: 'Aucune carte graphique utilisable : le conseiller tournera sur le processeur, lentement.',
         helperMissing: 'Cette version de l’app ne contient pas le conseiller.',
+        oldProcessor: 'Le conseiller a besoin d’un processeur doté des instructions AVX2, que celui-ci n’a pas.',
       },
       enabled: 'Commenter les photos dans la loupe',
       enabledHint: 'Désactivé, le conseiller ne commente plus rien et sa section disparaît de l’inspecteur. Son modèle reste installé.',

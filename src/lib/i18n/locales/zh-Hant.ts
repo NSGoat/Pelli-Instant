@@ -919,6 +919,7 @@ export const zhHant: Catalogue<typeof fr> = {
         intelMac: '顧問需要搭載 Apple 晶片（M1 或更新）的 Mac。',
         noGpu: '沒有可用的顯示卡：顧問會在處理器上執行，速度較慢。',
         helperMissing: '這個版本的 App 不含顧問。',
+        oldProcessor: '顧問需要支援 AVX2 指令集的處理器，這部電腦的處理器不支援。',
       },
       enabled: '在放大檢視中評論照片',
       enabledHint: '關閉後，顧問不再評論，資訊面板中的顧問區塊也會隱藏。模型仍保留在電腦上。',

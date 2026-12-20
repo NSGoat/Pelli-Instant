@@ -919,6 +919,7 @@ export const da: Catalogue<typeof fr> = {
         intelMac: 'Rådgiveren kræver en Mac med Apple-chip (M1 eller nyere).',
         noGpu: 'Intet brugbart grafikkort: rådgiveren kører på processoren, langsomt.',
         helperMissing: 'Denne version af appen indeholder ikke rådgiveren.',
+        oldProcessor: 'Rådgiveren kræver en processor med AVX2-instruktioner, og denne mangler dem.',
       },
       enabled: 'Kommenter billeder i luppen',
       enabledHint: 'Slået fra kommenterer rådgiveren intet, og dens afsnit forsvinder fra detaljepanelet. Modellen forbliver installeret.',

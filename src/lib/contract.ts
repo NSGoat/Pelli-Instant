@@ -648,8 +648,18 @@ export type ChatState =
   | { status: 'failed'; code: string; message: string }
 
 export type AdvisorFitVerdict = 'good' | 'slow' | 'unsupported'
-/** `noGpu`: no usable graphics card, the processor runs the model (slow) */
-export type AdvisorFitReason = 'memoryLow' | 'memoryTooLow' | 'slowChip' | 'noGpu' | 'intelMac' | 'helperMissing'
+/**
+ * `noGpu`: no usable graphics card, the processor runs the model (slow);
+ * `oldProcessor`: a PC processor without AVX2, which the advisor needs
+ */
+export type AdvisorFitReason =
+  | 'memoryLow'
+  | 'memoryTooLow'
+  | 'slowChip'
+  | 'noGpu'
+  | 'intelMac'
+  | 'helperMissing'
+  | 'oldProcessor'
 
 /** Whether this computer suits the advisor, said before its download. */
 export interface AdvisorFit {

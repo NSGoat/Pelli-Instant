@@ -919,6 +919,7 @@ export const fi: Catalogue<typeof fr> = {
         intelMac: 'Neuvoja tarvitsee Macin, jossa on Apple-siru (M1 tai uudempi).',
         noGpu: 'Käyttökelpoista näytönohjainta ei ole: neuvoja toimii suorittimella, hitaasti.',
         helperMissing: 'Tämä sovelluksen versio ei sisällä neuvojaa.',
+        oldProcessor: 'Neuvoja tarvitsee suorittimen, joka tukee AVX2-käskyjä. Tämä suoritin ei tue niitä.',
       },
       enabled: 'Kommentoi kuvia luupissa',
       enabledHint: 'Pois päältä neuvoja ei kommentoi mitään, ja sen osio katoaa tietopaneelista. Malli pysyy asennettuna.',

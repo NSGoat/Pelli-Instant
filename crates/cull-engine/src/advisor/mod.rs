@@ -478,7 +478,8 @@ impl Engine {
     /// a PC what the helper finds; `None` without any build of the helper.
     fn advisor_devices(&self) -> Option<Vec<Device>> {
         let bins = helper::binaries();
-        if bins.is_empty() {
+        // A processor without AVX2 would crash the helper.
+        if bins.is_empty() || !fit::processor_supported() {
             return None;
         }
         if cfg!(target_os = "macos") {

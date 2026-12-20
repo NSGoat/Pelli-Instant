@@ -942,6 +942,7 @@ export const pl: Catalogue<typeof fr> = {
         intelMac: 'Doradca wymaga Maca z czipem Apple (M1 lub nowszym).',
         noGpu: 'Brak użytecznej karty graficznej: doradca będzie działał na procesorze, powoli.',
         helperMissing: 'Ta wersja aplikacji nie zawiera doradcy.',
+        oldProcessor: 'Doradca wymaga procesora z instrukcjami AVX2, których ten procesor nie ma.',
       },
       enabled: 'Oceniaj zdjęcia w lupie',
       enabledHint: 'Po wyłączeniu doradca niczego nie ocenia, a jego sekcja znika z inspektora. Model pozostaje zainstalowany.',

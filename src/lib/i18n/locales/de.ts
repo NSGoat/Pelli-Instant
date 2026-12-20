@@ -867,6 +867,7 @@ export const de: Catalogue<typeof fr> = {
         intelMac: 'Der Berater braucht einen Mac mit Apple-Chip (M1 oder neuer).',
         noGpu: 'Keine nutzbare Grafikkarte: Der Berater läuft auf dem Prozessor, langsam.',
         helperMissing: 'Diese Version der App enthält den Berater nicht.',
+        oldProcessor: 'Der Berater braucht einen Prozessor mit AVX2-Befehlen; dieser hat sie nicht.',
       },
       enabled: 'Fotos in der Lupe kommentieren',
       enabledHint: 'Ausgeschaltet kommentiert der Berater nichts mehr, und sein Bereich verschwindet aus dem Inspektor. Sein Modell bleibt installiert.',

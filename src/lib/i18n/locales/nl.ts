@@ -867,6 +867,7 @@ export const nl: Catalogue<typeof fr> = {
         intelMac: 'De adviseur heeft een Mac met Apple-chip nodig (M1 of nieuwer).',
         noGpu: 'Geen bruikbare grafische kaart: de adviseur draait op de processor, langzaam.',
         helperMissing: 'Deze versie van de app bevat de adviseur niet.',
+        oldProcessor: 'De adviseur heeft een processor met AVX2-instructies nodig; deze heeft ze niet.',
       },
       enabled: 'Foto’s in de loep becommentariëren',
       enabledHint: 'Uitgeschakeld geeft de adviseur geen feedback meer en verdwijnt zijn sectie uit het infopaneel. Het model blijft geïnstalleerd.',

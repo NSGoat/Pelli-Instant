@@ -919,6 +919,7 @@ export const cs: Catalogue<typeof fr> = {
         intelMac: 'Poradce potřebuje Mac s čipem Apple (M1 nebo novější).',
         noGpu: 'Žádná použitelná grafická karta: poradce poběží na procesoru, pomalu.',
         helperMissing: 'Tato verze aplikace poradce neobsahuje.',
+        oldProcessor: 'Poradce potřebuje procesor s instrukcemi AVX2, které tento procesor nemá.',
       },
       enabled: 'Komentovat fotky v lupě',
       enabledHint: 'Když je vypnutý, poradce nic nekomentuje a jeho část zmizí z podrobností. Jeho model zůstane nainstalovaný.',

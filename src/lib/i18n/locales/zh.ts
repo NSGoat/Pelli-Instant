@@ -867,6 +867,7 @@ export const zh: Catalogue<typeof fr> = {
         intelMac: '顾问需要搭载 Apple 芯片（M1 或更新）的 Mac。',
         noGpu: '没有可用的显卡：顾问将在处理器上运行，速度较慢。',
         helperMissing: '此版本的应用不包含顾问。',
+        oldProcessor: '顾问需要支持 AVX2 指令集的处理器，此处理器不支持。',
       },
       enabled: '在放大视图中点评照片',
       enabledHint: '关闭后，顾问不再点评，检查器中的顾问栏目也会隐藏。模型仍保留在电脑上。',
