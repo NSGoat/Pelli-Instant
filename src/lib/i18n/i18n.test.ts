@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -102,6 +102,16 @@ describe('i18n', () => {
     expect(formatShutter('1/250', 'ja')).toBe('1/250 秒')
     expect(formatShutter('0.5"', 'ja')).toBe('0.5 秒')
     expect(detectLanguage(['ja-JP', 'en-US'])).toBe('ja')
+  })
+
+  it('speaks Korean', () => {
+    const photos = (count: number) => translate('ko', 'common.photos', { count })
+    expect(photos(0)).toBe('사진 0장')
+    expect(photos(1)).toBe('사진 1장')
+    expect(photos(1284)).toBe('사진 1,284장')
+    expect(formatShutter('1/250', 'ko')).toBe('1/250 초')
+    expect(formatShutter('0.5"', 'ko')).toBe('0.5 초')
+    expect(detectLanguage(['ko-KR'])).toBe('ko')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {
