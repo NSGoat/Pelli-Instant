@@ -70,7 +70,15 @@ describe('i18n', () => {
         const key = `${path}#${form}`
         const text = russian.get(key)
         expect(text, key).toBeTruthy()
-        expect(placeholders(text!), key).toEqual(form === 'one' ? [...new Set([...singular, ...other])].sort() : other)
+        if (form === 'one') {
+          // Russian "one" also counts 21, 31…: it may leave out what only a
+          // single item shows (a file name), never what every count shows.
+          const found = placeholders(text!)
+          expect(found, key).toEqual(expect.arrayContaining(other))
+          expect([...new Set([...singular, ...other])], key).toEqual(expect.arrayContaining(found))
+        } else {
+          expect(placeholders(text!), key).toEqual(other)
+        }
       }
     }
   })
@@ -83,6 +91,7 @@ describe('i18n', () => {
     ])
     expect(translate('ru', 'marks.stars', { count: 0 })).toBe('Без звёзд')
     expect(translate('ru', 'export.cards.copy', { count: 21 })).toBe('Скопировать 21 отобранный кадр')
+    expect(translate('ru', 'marks.othersRejected', { count: 21, name: 'IMG_1.CR3' })).toBe('Отбракован ещё 21 кадр')
     expect(localeOf('ru')).toBe('ru-RU')
   })
 
