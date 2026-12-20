@@ -52,6 +52,17 @@ fn language_name(code: &str) -> Option<(&'static str, &'static str)> {
         "nl" => ("Dutch", "Nederlands"),
         "pl" => ("Polish", "polski"),
         "sv" => ("Swedish", "svenska"),
+        "zh" => ("Simplified Chinese", "简体中文"),
+        "ru" => ("Russian", "русский"),
+        "ja" => ("Japanese", "日本語"),
+        "ko" => ("Korean", "한국어"),
+        "zh-Hant" => ("Traditional Chinese", "繁體中文, as written in Taiwan"),
+        "nb" => ("Norwegian Bokmål", "norsk bokmål"),
+        "da" => ("Danish", "dansk"),
+        "fi" => ("Finnish", "suomi"),
+        "cs" => ("Czech", "čeština"),
+        "tr" => ("Turkish", "Türkçe"),
+        "uk" => ("Ukrainian", "українська"),
         _ => return None,
     })
 }
@@ -67,7 +78,27 @@ pub(crate) fn comment_language(code: &str) -> &'static str {
         "nl" => "nl",
         "pl" => "pl",
         "sv" => "sv",
+        "zh" => "zh",
+        "ru" => "ru",
+        "ja" => "ja",
+        "ko" => "ko",
+        "zh-Hant" => "zh-Hant",
+        "nb" => "nb",
+        "da" => "da",
+        "fi" => "fi",
+        "cs" => "cs",
+        "tr" => "tr",
+        "uk" => "uk",
         _ => "en",
+    }
+}
+
+/// How long a text may be: Chinese and Japanese leave no space between
+/// words, so they count characters.
+fn length(code: &str) -> &'static str {
+    match code {
+        "zh" | "zh-Hant" | "ja" => "at most 50 characters",
+        _ => "at most 25 words",
     }
 }
 
@@ -78,7 +109,8 @@ pub(crate) fn system_prompt(language: &str) -> String {
     }
     match language_name(language) {
         Some((name, native)) => format!(
-            "{RULES_EN}6. Every text is one short sentence (at most 25 words), written in natural {name} ({native}), with no English word.\n\nWrite only in {name}."
+            "{RULES_EN}6. Every text is one short sentence ({}), written in natural {name} ({native}), with no English word.\n\nWrite only in {name}.",
+            length(language)
         ),
         None => format!("{RULES_EN}6. Every text is one short sentence (at most 25 words), in natural English."),
     }
@@ -150,6 +182,17 @@ pub(crate) fn advice_as_text(strengths: &[String], issues: &[String], language: 
         "nl" => ("Sterke punten", "Zwakke punten"),
         "pl" => ("Mocne strony", "Słabe strony"),
         "sv" => ("Styrkor", "Svagheter"),
+        "zh" => ("优点", "不足"),
+        "ru" => ("Сильные стороны", "Слабые стороны"),
+        "ja" => ("良い点", "惜しい点"),
+        "ko" => ("좋은 점", "아쉬운 점"),
+        "zh-Hant" => ("優點", "缺點"),
+        "nb" => ("Styrker", "Svakheter"),
+        "da" => ("Styrker", "Svagheder"),
+        "fi" => ("Vahvuudet", "Heikkoudet"),
+        "cs" => ("Silné stránky", "Slabé stránky"),
+        "tr" => ("Güçlü yanlar", "Zayıf yanlar"),
+        "uk" => ("Сильні сторони", "Слабкі сторони"),
         _ => ("Strengths", "Weaknesses"),
     };
     let list = |items: &[String]| {
@@ -183,9 +226,16 @@ mod tests {
         assert!(system_prompt("en").ends_with("in natural English."));
         let de = system_prompt("de");
         assert!(de.contains("natural German (Deutsch)") && de.ends_with("Write only in German."));
-        assert_eq!(comment_language("ja"), "en");
-        for code in ["en", "fr", "es", "de", "it", "pt", "nl", "pl", "sv"] {
-            assert_eq!(comment_language(code), code);
+        assert_eq!(comment_language("th"), "en");
+        let ja = system_prompt("ja");
+        assert!(ja.contains("(at most 50 characters), written in natural Japanese (日本語)"));
+        assert!(system_prompt("ko").contains("(at most 25 words), written in natural Korean (한국어)"));
+        assert!(system_prompt("zh-Hant").contains("Traditional Chinese (繁體中文, as written in Taiwan)"));
+        for code in crate::settings::LANGUAGES {
+            assert_eq!(comment_language(code), *code);
+            if *code != "en" && *code != "fr" {
+                assert!(language_name(code).is_some(), "{code}");
+            }
             // The rules never hold the marker the image replaces.
             assert!(!system_prompt(code).contains(MEDIA_MARKER));
         }
@@ -198,6 +248,8 @@ mod tests {
         assert!(chat_opening("- x").starts_with(MEDIA_MARKER));
         let text = advice_as_text(&["Un.".into()], &[], "fr");
         assert_eq!(text, "Points forts:\n- Un.\nPoints faibles:\n-");
+        assert!(chat_system_prompt("uk").ends_with("Write only in Ukrainian."));
+        assert!(advice_as_text(&[], &[], "tr").starts_with("Güçlü yanlar:"));
     }
 
     #[test]
