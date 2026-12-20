@@ -15,8 +15,9 @@
 //! one JSON [`Event`] per line on its standard output. Nothing else is
 //! printed there (llama.cpp's own messages go to the standard error). The
 //! helper loads the model, says [`Event::Ready`], then runs the requests one
-//! after the other; it quits when its standard input closes, so it never
-//! outlives the app, crash included. No network, no file written.
+//! after the other; it quits as soon as its standard input closes, even in
+//! the middle of a run, so it never outlives the app, crash included. No
+//! network, no file written.
 //!
 //! The system prompt of the last run stays evaluated: a run with the same
 //! `system` text starts after it (about 750 tokens, 2 to 5 s less a photo).

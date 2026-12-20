@@ -100,8 +100,21 @@ pub(crate) enum Line {
     Closed,
 }
 
+/// Kills a helper from any thread: the app's update cannot replace its
+/// program while it runs (Windows), whatever it is doing.
+#[derive(Clone)]
+pub(crate) struct Killer(Arc<Mutex<Child>>);
+
+impl Killer {
+    pub(crate) fn kill(&self) {
+        let mut child = self.0.lock();
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+}
+
 pub(crate) struct Helper {
-    child: Child,
+    child: Arc<Mutex<Child>>,
     stdin: Option<ChildStdin>,
     lines: Receiver<Line>,
     stderr: Arc<Mutex<VecDeque<String>>>,
@@ -109,14 +122,16 @@ pub(crate) struct Helper {
 
 impl Helper {
     /// Start the helper and wait for its model to load (`Ready`): the load
-    /// time in milliseconds and the device it runs on. Errors carry what the
-    /// helper said.
+    /// time in milliseconds and the device it runs on. `spawned` receives its
+    /// [`Killer`] as soon as the process exists, before the model loads.
+    /// Errors carry what the helper said.
     pub(crate) fn start(
         bin: &Path,
         model: &Path,
         mmproj: &Path,
         mode: Mode,
         timeout: Duration,
+        spawned: impl FnOnce(Killer),
     ) -> Result<(Helper, u64, String), String> {
         let mut cmd = Command::new(bin);
         cmd.arg("--model").arg(model).arg("--mmproj").arg(mmproj);
@@ -168,7 +183,10 @@ impl Helper {
                 }
             });
         }
-        let mut helper = Helper { stdin: child.stdin.take(), child, lines: rx, stderr };
+        let stdin = child.stdin.take();
+        let child = Arc::new(Mutex::new(child));
+        spawned(Killer(child.clone()));
+        let mut helper = Helper { stdin, child, lines: rx, stderr };
         let deadline = Instant::now() + timeout;
         loop {
             match helper.recv(deadline.saturating_duration_since(Instant::now())) {
@@ -208,7 +226,7 @@ impl Helper {
 
     /// Why the helper quit: its exit status and its last messages.
     pub(crate) fn why_closed(&mut self) -> String {
-        let status = self.child.wait_timeout_ms(2000).map(|s| s.to_string()).unwrap_or_else(|| "still running".into());
+        let status = wait_timeout(&self.child, 2000).map(|s| s.to_string()).unwrap_or_else(|| "still running".into());
         let tail: Vec<String> = self.stderr.lock().iter().cloned().collect();
         redact(&format!(
             "the advisor quit ({status}){}",
@@ -219,34 +237,63 @@ impl Helper {
     /// Close its input (it quits on its own), then kill it after 3 s.
     pub(crate) fn stop(&mut self) {
         self.stdin = None;
-        if self.child.wait_timeout_ms(3000).is_none() {
-            let _ = self.child.kill();
-            let _ = self.child.wait();
+        if wait_timeout(&self.child, 3000).is_none() {
+            Killer(self.child.clone()).kill();
         }
     }
 }
 
 impl Drop for Helper {
     fn drop(&mut self) {
-        if matches!(self.child.try_wait(), Ok(None)) {
+        let running = matches!(self.child.lock().try_wait(), Ok(None));
+        if running {
             self.stop();
         }
     }
 }
 
-trait WaitTimeout {
-    fn wait_timeout_ms(&mut self, ms: u64) -> Option<std::process::ExitStatus>;
+/// The exit status of `child` within `ms`, `None` while it still runs.
+fn wait_timeout(child: &Mutex<Child>, ms: u64) -> Option<std::process::ExitStatus> {
+    let deadline = Instant::now() + Duration::from_millis(ms);
+    loop {
+        // The lock is held for one look only: a Killer may need it.
+        let status = child.lock().try_wait();
+        match status {
+            Ok(Some(s)) => return Some(s),
+            Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(25)),
+            _ => return None,
+        }
+    }
 }
 
-impl WaitTimeout for Child {
-    fn wait_timeout_ms(&mut self, ms: u64) -> Option<std::process::ExitStatus> {
-        let deadline = Instant::now() + Duration::from_millis(ms);
-        loop {
-            match self.try_wait() {
-                Ok(Some(s)) => return Some(s),
-                Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(25)),
-                _ => return None,
-            }
-        }
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    /// A helper that says it is ready, then works on without reading its
+    /// input (as in the middle of a comment).
+    fn busy_helper(dir: &Path) -> PathBuf {
+        let bin = dir.join("pelli-advisor");
+        let ready = r#"{"type":"ready","loadMs":1,"nCtx":4096,"device":"Test GPU","gpu":true}"#;
+        std::fs::write(&bin, format!("#!/bin/sh\necho '{ready}'\nexec sleep 60\n")).unwrap();
+        std::fs::set_permissions(&bin, std::fs::Permissions::from_mode(0o755)).unwrap();
+        bin
+    }
+
+    #[test]
+    fn a_busy_helper_is_killed_at_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = busy_helper(dir.path());
+        let (model, mmproj) = (Path::new("model.gguf"), Path::new("mmproj.gguf"));
+        let timeout = Duration::from_secs(20);
+        let mut killer = None;
+        let mode = Mode { cpu: false, threads: 4 };
+        let (h, _, device) = Helper::start(&bin, model, mmproj, mode, timeout, |k| killer = Some(k)).unwrap();
+        assert_eq!(device, "Test GPU");
+        let started = Instant::now();
+        killer.expect("the killer comes with the process").kill();
+        assert!(matches!(h.recv(Duration::from_secs(5)), Some(Line::Closed)));
+        assert!(started.elapsed() < Duration::from_secs(5));
     }
 }

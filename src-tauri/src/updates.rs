@@ -233,7 +233,12 @@ async fn install(app: &AppHandle, update: Update) {
         pause(BUSY_POLL).await;
     }
     updates.set(app, UpdateStatus::Restarting { version: version.clone(), waiting: false });
+    // The advisor's helper may be commenting a photo: killed now, as the
+    // installer cannot replace its program while it runs (Windows).
+    let engine = app.state::<AppState>().engine.clone();
+    engine.halt_advisor();
     if let Err(e) = update.install(&bytes) {
+        engine.resume_advisor();
         return fail(app, &updates, update, &e);
     }
     log::info!("Installed Pelli Instant {version}; restarting");

@@ -86,6 +86,7 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
+        "installerHooks": "installer/hooks.nsh",
         "sidebarImage": "installer/nsis-sidebar.bmp",
         "languages": [
           "French",

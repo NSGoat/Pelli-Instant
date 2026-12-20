@@ -48,7 +48,7 @@ use crate::{Engine, EngineError, Result};
 use base64::Engine as _;
 use cull_advisor::{ChatRequest, Device, Event, Image, Request, Role, RunRequest, Turn};
 use cull_types::{FileKind, PhotoAsset, Verdict};
-use helper::{Helper, Line, Mode};
+use helper::{Helper, Killer, Line, Mode};
 use parking_lot::{Condvar, Mutex};
 use serde::Serialize;
 use std::collections::VecDeque;
@@ -190,6 +190,10 @@ pub(crate) struct Advisor {
     devices: OnceLock<Option<Vec<Device>>>,
     /// The GPU failed in this session: the processor runs the model.
     cpu_only: AtomicBool,
+    /// Kills the helper last started, whatever it is doing.
+    live: Mutex<Option<Killer>>,
+    /// The app is being updated: no helper starts.
+    halted: AtomicBool,
 }
 
 impl Advisor {
@@ -201,6 +205,8 @@ impl Advisor {
             run_id: AtomicU64::new(1),
             devices: OnceLock::new(),
             cpu_only: AtomicBool::new(false),
+            live: Mutex::new(None),
+            halted: AtomicBool::new(false),
         }
     }
 }
@@ -378,6 +384,49 @@ impl Engine {
         }
     }
 
+    /// Stop the advisor and kill its helper now, even in the middle of a
+    /// comment: the app is about to install its update, and Windows cannot
+    /// replace a program that runs. Nothing starts the helper again until
+    /// [`Engine::resume_advisor`] (the install failed).
+    pub fn halt_advisor(&self) {
+        self.advisor.halted.store(true, Ordering::SeqCst);
+        {
+            let mut q = self.advisor.queue.lock();
+            q.wanted.clear();
+            q.running_wanted = false;
+            q.chat = None;
+            q.chat_cancel = true;
+            q.stop_helper = true;
+        }
+        self.advisor.wake.notify_all();
+        if let Some(helper) = self.advisor.live.lock().take() {
+            log::info!("advisor: stopped for the update");
+            helper.kill();
+        }
+    }
+
+    /// The advisor may start again after [`Engine::halt_advisor`].
+    pub fn resume_advisor(&self) {
+        self.advisor.halted.store(false, Ordering::SeqCst);
+    }
+
+    /// Start the helper, killable by [`Engine::halt_advisor`] from the
+    /// moment its process exists.
+    fn start_one(&self, bin: &std::path::Path, mode: Mode) -> std::result::Result<(Helper, u64, String), String> {
+        if self.advisor.halted.load(Ordering::SeqCst) {
+            return Err("the app is being updated".into());
+        }
+        let (model, mmproj) = self.advisor_files();
+        Helper::start(bin, &model, &mmproj, mode, START_TIMEOUT, |killer| {
+            let mut live = self.advisor.live.lock();
+            // Halted meanwhile: halt_advisor saw no helper to kill.
+            if self.advisor.halted.load(Ordering::SeqCst) {
+                killer.kill();
+            }
+            *live = Some(killer);
+        })
+    }
+
     fn ensure_advisor_worker(self: &Arc<Self>) {
         let mut w = self.advisor.worker.lock();
         if w.as_ref().is_some_and(|h| !h.is_finished()) {
@@ -469,14 +518,13 @@ impl Engine {
         if bins.is_empty() {
             return Err("this build of the app has no advisor".into());
         }
-        let (model, mmproj) = self.advisor_files();
         let mut last = String::new();
         for cpu in [false, true] {
             if !cpu && self.gpu_failed() {
                 continue;
             }
             for bin in &bins {
-                match Helper::start(bin, &model, &mmproj, self.helper_mode(cpu), START_TIMEOUT) {
+                match self.start_one(bin, self.helper_mode(cpu)) {
                     Ok((h, load_ms, device)) => {
                         log::info!("advisor: model loaded in {load_ms} ms on {device}");
                         return Ok((h, load_ms, device));
@@ -643,6 +691,9 @@ impl Engine {
                 Some(Line::Closed) => {
                     let why = h.why_closed();
                     *helper = None;
+                    if self.advisor.halted.load(Ordering::SeqCst) {
+                        return;
+                    }
                     // A graphics driver that crashes: the photo again, on
                     // the processor.
                     if !self.gpu_failed() {

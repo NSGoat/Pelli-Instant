@@ -208,7 +208,7 @@ fn run(args: Args) -> Result<(), String> {
     send(&Event::Ready { load_ms: started.elapsed().as_millis() as u64, n_ctx: ctx.n_ctx(), device: device_used(gpu) });
 
     // Requests arrive on their own thread, so that a cancel reaches a run
-    // under way; the standard input closing ends the helper.
+    // under way; the standard input closing ends the helper at once.
     let cancelled = Arc::new(AtomicU64::new(NOT_CANCELLED));
     let (tx, rx) = mpsc::channel::<Job>();
     {
@@ -234,7 +234,11 @@ fn run(args: Args) -> Result<(), String> {
                     Err(e) => send(&Event::Failed { id: None, message: format!("bad request: {e}") }),
                 }
             }
-            // Closing the channel ends the main loop below.
+            // The app stopped the helper, quit or crashed: quit now, even in
+            // the middle of a comment. Waiting for its end (up to a minute
+            // on a processor) would keep the program running, which an
+            // update cannot replace on Windows.
+            std::process::exit(0);
         });
     }
 
