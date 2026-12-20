@@ -3,6 +3,11 @@
 //! focus, motion blur, exposure, faces, similar shots, the aesthetic rank and
 //! the camera settings when the file has them. In English whatever the app
 //! language: the rules say how to use them, never to quote them.
+//!
+//! A comment is kept as long as its facts stay the same. Ranks in the set,
+//! the size of a group and the score (relative to the shoot) move a little
+//! whenever a photo joins: the kept comment's key reads them in coarse
+//! tranches, so that adding a photo does not write every comment again.
 
 use crate::pipeline::EYE_OPEN_THRESHOLD;
 use crate::ProjectState;
@@ -46,24 +51,45 @@ fn pct(v: f32) -> String {
     format!("{}%", (v * 100.0).round() as i64)
 }
 
-/// The facts of photo `id`, one per line (`- …`), and its verdict; `None`
-/// while it is not analysed.
-pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
+/// The third of a set of `n` that rank `rank` (1 = best) falls in: unlike
+/// the rank, it stays when a photo joins, but for a few at its edges.
+fn third(rank: usize, n: usize) -> &'static str {
+    match rank.saturating_sub(1) * 3 / n.max(1) {
+        0 => "first third",
+        1 => "second third",
+        _ => "last third",
+    }
+}
+
+/// The facts of a photo, and what its kept comment depends on.
+pub(crate) struct Facts {
+    /// What the model reads, one per line (`- …`).
+    pub text: String,
+    /// The same facts, with ranks, group sizes and the score in tranches
+    /// (see the module).
+    pub key: String,
+    pub verdict: Verdict,
+}
+
+/// The facts of photo `id`; `None` while it is not analysed.
+pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<Facts> {
     let a = st.assessments.get(id)?;
     let row = st.analyses.get(id)?;
     let metrics = row.metrics.as_ref()?;
-    let mut out: Vec<String> = Vec::new();
+    // Each fact as the model reads it, and as the key reads it.
+    let mut out: Vec<(String, String)> = Vec::new();
+    let same = |s: String| (s.clone(), s);
 
     let reasons: Vec<&str> = a.reasons.iter().map(|r| reason_text(*r)).collect();
-    out.push(format!(
-        "Verdict of the sorting: {} (score {}/100){}",
-        verdict_label(a.verdict),
-        a.score.round() as i64,
-        if reasons.is_empty() {
-            ", no defect found.".to_string()
-        } else {
-            format!(", because: {}.", reasons.join("; "))
-        }
+    let why = if reasons.is_empty() {
+        ", no defect found.".to_string()
+    } else {
+        format!(", because: {}.", reasons.join("; "))
+    };
+    let score = a.score.round() as i64;
+    out.push((
+        format!("Verdict of the sorting: {} (score {score}/100){why}", verdict_label(a.verdict)),
+        format!("Verdict of the sorting: {} (score {}0s){why}", verdict_label(a.verdict), score / 10),
     ));
 
     // Ranks within the shoot: the engine's focus score (it judges the main
@@ -86,13 +112,13 @@ pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
         })
         .count();
     let subject = if row.faces.is_empty() { "sharpest area" } else { "main face" };
-    out.push(format!(
-        "Sharpness ({subject}): {}, rank {} of {n} in this set (1 = sharpest).",
-        band(a.breakdown.focus),
-        sharper + 1
+    let focus = band(a.breakdown.focus);
+    out.push((
+        format!("Sharpness ({subject}): {focus}, rank {} of {n} in this set (1 = sharpest).", sharper + 1),
+        format!("Sharpness ({subject}): {focus}, {} of this set.", third(sharper + 1, n)),
     ));
     let blur = metrics.sharpness.motion_blur;
-    out.push(format!(
+    out.push(same(format!(
         "Motion blur: {}.",
         if blur < 0.2 {
             "none"
@@ -101,7 +127,7 @@ pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
         } else {
             "strong"
         }
-    ));
+    )));
 
     let e = &metrics.exposure;
     let expo = if a.breakdown.exposure >= 0.85 {
@@ -124,14 +150,14 @@ pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
     if e.shadows_clipped >= 0.02 {
         extras.push(format!("{} of the pixels are pure black", pct(e.shadows_clipped)));
     }
-    out.push(format!(
+    out.push(same(format!(
         "Exposure: {expo}{}.",
         if extras.is_empty() { String::new() } else { format!(" ({})", extras.join(", ")) }
-    ));
+    )));
 
     // Faces: the main ones (at least 30 % of the largest's area).
     if row.faces.is_empty() {
-        out.push("Faces: none detected.".into());
+        out.push(same("Faces: none detected.".into()));
     } else {
         let largest = row.faces.iter().map(|f| f.area_ratio).fold(0.0f32, f32::max);
         let main: Vec<_> = row.faces.iter().filter(|f| f.area_ratio >= largest * 0.3).collect();
@@ -177,7 +203,7 @@ pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
         if !smiles.is_empty() {
             parts.push(smiles.join(", "));
         }
-        out.push(format!("Faces: {}.", parts.join("; ")));
+        out.push(same(format!("Faces: {}.", parts.join("; "))));
     }
 
     match st.groups.iter().find(|g| g.photo_ids.len() > 1 && g.photo_ids.iter().any(|p| p == id)) {
@@ -189,22 +215,25 @@ pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
             };
             let size = g.photo_ids.len();
             let rank = g.photo_ids.iter().position(|p| p == id).unwrap_or(0) + 1;
-            out.push(format!(
-                "Similar shots: part of a {kind} of {size} photos; {}.",
-                if rank == 1 {
-                    "this one is the best of the group".to_string()
-                } else {
-                    format!("this one ranks {rank} of {size} in the group")
-                }
+            let best = if rank == 1 { "this one is the best of the group" } else { "a better one exists" };
+            out.push((
+                format!(
+                    "Similar shots: part of a {kind} of {size} photos; {}.",
+                    if rank == 1 { best.to_string() } else { format!("this one ranks {rank} of {size} in the group") }
+                ),
+                format!("Similar shots: part of a {kind}; {best}."),
             ));
         }
-        None => out.push("Similar shots: none (unique moment in this set).".into()),
+        None => out.push(same("Similar shots: none (unique moment in this set).".into())),
     }
 
     if let Some(score) = row.aesthetic {
         let higher = analysed.iter().filter(|(_, _, _, s)| s.is_some_and(|s| s > score)).count();
         let ranked = analysed.iter().filter(|(_, _, _, s)| s.is_some()).count();
-        out.push(format!("Aesthetic score: rank {} of {ranked} in this set (1 = highest).", higher + 1));
+        out.push((
+            format!("Aesthetic score: rank {} of {ranked} in this set (1 = highest).", higher + 1),
+            format!("Aesthetic score: {} of this set.", third(higher + 1, ranked)),
+        ));
     }
 
     // Camera settings only when the file has them: "none" made the model
@@ -230,9 +259,79 @@ pub(crate) fn facts(st: &ProjectState, id: &str) -> Option<(String, Verdict)> {
             exif.push(format!("ISO {iso}"));
         }
         if !exif.is_empty() {
-            out.push(format!("Camera settings: {}.", exif.join(", ")));
+            out.push(same(format!("Camera settings: {}.", exif.join(", "))));
         }
     }
 
-    Some((out.iter().map(|l| format!("- {l}")).collect::<Vec<_>>().join("\n"), a.verdict))
+    let lines = |key: bool| {
+        out.iter().map(|(text, k)| format!("- {}", if key { k } else { text })).collect::<Vec<_>>().join("\n")
+    };
+    Some(Facts { text: lines(false), key: lines(true), verdict: a.verdict })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::store::AnalysisRow;
+    use cull_types::{Assessment, ExifInfo, ScoreBreakdown, TechnicalMetrics};
+
+    /// Photo `i` of a test shoot: sharper and more beautiful the lower `i`.
+    fn add(st: &mut ProjectState, i: usize, exif: ExifInfo) {
+        let id = format!("p{i}");
+        let mut metrics = TechnicalMetrics::default();
+        metrics.sharpness.peak = 1.0 / (i + 1) as f32;
+        st.analyses.insert(
+            id.clone(),
+            AnalysisRow {
+                photo_id: id.clone(),
+                file_size: 1,
+                file_mtime: 1,
+                models: "metrics-only".into(),
+                exif: Some(exif),
+                metrics: Some(metrics),
+                faces: vec![],
+                aesthetic: Some(10.0 - i as f32 * 0.1),
+                embedding: None,
+                search_embedding: None,
+                subject: None,
+                thumb_path: None,
+                error: None,
+                duration_ms: 1,
+                analyzed_at: 1,
+            },
+        );
+        st.assessments.insert(
+            id,
+            Assessment {
+                score: 80.0 - i as f32,
+                verdict: Verdict::Keep,
+                reasons: vec![],
+                group_id: None,
+                group_rank: 0,
+                breakdown: ScoreBreakdown { focus: 0.95 - i as f32 * 0.01, exposure: 0.9, ..Default::default() },
+            },
+        );
+    }
+
+    #[test]
+    fn adding_a_photo_keeps_the_comments() {
+        let mut st = ProjectState::default();
+        for i in 0..12 {
+            add(&mut st, i, ExifInfo::default());
+        }
+        let before: Vec<Facts> = (0..12).map(|i| facts(&st, &format!("p{i}")).unwrap()).collect();
+        add(&mut st, 12, ExifInfo::default());
+        let after: Vec<Facts> = (0..12).map(|i| facts(&st, &format!("p{i}")).unwrap()).collect();
+        // The model still reads the ranks…
+        assert!(before[0].text.contains("rank 1 of 12") && after[0].text.contains("rank 1 of 13"));
+        // …but the key of most comments stays (those at the edge of a third
+        // may move).
+        let kept = before.iter().zip(&after).filter(|(b, a)| b.key == a.key).count();
+        assert!(kept >= 10, "{kept} of 12 kept");
+        assert_eq!(before[0].key, after[0].key);
+        assert!(!before[0].key.contains("rank"));
+        // A real change of the facts still changes the key.
+        st.assessments.get_mut("p0").unwrap().breakdown.focus = 0.2;
+        assert_ne!(facts(&st, "p0").unwrap().key, after[0].key);
+    }
 }

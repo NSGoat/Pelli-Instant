@@ -582,15 +582,17 @@ impl Engine {
             .find(|a| a.id == photo_id)
             .cloned()
             .ok_or_else(|| EngineError::PhotoNotFound(photo_id.to_string()))?;
-        let (facts, verdict) = facts::facts(&st, photo_id).ok_or_else(|| EngineError::Remote {
-            code: "notAnalyzed".into(),
-            message: "the photo is not analysed yet".into(),
-        })?;
+        let facts::Facts { text: facts, key: stable_facts, verdict } =
+            facts::facts(&st, photo_id).ok_or_else(|| EngineError::Remote {
+                code: "notAnalyzed".into(),
+                message: "the photo is not analysed yet".into(),
+            })?;
         let row = st.analyses.get(photo_id);
         let language = prompt::comment_language(&self.settings.read().language);
         let model = self.advisor_pack.files.iter().map(|f| f.sha256.as_str()).collect::<Vec<_>>().join("+");
+        // Not the ranks in the set: adding a photo keeps the comments.
         let key = crate::sha1_hex(&format!(
-            "{}|{model}|{language}|{facts}|{}|{}",
+            "{}|{model}|{language}|{stable_facts}|{}|{}",
             prompt::PROMPT_VERSION,
             row.map(|r| r.file_size).unwrap_or(0),
             row.map(|r| r.file_mtime).unwrap_or(0),
