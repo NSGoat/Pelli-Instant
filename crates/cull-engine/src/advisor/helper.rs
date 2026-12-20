@@ -52,11 +52,15 @@ pub(crate) fn binaries() -> Vec<PathBuf> {
 }
 
 /// How the helper runs the model.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct Mode {
     /// Never the GPU: after a graphics driver failed here.
     pub cpu: bool,
+    /// Threads for the processor's share of the work while the GPU computes.
     pub threads: usize,
+    /// Threads when the processor does it all: `--cpu`, or no layer on a GPU
+    /// (none usable, the processor's build); the helper picks.
+    pub cpu_threads: usize,
 }
 
 /// What can run the model on this computer (`pelli-advisor --devices`),
@@ -138,6 +142,7 @@ impl Helper {
         let mut cmd = Command::new(bin);
         cmd.arg("--model").arg(model).arg("--mmproj").arg(mmproj);
         cmd.arg("--threads").arg(mode.threads.to_string());
+        cmd.arg("--cpu-threads").arg(mode.cpu_threads.to_string());
         // Room for a conversation: the image, the facts and a few exchanges.
         cmd.arg("--ctx").arg("6144");
         if mode.cpu {
@@ -293,7 +298,7 @@ mod tests {
         let (model, mmproj) = (Path::new("model.gguf"), Path::new("mmproj.gguf"));
         let timeout = Duration::from_secs(20);
         let mut killer = None;
-        let mode = Mode { cpu: false, threads: 4 };
+        let mode = Mode { cpu: false, threads: 4, cpu_threads: 8 };
         let (h, _, device) = Helper::start(&bin, model, mmproj, mode, timeout, |k| killer = Some(k)).unwrap();
         assert_eq!(device, "Test GPU");
         assert!(h.gpu);

@@ -528,16 +528,7 @@ impl Engine {
     /// Threads for the processor's share of the work: a few when the GPU
     /// computes, the cores when the processor does it all.
     fn helper_mode(&self, cpu: bool) -> Mode {
-        let cores = crate::system::cpu_cores();
-        let threads = if !cpu {
-            4
-        } else if cfg!(target_os = "macos") {
-            cores.clamp(4, 12)
-        } else {
-            // Hyper-threading: one thread a physical core.
-            (cores / 2).clamp(4, 12)
-        };
-        Mode { cpu, threads }
+        helper_mode(cpu, crate::system::cpu_cores(), cfg!(target_os = "macos"))
     }
 
     /// The helper with the model loaded: each build in turn (on Windows,
@@ -1005,6 +996,15 @@ impl Prep {
     }
 }
 
+/// The helper's threads on a computer of `cores` logical cores: 4 beside
+/// the GPU; when the processor does it all (`--cpu`, or no layer on a GPU,
+/// which the helper finds out), one a core on a Mac, one a physical core
+/// elsewhere (hyper-threading), 4 to 12.
+fn helper_mode(cpu: bool, cores: usize, mac: bool) -> Mode {
+    let cpu_threads = if mac { cores } else { cores / 2 }.clamp(4, 12);
+    Mode { cpu, threads: if cpu { cpu_threads } else { 4 }, cpu_threads }
+}
+
 /// A landscape drawn for the pack's test comment: sky, sun, hills.
 fn test_image() -> Image {
     let (w, h) = (768u32, 512u32);
@@ -1082,5 +1082,21 @@ fn advisor_loop(weak: Weak<Engine>) {
     }
     if let Some(mut h) = helper {
         h.stop();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_processor_alone_gets_its_cores() {
+        // Beside the GPU, 4; the processor's threads are given too, for a
+        // helper that finds no usable GPU.
+        assert_eq!(helper_mode(false, 16, false), Mode { cpu: false, threads: 4, cpu_threads: 8 });
+        assert_eq!(helper_mode(true, 16, false), Mode { cpu: true, threads: 8, cpu_threads: 8 });
+        assert_eq!(helper_mode(false, 10, true).cpu_threads, 10);
+        assert_eq!(helper_mode(true, 4, false).threads, 4);
+        assert_eq!(helper_mode(true, 64, false).threads, 12);
     }
 }
