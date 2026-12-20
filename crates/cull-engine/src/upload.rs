@@ -415,6 +415,9 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
             ("Vaihe", "Ei päivämäärää", ["1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9.", "10.", "11.", "12."])
         }
         "cs" => ("Část", "Bez data", ["1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9.", "10.", "11.", "12."]),
+        "tr" => {
+            ("Bölüm", "Tarihsiz", ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"])
+        }
         _ => {
             ("Moment", "Undated", ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
         }
@@ -439,6 +442,7 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
         "da" => format!("{day}. {month}"),
         "fi" => format!("{day}.{month}"),
         "cs" => format!("{day}. {month}"),
+        "tr" => format!("{day} {month}"),
         _ => format!("{month} {day}"),
     };
     format!("{word} {index} · {date} {time}")
@@ -786,6 +790,9 @@ mod tests {
         assert_eq!(scene_folder_name("cs", 2, Some(t), false), "Část 2 · 14:05");
         assert_eq!(scene_folder_name("cs", 1, Some(june), true), "Část 1 · 14. 6. 14:05");
         assert_eq!(scene_folder_name("cs", 1, None, true), "Bez data");
+        assert_eq!(scene_folder_name("tr", 2, Some(t), false), "Bölüm 2 · 14:05");
+        assert_eq!(scene_folder_name("tr", 1, Some(june), true), "Bölüm 1 · 14 Haz 14:05");
+        assert_eq!(scene_folder_name("tr", 1, None, true), "Tarihsiz");
         // Another language: English, never French.
         assert_eq!(scene_folder_name("th", 2, Some(t), false), "Moment 2 · 14:05");
         assert_eq!(scene_folder_name("", 1, None, false), "Undated");

@@ -1564,6 +1564,135 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("sedy", "gray"),
     ("sede", "gray"),
     ("sedych", "gray"),
+    // ---- Turkish -----------------------------------------------------------
+    ("gelin", "bride"),
+    ("gelinin", "bride"),
+    ("gelini", "bride"),
+    ("damat", "groom"),
+    ("damadin", "groom"),
+    ("gelin ve damat", "bride and groom"),
+    ("gelin damat", "bride and groom"),
+    ("cift", "couple"),
+    ("aile", "family"),
+    ("ailesi", "family"),
+    ("cocuk", "child"),
+    ("cocuklar", "children"),
+    ("bebek", "baby"),
+    ("misafirler", "guests"),
+    ("davetliler", "guests"),
+    ("gelinin annesi", "mother of the bride"),
+    ("gelinin babasi", "father of the bride"),
+    ("babaanne", "grandmother"),
+    ("anneanne", "grandmother"),
+    ("buyukanne", "grandmother"),
+    ("nedime", "bridesmaid"),
+    ("nedimeler", "bridesmaids"),
+    ("sagdic", "best man"),
+    ("kadin", "woman"),
+    ("erkek", "man"),
+    ("kiz cocugu", "girl"),
+    ("erkek cocugu", "boy"),
+    ("arkadaslar", "friends"),
+    ("kopek", "dog"),
+    ("kedi", "cat"),
+    ("gelin buketi", "bridal bouquet"),
+    ("gelin cicegi", "bridal bouquet"),
+    ("cicek", "flower"),
+    ("cicekler", "flowers"),
+    ("yuzuk", "ring"),
+    ("yuzukler", "rings"),
+    ("alyans", "wedding rings"),
+    ("alyanslar", "wedding rings"),
+    ("dugun pastasi", "wedding cake"),
+    ("pasta kesimi", "wedding cake cutting"),
+    ("sampanya", "champagne"),
+    ("mumlar", "candles"),
+    ("araba", "car"),
+    ("makyaj", "makeup"),
+    ("susleme", "decoration"),
+    ("elbise", "dress"),
+    ("elbiseli", "dress"),
+    ("gelinlik", "wedding dress"),
+    ("duvak", "veil"),
+    ("takim elbise", "suit"),
+    ("damatlik", "suit"),
+    ("gomlek", "shirt"),
+    ("ceket", "jacket"),
+    ("pantolon", "trousers"),
+    ("etek", "skirt"),
+    ("ayakkabi", "shoes"),
+    ("sapka", "hat"),
+    ("kravat", "tie"),
+    ("papyon", "bow tie"),
+    ("gozluk", "glasses"),
+    ("gunes gozlugu", "sunglasses"),
+    ("semsiye", "umbrella"),
+    ("kirmizi", "red"),
+    ("mavi", "blue"),
+    ("yesil", "green"),
+    ("sari", "yellow"),
+    ("siyah", "black"),
+    ("beyaz", "white"),
+    ("pembe", "pink"),
+    ("mor elbise", "purple dress"),
+    ("mor cicekler", "purple flowers"),
+    ("turuncu", "orange"),
+    ("kahverengi", "brown"),
+    ("altin", "gold"),
+    ("gumus", "silver"),
+    ("bej", "beige"),
+    ("cami", "mosque"),
+    ("kilise", "church"),
+    ("plaj", "beach"),
+    ("sahil", "beach"),
+    ("kumsal", "beach"),
+    ("deniz", "sea"),
+    ("dag", "mountain"),
+    ("daglar", "mountains"),
+    ("orman", "forest"),
+    ("bahce", "garden"),
+    ("bahcede", "garden"),
+    ("sehir", "city"),
+    ("sokak", "street"),
+    ("gol", "lake"),
+    ("nehir", "river"),
+    ("tarla", "field"),
+    ("sahne", "stage"),
+    ("restoran", "restaurant"),
+    ("belediye", "town hall"),
+    ("dugun", "wedding"),
+    ("nikah", "wedding ceremony"),
+    ("kina gecesi", "henna night"),
+    ("toren", "ceremony"),
+    ("ilk dans", "first dance"),
+    ("dans eden", "dancing"),
+    ("opucuk", "kiss"),
+    ("opusme", "kiss"),
+    ("sarilma", "hug"),
+    ("kucaklasma", "hug"),
+    ("gulumseme", "smiling"),
+    ("kahkaha", "laughing"),
+    ("gozyasi", "tears"),
+    ("gozyaslari", "tears"),
+    ("konusma", "speech"),
+    ("aksam yemegi", "dinner"),
+    ("kutlama", "party"),
+    ("hazirlik", "getting ready"),
+    ("portre", "portrait"),
+    ("grup fotografi", "group photo"),
+    ("toplu fotograf", "group photo"),
+    ("siyah beyaz", "black and white"),
+    ("dogum gunu", "birthday party"),
+    ("gun batimi", "sunset"),
+    ("gun batiminda", "sunset"),
+    ("gun dogumu", "sunrise"),
+    ("gunes", "sun"),
+    ("gece", "night"),
+    ("yagmur", "rain"),
+    ("kar", "snow"),
+    ("karda", "snow"),
+    ("ters isik", "backlit"),
+    ("siluet", "silhouette"),
 ];
 
 /// Little words that carry no meaning for CLIP.
@@ -1574,7 +1703,7 @@ const STOP_WORDS: &[&str] = &[
     "на", "с", "со", "и", "у", "к", "по", "под", "для", "из", "от", "за", "の", "と", "を", "に", "で", "は", "が",
     "も", "や", "へ", "た", "から", "まで", "은", "는", "이", "가", "을", "를", "과", "와", "의", "에", "도", "만",
     "로", "들", "랑", "에서", "으로", "하고", "속", "위", "與", "著", "裡", "裏", "穿著", "og", "på", "med", "av",
-    "det", "af", "ved", "ja", "kanssa", "v", "ve", "pri",
+    "det", "af", "ved", "ja", "kanssa", "v", "ve", "pri", "ile", "bir", "icinde",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -1635,6 +1764,18 @@ const COLOURS_BEFORE: &[&str] = &[
     "sedy",
     "sede",
     "sedych",
+    "kirmizi",
+    "mavi",
+    "yesil",
+    "sari",
+    "siyah",
+    "beyaz",
+    "pembe",
+    "turuncu",
+    "kahverengi",
+    "altin",
+    "gumus",
+    "bej",
 ];
 
 /// Whether this colour of the glossary comes before its noun: also in every
@@ -1682,7 +1823,7 @@ fn fold(s: &str) -> String {
 /// Keys that are also first names or English words once accents are folded
 /// ("Marie", "scene"): they only match when the photographer typed the
 /// accent ("marié", "scène").
-const ACCENT_REQUIRED: &[&str] = &["marie", "maries", "scene", "more", "par"];
+const ACCENT_REQUIRED: &[&str] = &["marie", "maries", "scene", "more", "par", "sari", "gol", "kopek"];
 
 /// Endings of an inflected colour. The Cyrillic ones never match a Latin word.
 const COLOUR_ENDINGS: &[&str] = &[
@@ -2060,6 +2201,18 @@ mod tests {
         assert_eq!(to_clip_prompt("moře"), "a photo of sea");
         assert_eq!(to_clip_prompt("more flowers"), "more flowers");
         assert_eq!(to_clip_prompt("červená kytice"), "a photo of red bouquet of flowers");
+    }
+
+    #[test]
+    fn turkish_search() {
+        assert_eq!(to_clip_prompt("gelin buket"), "a photo of bride, bouquet of flowers");
+        assert_eq!(to_clip_prompt("mavi elbise"), "a photo of blue dress");
+        assert_eq!(to_clip_prompt("gün batımında aile"), "a photo of sunset, family");
+        assert_eq!(to_clip_prompt("BEYAZ ELBİSELİ GELİN"), "a photo of white dress, bride");
+        assert_eq!(to_clip_prompt("KIRMIZI elbise"), "a photo of red dress");
+        assert_eq!(to_clip_prompt("ilk dans"), "a photo of first dance");
+        assert_eq!(to_clip_prompt("sarı çiçekler"), "a photo of yellow flowers");
+        assert_eq!(to_clip_prompt("red sari"), "red sari");
     }
 
     #[test]
