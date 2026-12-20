@@ -19,6 +19,10 @@ interface WorkspaceState {
   zoom: ZoomState
   /** the loupe's photo alone, the window in full screen (F); only in the loupe */
   fullscreen: boolean
+  /** face picked for the loupe's close-up; another photo goes back to its main face */
+  closeUpFace: { photoId: string; index: number } | null
+  /** the loupe has a face to show and the room for its close-up (shown or hidden) */
+  closeUpFits: boolean
   searchFocusTick: number
   openLoupe: () => void
   closeOverlay: () => void
@@ -31,6 +35,8 @@ interface WorkspaceState {
   toggleFullscreen: () => void
   /** leaves full screen (Esc, or the window left it: the green button) */
   exitFullscreen: () => void
+  setCloseUpFace: (photoId: string, index: number) => void
+  setCloseUpFits: (fits: boolean) => void
   requestSearchFocus: () => void
   reset: () => void
 }
@@ -46,6 +52,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   comparePage: 0,
   zoom: NO_ZOOM,
   fullscreen: false,
+  closeUpFace: null,
+  closeUpFits: false,
   searchFocusTick: 0,
   openLoupe: () => set({ mode: 'loupe', zoom: NO_ZOOM }),
   // Compare opened from the loupe goes back to it (same photo); anything else to the grid.
@@ -74,6 +82,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   exitFullscreen: () => {
     if (get().fullscreen) set({ fullscreen: false })
   },
+  setCloseUpFace: (photoId, index) => set({ closeUpFace: { photoId, index } }),
+  setCloseUpFits: (closeUpFits) => set({ closeUpFits }),
   requestSearchFocus: () => set({ searchFocusTick: get().searchFocusTick + 1 }),
-  reset: () => set({ mode: 'grid', compareFrom: 'grid', compareIds: [], comparePage: 0, zoom: NO_ZOOM, fullscreen: false }),
+  reset: () => set({ mode: 'grid', compareFrom: 'grid', compareIds: [], comparePage: 0, zoom: NO_ZOOM, fullscreen: false, closeUpFace: null }),
 }))

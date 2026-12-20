@@ -1,21 +1,27 @@
 import { Button, Tooltip } from '@heroui/react'
-import { Award, ChevronLeft, ChevronRight, Layers, LayoutGrid, Maximize2, Minimize2, PanelRight } from 'lucide-react'
+import { Award, ChevronLeft, ChevronRight, Layers, LayoutGrid, Maximize2, Minimize2, PanelRight, ScanFace } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { AdvisorChat } from '@/components/advisor/AdvisorChat'
 import { MarkFlash } from '@/components/review/MarkFlash'
+import { useElementSize } from '@/hooks/use-element-size'
 import { useLargePreview } from '@/hooks/use-large-preview'
-import { zoomTarget } from '@/hooks/use-workspace-keyboard'
+import { closeUpFaceIndex, zoomTarget } from '@/hooks/use-workspace-keyboard'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
 import { useT } from '@/lib/i18n'
 import { altLabel } from '@/lib/platform'
+import { CLOSE_UP_CONTROLS, closeUpSide } from '@/lib/review/close-up'
 import { effectiveSort, framePosition, groupOrder, isBest } from '@/lib/review/view'
+import { useAdvisorStore } from '@/store/advisor-store'
 import { usePrefsStore } from '@/store/prefs-store'
 import { useReviewStore } from '@/store/review-store'
 import { useWorkspaceStore } from '@/store/workspace-store'
+import { CloseUpPanel } from './CloseUpPanel'
 import { Filmstrip } from './Filmstrip'
 import { Inspector } from './Inspector'
 import { MarkControls } from './MarkControls'
-import { ZoomableImage } from './ZoomableImage'
+import { computeTransform, previewBox, ZoomableImage } from './ZoomableImage'
 
 /** The floating bar: 12 px from the bottom, 48 px high (36 px buttons, 40 px to the pointer). The photo stays above it. */
 const BAR_BAND = 60
@@ -84,9 +90,28 @@ export function Loupe() {
   const inspectorOpen = usePrefsStore((s) => s.inspectorOpen)
   const toggleInspector = usePrefsStore((s) => s.toggleInspector)
   const [hoverFace, setHoverFace] = useState<number | null>(null)
+  const chatting = useAdvisorStore((s) => s.chat !== null && s.chat.photoId === focusId)
   const chrome = useIdleChrome(fullscreen)
   const index = focusSlot ? ids.indexOf(focusSlot) : -1
   const url = useLargePreview(projectId, focusId, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
+
+  // The large close-up, when the fitted photo leaves room for it.
+  const closeUpOpen = usePrefsStore((s) => s.closeUpOpen)
+  const toggleCloseUp = usePrefsStore((s) => s.toggleCloseUp)
+  const pickedFace = useWorkspaceStore((s) => s.closeUpFace)
+  const setCloseUpFace = useWorkspaceStore((s) => s.setCloseUpFace)
+  const setCloseUpFits = useWorkspaceStore((s) => s.setCloseUpFits)
+  const [stageElement, setStageElement] = useState<HTMLDivElement | null>(null)
+  const stage = useElementSize(stageElement)
+  const faceIndex = photo ? closeUpFaceIndex(photo, pickedFace) : -1
+  const { iw, ih } = previewBox(photo?.width ?? null, photo?.height ?? null)
+  const fittedWidth = computeTransform(stage.width, stage.height, iw, ih, { active: false, x: 0.5, y: 0.5 }, PHOTO_PADDING, BAR_BAND).width
+  const closeUp = faceIndex < 0 || fullscreen ? 0 : closeUpSide(stage, fittedWidth, PHOTO_PADDING, BAR_BAND)
+  const closeUpFits = closeUp > 0
+  useEffect(() => {
+    setCloseUpFits(closeUpFits)
+    return () => setCloseUpFits(false)
+  }, [closeUpFits, setCloseUpFits])
 
   if (!photo) {
     return (
@@ -104,12 +129,20 @@ export function Loupe() {
   }
   const groupSize = group?.photoIds.length ?? 0
   const best = isBest(group, photo.id)
+  // At 100 % the photo takes the whole width.
+  const closeUpShown = closeUpFits && closeUpOpen && !zoom.active
+  const closeUpInset = closeUpShown ? PHOTO_PADDING + closeUp : 0
+  const closeUpLabel = closeUpFits ? t(closeUpOpen ? 'loupe.closeUp.hide' : 'loupe.closeUp.show') : t('loupe.closeUp.unavailable')
+  const zoomOnFace = (i: number) => {
+    const { bbox } = photo.faces[i]
+    setZoom({ active: true, x: bbox.x + bbox.w / 2, y: bbox.y + bbox.h / 2 })
+  }
   const fullscreenLabel = fullscreen ? t('loupe.exitFullscreen') : t('loupe.fullscreen')
 
   return (
     <div className="flex min-h-0 flex-1 animate-fade-in">
       <div className="flex min-w-0 flex-1 flex-col">
-        <div onMouseMove={chrome.wake} className={cn('group/loupe relative min-h-0 flex-1 bg-[var(--loupe-bg)]', !chrome.shown && '[&_*]:!cursor-none')}>
+        <div ref={setStageElement} onMouseMove={chrome.wake} className={cn('group/loupe relative min-h-0 flex-1 bg-[var(--loupe-bg)]', !chrome.shown && '[&_*]:!cursor-none')}>
           <ZoomableImage
             key={photo.id}
             src={url}
@@ -123,10 +156,23 @@ export function Loupe() {
             // Full screen: the photo alone, the bar only passes over it.
             padding={fullscreen ? 0 : PHOTO_PADDING}
             band={fullscreen ? 0 : BAR_BAND}
+            left={closeUpInset}
             label={photo.fileName}
           />
+          {closeUpShown && (
+            <CloseUpPanel
+              photo={photo}
+              faceIndex={faceIndex}
+              previewUrl={url}
+              aspect={iw / ih}
+              side={closeUp}
+              left={PHOTO_PADDING}
+              top={(stage.height - BAR_BAND - closeUp - CLOSE_UP_CONTROLS) / 2}
+              onZoom={() => zoomOnFace(faceIndex)}
+            />
+          )}
           {!url && chrome.shown && (
-            <span className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white/80 backdrop-blur-md">{t('loupe.loading')}</span>
+            <span style={{ left: `calc(50% + ${closeUpInset / 2}px)` }} className="pointer-events-none absolute top-4 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white/80 backdrop-blur-md">{t('loupe.loading')}</span>
           )}
           {!zoom.active && chrome.shown && (
             <>
@@ -135,7 +181,8 @@ export function Loupe() {
                 aria-label={t('loupe.previous')}
                 onClick={() => go('left')}
                 disabled={index <= 0}
-                className="focus-ring absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-200 hover:bg-black/60 disabled:hidden group-hover/loupe:opacity-100"
+                style={{ left: closeUpInset + 12 }}
+                className="focus-ring absolute top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-200 hover:bg-black/60 disabled:hidden group-hover/loupe:opacity-100"
               >
                 <ChevronLeft className="size-5" />
               </button>
@@ -151,7 +198,7 @@ export function Loupe() {
             </>
           )}
           {chrome.shown && (
-            <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2">
+            <div style={{ left: closeUpInset + 16 }} className="pointer-events-none absolute top-4 flex items-center gap-2">
               {zoom.active && <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md">{t('loupe.actual')}</span>}
               {/* Place in its burst: ⌥← ⌥→ go through every frame, the stack staying closed. */}
               {groupSize > 1 && groupIndex >= 0 && (
@@ -176,7 +223,7 @@ export function Loupe() {
             {...chrome.barHover}
             data-loupe-bar
             inert={!chrome.shown}
-            className={cn('absolute bottom-3 left-1/2 z-10 -translate-x-1/2 transition-opacity duration-300', chrome.shown ? 'opacity-100' : 'pointer-events-none opacity-0')}
+            className={cn('absolute bottom-3 left-1/2 z-10 w-max max-w-[calc(100%-24px)] -translate-x-1/2 transition-opacity duration-300', chrome.shown ? 'opacity-100' : 'pointer-events-none opacity-0')}
           >
             <div className="glass-strong flex items-center gap-1 rounded-full p-1.5 pl-2 animate-rise-in">
               <Tooltip content={`${t('loupe.backToGrid')} (Esc)`} delay={400} closeDelay={0}>
@@ -196,7 +243,7 @@ export function Loupe() {
                 aria-pressed={zoom.active}
                 title={`${t('loupe.actual')} (Z)`}
                 onClick={() => setZoom(zoom.active ? { active: false } : { active: true, ...zoomTarget(photo.id) })}
-                className={cn('focus-ring relative h-9 rounded-full px-3 after:absolute after:-inset-0.5 text-[13px] font-medium transition-colors', zoom.active ? 'bg-white text-[#141414]' : 'text-white/70 hover:bg-white/10 hover:text-white')}
+                className={cn('focus-ring relative h-9 whitespace-nowrap rounded-full px-3 after:absolute after:-inset-0.5 text-[13px] font-medium transition-colors', zoom.active ? 'bg-white text-[#141414]' : 'text-white/70 hover:bg-white/10 hover:text-white')}
               >
                 {zoom.active ? t('loupe.actual') : t('loupe.fit')}
               </button>
@@ -212,6 +259,24 @@ export function Loupe() {
                   {fullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
                 </button>
               </Tooltip>
+              {!fullscreen && (
+                <Tooltip content={closeUpLabel} delay={400} closeDelay={0}>
+                  {/* Always there, so the bar's buttons never move under the mouse from one photo to the next. */}
+                  <button
+                    type="button"
+                    aria-label={closeUpLabel}
+                    aria-pressed={closeUpFits && closeUpOpen}
+                    aria-disabled={!closeUpFits}
+                    onClick={() => closeUpFits && toggleCloseUp()}
+                    className={cn(
+                      'focus-ring relative flex size-9 items-center justify-center after:absolute after:-inset-0.5 rounded-full transition-colors',
+                      !closeUpFits ? 'cursor-default text-white/25' : closeUpOpen ? 'bg-white/15 text-white' : 'text-white/60 hover:bg-white/10 hover:text-white',
+                    )}
+                  >
+                    <ScanFace className="size-4" />
+                  </button>
+                </Tooltip>
+              )}
               {!fullscreen && (
                 <Tooltip content={t('inspector.title')} delay={400} closeDelay={0}>
                   <button
@@ -230,12 +295,15 @@ export function Loupe() {
         </div>
         {!fullscreen && <Filmstrip />}
       </div>
+      <AnimatePresence>{chatting && photo && <AdvisorChat key="advisor-chat" photo={photo} previewUrl={url} />}</AnimatePresence>
       {inspectorOpen && !fullscreen && (
         <Inspector
           photo={photo}
           previewUrl={url}
           onHoverFace={setHoverFace}
-          onFocusFace={(face) => setZoom({ active: true, x: face.bbox.x + face.bbox.w / 2, y: face.bbox.y + face.bbox.h / 2 })}
+          currentFace={closeUpShown ? faceIndex : null}
+          // Another face goes to the close-up; the one there, or any without it, is zoomed on.
+          onFocusFace={(i) => (closeUpShown && i !== faceIndex ? setCloseUpFace(photo.id, i) : zoomOnFace(i))}
         />
       )}
     </div>

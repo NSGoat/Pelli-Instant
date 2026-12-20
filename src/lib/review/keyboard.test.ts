@@ -56,6 +56,15 @@ describe('keyboard shortcuts', () => {
 
   it('maps command shortcuts with Cmd or Ctrl', () => {
     expect(resolveShortcut(key('a', { metaKey: true }), 'grid')).toEqual({ type: 'selectAll' })
+    // A shows the advisor in the loupe only.
+    expect(resolveShortcut(key('a'), 'loupe')).toEqual({ type: 'advisor' })
+    expect(resolveShortcut(key('a'), 'grid')).toBeNull()
+    // So does V with the close-up: its framing, and with Shift its face.
+    expect(resolveShortcut(key('v'), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('V', { shiftKey: true }), 'loupe')).toEqual({ type: 'closeUpFace' })
+    expect(resolveShortcut(key('v'), 'grid')).toBeNull()
+    expect(resolveShortcut(key('v'), 'compare')).toBeNull()
+    expect(resolveShortcut(key('v', { ctrlKey: true }), 'loupe')).toBeNull()
     expect(resolveShortcut(key('f', { ctrlKey: true }), 'grid')).toEqual({ type: 'search' })
     expect(resolveShortcut(key('e', { metaKey: true }), 'grid')).toEqual({ type: 'export' })
     expect(resolveShortcut(key('z', { ctrlKey: true }), 'grid')).toEqual({ type: 'undo' })

@@ -3,21 +3,7 @@ import type { FaceView, NormRect } from '@/lib/contract'
 import { cn } from '@/lib/cn'
 import { formatPercent } from '@/lib/format'
 import { useT } from '@/lib/i18n'
-
-/** Square crop region around a face, in normalised image coordinates. */
-export function faceRegion(bbox: NormRect, aspect: number, padding = 1.8): NormRect {
-  const sidePx = Math.max(bbox.w * aspect, bbox.h) * padding // in image-height units
-  const w = Math.min(1, sidePx / aspect)
-  const h = Math.min(1, sidePx)
-  const cx = bbox.x + bbox.w / 2
-  const cy = bbox.y + bbox.h / 2
-  return {
-    x: Math.min(1 - w, Math.max(0, cx - w / 2)),
-    y: Math.min(1 - h, Math.max(0, cy - h / 2)),
-    w,
-    h,
-  }
-}
+import { faceRegion } from '@/lib/review/close-up'
 
 function cropStyle(src: string, r: NormRect) {
   const px = r.w >= 1 ? 0 : (r.x / (1 - r.w)) * 100
@@ -37,13 +23,16 @@ export function CloseUps({
   faces,
   src,
   aspect,
+  current,
   onFocusFace,
   onHover,
 }: {
   faces: FaceView[]
   src: string | null
   aspect: number
-  onFocusFace: (face: FaceView) => void
+  /** face shown in the loupe's large close-up, null without it */
+  current: number | null
+  onFocusFace: (index: number) => void
   onHover: (index: number | null) => void
 }) {
   const t = useT()
@@ -66,7 +55,8 @@ export function CloseUps({
             <li key={i}>
               <button
                 type="button"
-                onClick={() => onFocusFace(face)}
+                aria-pressed={current === null ? undefined : current === i}
+                onClick={() => onFocusFace(i)}
                 onMouseEnter={() => onHover(i)}
                 onMouseLeave={() => onHover(null)}
                 onFocus={() => onHover(i)}
@@ -74,7 +64,7 @@ export function CloseUps({
                 aria-label={`${t('inspector.face', { n: i + 1 })} · ${closed ? t('inspector.eyesClosed') : face.eyesClosed === false ? t('inspector.eyesOpen') : t('inspector.eyesUnknown')}`}
                 className={cn(
                   'focus-ring group block w-full overflow-hidden rounded-lg text-left ring-1 transition-all duration-200 hover:-translate-y-0.5',
-                  closed || soft ? 'ring-danger/50' : 'ring-default-200 dark:ring-white/10',
+                  current === i ? 'ring-2 ring-[#5840f0] dark:ring-[#a599f5]' : closed || soft ? 'ring-danger/50' : 'ring-default-200 dark:ring-white/10',
                 )}
               >
                 <span className="photo-well block aspect-square bg-no-repeat" style={src ? cropStyle(src, faceRegion(face.bbox, aspect)) : undefined} />
@@ -98,7 +88,7 @@ export function CloseUps({
         })}
       </ul>
       {faces.length > shown.length && <p className="mt-2 text-xs text-default-400">+{faces.length - shown.length}</p>}
-      <p className="mt-2 text-[11px] text-default-400">{t('inspector.closeUpsHint')}</p>
+      <p className="mt-2 text-[11px] text-default-400">{t(current === null ? 'inspector.closeUpsHint' : 'inspector.closeUpsPickHint')}</p>
     </div>
   )
 }

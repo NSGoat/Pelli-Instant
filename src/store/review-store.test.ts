@@ -268,6 +268,17 @@ describe('review store', () => {
     expect(useReviewStore.getState().flash?.seq).toBe(seq + 2)
   })
 
+  it('takes the confirmation down on undo', async () => {
+    await setup()
+    await useReviewStore.getState().mark({ flag: 'reject' }, { advance: false })
+    const seq = useReviewStore.getState().flash?.seq ?? 0
+    await useReviewStore.getState().undo()
+    expect(useReviewStore.getState().flash).toEqual({ seq: seq + 1, patch: null })
+    // The next mark still shows.
+    await useReviewStore.getState().mark({ flag: 'pick' }, { advance: false })
+    expect(useReviewStore.getState().flash).toEqual({ seq: seq + 2, patch: { flag: 'pick' } })
+  })
+
   it('searches with relevance order and restores the sort when cleared', async () => {
     await setup()
     await useReviewStore.getState().runSearch('mariée bouquet')

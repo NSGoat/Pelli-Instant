@@ -1,7 +1,7 @@
 import type { ExifSummary, FaceView, FileKind } from '@/lib/contract'
 import { composeMoment, frameFromMoment, type MomentPlan } from '@/lib/procedural/compose'
 import { clamp, createRng, type Rng } from '@/lib/procedural/random'
-import { faceBox, type SceneKind, type Shot } from '@/lib/procedural/types'
+import { eyePoints, faceBox, type SceneKind, type Shot } from '@/lib/procedural/types'
 
 /** Hidden measures of a mock photo: what a real analysis would measure. */
 export interface Measures {
@@ -234,6 +234,7 @@ export function generateShoot(spec: ShootSpec): MockRecord[] {
             const sharp = clamp((m.subjectFocus ?? m.focus) * sizeFactor * (1 - m.motion * 0.6) + rng.range(-0.05, 0.05))
             return {
               bbox: { x: clamp(box.x), y: clamp(box.y), w: box.w, h: box.h },
+              eyes: eyePoints(p, shot.aspect),
               confidence: clamp(0.82 + p.size + rng.range(0, 0.08), 0, 0.995),
               rightEyeOpen: p.size > 0.04 ? right : null,
               leftEyeOpen: p.size > 0.04 ? left : null,
