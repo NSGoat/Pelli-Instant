@@ -404,7 +404,7 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
         "nb" => (
             "Del",
             "Uten dato",
-            ["jan.", "feb.", "mars", "april", "mai", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "des."],
+            ["jan.", "feb.", "mars", "apr.", "mai", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "des."],
         ),
         "da" => (
             "Del",
