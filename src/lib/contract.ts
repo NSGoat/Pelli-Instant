@@ -536,7 +536,7 @@ export interface UploadReport {
 // App
 // ---------------------------------------------------------------------------
 
-export type Language = 'en' | 'fr' | 'es' | 'de' | 'it' | 'pt' | 'nl' | 'pl' | 'sv' | 'zh' | 'ru' | 'ja' | 'ko'
+export type Language = 'en' | 'fr' | 'es' | 'de' | 'it' | 'pt' | 'nl' | 'pl' | 'sv' | 'zh' | 'ru' | 'ja' | 'ko' | 'zh-Hant'
 export type Theme = 'system' | 'dark' | 'light'
 
 export interface AppInfo {

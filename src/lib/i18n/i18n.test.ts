@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -112,6 +112,24 @@ describe('i18n', () => {
     expect(formatShutter('1/250', 'ko')).toBe('1/250 초')
     expect(formatShutter('0.5"', 'ko')).toBe('0.5 초')
     expect(detectLanguage(['ko-KR'])).toBe('ko')
+  })
+
+  it('speaks Traditional Chinese', () => {
+    const photos = (count: number) => translate('zh-Hant', 'common.photos', { count })
+    expect(photos(0)).toBe('0 張照片')
+    expect(photos(1)).toBe('1 張照片')
+    expect(photos(1284)).toBe('1,284 張照片')
+    expect(formatShutter('1/250', 'zh-Hant')).toBe('1/250 秒')
+    expect(formatShutter('0.5"', 'zh-Hant')).toBe('0.5 秒')
+    expect(detectLanguage(['zh-TW'])).toBe('zh-Hant')
+    expect(detectLanguage(['zh-HK'])).toBe('zh-Hant')
+    expect(detectLanguage(['zh-MO'])).toBe('zh-Hant')
+    expect(detectLanguage(['zh-Hant'])).toBe('zh-Hant')
+    expect(detectLanguage(['zh_Hant_HK'])).toBe('zh-Hant')
+    expect(detectLanguage(['zh-Hant-CN'])).toBe('zh-Hant')
+    expect(detectLanguage(['zh-Hans-HK'])).toBe('zh')
+    expect(detectLanguage(['zh-SG'])).toBe('zh')
+    expect(detectLanguage(['zh-CN', 'zh-TW'])).toBe('zh')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {

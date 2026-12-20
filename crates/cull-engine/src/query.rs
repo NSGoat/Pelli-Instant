@@ -1033,6 +1033,78 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("눈", "snow"),
     ("역광", "backlit"),
     ("실루엣", "silhouette"),
+    // ---- Traditional Chinese -----------------------------------------------
+    ("新娘捧花", "bridal bouquet"),
+    ("捧花", "bouquet of flowers"),
+    ("丟捧花", "bouquet toss"),
+    ("拋捧花", "bouquet toss"),
+    ("情侶", "couple"),
+    ("夫妻", "couple"),
+    ("新婚夫妻", "bride and groom"),
+    ("小孩", "child"),
+    ("嬰兒", "baby"),
+    ("寶寶", "baby"),
+    ("全家福", "family portrait"),
+    ("賓客", "guests"),
+    ("父親", "father"),
+    ("母親", "mother"),
+    ("爸爸", "father"),
+    ("媽媽", "mother"),
+    ("奶奶", "grandmother"),
+    ("爺爺", "grandfather"),
+    ("貓", "cat"),
+    ("鮮花", "flowers"),
+    ("婚禮蛋糕", "wedding cake"),
+    ("結婚蛋糕", "wedding cake"),
+    ("交換戒指", "exchange of wedding rings"),
+    ("香檳", "champagne"),
+    ("蠟燭", "candles"),
+    ("汽車", "car"),
+    ("化妝", "makeup"),
+    ("髮型", "hairstyle"),
+    ("裝飾", "decoration"),
+    ("婚紗", "wedding dress"),
+    ("白紗", "wedding dress"),
+    ("洋裝", "dress"),
+    ("禮服", "formal dress"),
+    ("頭紗", "veil"),
+    ("西裝", "suit"),
+    ("鞋子", "shoes"),
+    ("襯衫", "shirt"),
+    ("褲子", "trousers"),
+    ("領帶", "tie"),
+    ("領結", "bow tie"),
+    ("太陽眼鏡", "sunglasses"),
+    ("墨鏡", "sunglasses"),
+    ("雨傘", "umbrella"),
+    ("白洋裝", "white dress"),
+    ("紅洋裝", "red dress"),
+    ("藍洋裝", "blue dress"),
+    ("黑洋裝", "black dress"),
+    ("紅色", "red"),
+    ("藍色", "blue"),
+    ("綠色", "green"),
+    ("黃色", "yellow"),
+    ("橘色", "orange"),
+    ("咖啡色", "brown"),
+    ("海灘", "beach"),
+    ("沙灘", "beach"),
+    ("海邊", "beach"),
+    ("花園", "garden"),
+    ("餐廳", "restaurant"),
+    ("儀式", "ceremony"),
+    ("婚禮", "wedding"),
+    ("親吻", "kiss"),
+    ("擁抱", "hug"),
+    ("眼淚", "tears"),
+    ("致詞", "speech"),
+    ("派對", "party"),
+    ("準備", "getting ready"),
+    ("團體照", "group photo"),
+    ("大合照", "group photo"),
+    ("合照", "group photo"),
+    ("生日", "birthday party"),
+    ("夕陽", "sunset"),
 ];
 
 /// Little words that carry no meaning for CLIP.
@@ -1042,7 +1114,7 @@ const STOP_WORDS: &[&str] = &[
     "e", "con", "nel", "della", "dei", "的", "在", "和", "与", "有", "下", "上", "里", "中", "穿", "着", "в", "во",
     "на", "с", "со", "и", "у", "к", "по", "под", "для", "из", "от", "за", "の", "と", "を", "に", "で", "は", "が",
     "も", "や", "へ", "た", "から", "まで", "은", "는", "이", "가", "을", "를", "과", "와", "의", "에", "도", "만",
-    "로", "들", "랑", "에서", "으로", "하고", "속", "위",
+    "로", "들", "랑", "에서", "으로", "하고", "속", "위", "與", "著", "裡", "裏", "穿著",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -1409,6 +1481,16 @@ mod tests {
         assert_eq!(to_clip_prompt("해변에서 키스"), "a photo of beach, kiss");
         assert_eq!(to_clip_prompt("무지개"), "무지개");
         assert_eq!(to_clip_prompt("빨간드레스"), "a photo of red dress");
+    }
+
+    #[test]
+    fn traditional_chinese_search() {
+        assert_eq!(to_clip_prompt("新娘 捧花"), "a photo of bride, bouquet of flowers");
+        assert_eq!(to_clip_prompt("藍色洋裝"), "a photo of blue dress");
+        assert_eq!(to_clip_prompt("夕陽下的家人"), "a photo of sunset, family");
+        assert_eq!(to_clip_prompt("穿著婚紗的新娘"), "a photo of wedding dress, bride");
+        assert_eq!(to_clip_prompt("海邊的小孩和狗"), "a photo of beach, child, dog");
+        assert_eq!(to_clip_prompt("第一支舞"), "a photo of first dance");
     }
 
     #[test]

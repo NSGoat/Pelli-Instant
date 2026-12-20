@@ -99,7 +99,8 @@
           "SimpChinese",
           "Russian",
           "Japanese",
-          "Korean"
+          "Korean",
+          "TradChinese"
         ],
         "displayLanguageSelector": false
       }

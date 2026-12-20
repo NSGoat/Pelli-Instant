@@ -398,6 +398,9 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
             "날짜 없음",
             ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
         ),
+        "zh-Hant" => {
+            ("時段", "無日期", ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"])
+        }
         _ => {
             ("Moment", "Undated", ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
         }
@@ -417,6 +420,7 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
         "fr" | "es" | "it" | "pt" | "nl" | "pl" | "sv" | "ru" => format!("{day} {month}"),
         "ja" => format!("{month}{day}日"),
         "ko" => format!("{month} {day}일"),
+        "zh-Hant" => format!("{month}{day}日"),
         _ => format!("{month} {day}"),
     };
     format!("{word} {index} · {date} {time}")
@@ -749,6 +753,9 @@ mod tests {
         assert_eq!(scene_folder_name("ko", 2, Some(t), false), "장면 2 · 14:05");
         assert_eq!(scene_folder_name("ko", 1, Some(june), true), "장면 1 · 6월 14일 14:05");
         assert_eq!(scene_folder_name("ko", 1, None, true), "날짜 없음");
+        assert_eq!(scene_folder_name("zh-Hant", 2, Some(t), false), "時段 2 · 14:05");
+        assert_eq!(scene_folder_name("zh-Hant", 1, Some(june), true), "時段 1 · 6月14日 14:05");
+        assert_eq!(scene_folder_name("zh-Hant", 1, None, true), "無日期");
         // Another language: English, never French.
         assert_eq!(scene_folder_name("th", 2, Some(t), false), "Moment 2 · 14:05");
         assert_eq!(scene_folder_name("", 1, None, false), "Undated");
