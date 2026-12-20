@@ -91,7 +91,7 @@ pub struct SettingsPatch {
 const KEY: &str = "app_settings";
 /// The app's languages (Pelli's).
 pub const LANGUAGES: &[&str] =
-    &["en", "fr", "es", "de", "it", "pt", "nl", "pl", "sv", "zh", "ru", "ja", "ko", "zh-Hant", "nb", "da"];
+    &["en", "fr", "es", "de", "it", "pt", "nl", "pl", "sv", "zh", "ru", "ja", "ko", "zh-Hant", "nb", "da", "fi"];
 
 impl AppSettings {
     pub(crate) fn load(store: &Store, cache_dir: &Path) -> AppSettings {

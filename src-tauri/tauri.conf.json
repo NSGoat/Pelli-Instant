@@ -102,10 +102,12 @@
           "Korean",
           "TradChinese",
           "Norwegian",
-          "Danish"
+          "Danish",
+          "Finnish"
         ],
         "customLanguageFiles": {
-          "Danish": "installer/Danish.nsh"
+          "Danish": "installer/Danish.nsh",
+          "Finnish": "installer/Finnish.nsh"
         },
         "displayLanguageSelector": false
       }

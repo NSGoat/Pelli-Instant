@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da', 'fi'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -154,6 +154,16 @@ describe('i18n', () => {
     expect(formatShutter('1/250', 'da')).toBe('1/250 s')
     expect(formatShutter('0.5"', 'da')).toBe('0,5 s')
     expect(detectLanguage(['da-DK'])).toBe('da')
+  })
+
+  it('speaks Finnish', () => {
+    const photos = (count: number) => translate('fi', 'common.photos', { count })
+    expect(photos(0)).toBe('0 kuvaa')
+    expect(photos(1)).toBe('1 kuva')
+    expect(photos(1284)).toBe('1 284 kuvaa')
+    expect(formatShutter('1/250', 'fi')).toBe('1/250 s')
+    expect(formatShutter('0.5"', 'fi')).toBe('0,5 s')
+    expect(detectLanguage(['fi-FI'])).toBe('fi')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {

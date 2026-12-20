@@ -113,6 +113,15 @@ export const SCENE_LABELS: Partial<Record<Language, Record<SceneKind, string>>> 
     dinner: 'Middag',
     party: 'Fest',
   },
+  fi: {
+    prep: 'Valmistautuminen',
+    ceremony: 'Vihkiminen',
+    groups: 'Ryhmäkuvat',
+    couple: 'Parikuvaus',
+    cocktail: 'Cocktailtilaisuus',
+    dinner: 'Illallinen',
+    party: 'Tanssit',
+  },
 }
 
 /** Plans the mock can sign in with (`?mockPlan=`): the four Pelli plans and a running trial. */
