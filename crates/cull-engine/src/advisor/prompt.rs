@@ -6,7 +6,8 @@
 //! is faster and invents less than the ten fields first tried; no example
 //! sentence in the rules (the model copies them); French rules write better
 //! French than English rules with "answer in French". The other languages
-//! use the English rules and say which language to write in.
+//! use the English rules and say which language to write in, and in which
+//! register when the language has a polite or a formal one.
 
 use cull_advisor::{Sampling, MEDIA_MARKER};
 use serde_json::{json, Value};
@@ -17,6 +18,17 @@ pub(crate) const PROMPT_VERSION: u32 = 1;
 
 /// Longest strength or issue, in characters (the model writes about 80).
 const MAX_ITEM_CHARS: u32 = 170;
+
+/// Longest strength or issue in `language`: 25 words of Finnish, Russian or
+/// Ukrainian run past [`MAX_ITEM_CHARS`], and the schema would cut the
+/// sentence short.
+fn max_item_chars(language: &str) -> u32 {
+    match language {
+        "fi" => 230,
+        "ru" | "uk" => 210,
+        _ => MAX_ITEM_CHARS,
+    }
+}
 
 const RULES_FR: &str = "Tu es le conseiller photo de Pelli Instant, une app de tri pour photographes professionnels. Tu commentes UNE photo pour le photographe qui l'a prise, comme un confrère expérimenté qui relit sa séance : franc et bienveillant.
 
@@ -102,6 +114,31 @@ fn length(code: &str) -> &'static str {
     }
 }
 
+/// What may not appear in a text. Japanese and Korean write their photo
+/// words as loanwords (シャープネス, 하이라이트): only the Latin letters are
+/// kept out.
+fn no_english(code: &str) -> &'static str {
+    match code {
+        "ja" => "no Latin letter (common loanwords written in katakana are fine)",
+        "ko" => "no Latin letter (common loanwords written in hangul are fine)",
+        _ => "no English word",
+    }
+}
+
+/// The register the app uses with the photographer, in the languages that
+/// have a polite or a formal form.
+fn register(code: &str) -> Option<&'static str> {
+    Some(match code {
+        "ja" => "Write in the polite form (です/ます).",
+        "ko" => "Write in the polite style (합니다체 or 해요체), never 반말.",
+        "ru" => "When you address the photographer, use the formal вы.",
+        "uk" => "When you address the photographer, use the formal ви.",
+        "cs" => "When you address the photographer, use the formal vy.",
+        "tr" => "When you address the photographer, use the formal siz.",
+        _ => return None,
+    })
+}
+
 /// The system prompt in `language` (a code of [`comment_language`]).
 pub(crate) fn system_prompt(language: &str) -> String {
     if language == "fr" {
@@ -109,8 +146,10 @@ pub(crate) fn system_prompt(language: &str) -> String {
     }
     match language_name(language) {
         Some((name, native)) => format!(
-            "{RULES_EN}6. Every text is one short sentence ({}), written in natural {name} ({native}), with no English word.\n\nWrite only in {name}.",
-            length(language)
+            "{RULES_EN}6. Every text is one short sentence ({}), written in natural {name} ({native}), with {}.{}\n\nWrite only in {name}.",
+            length(language),
+            no_english(language),
+            register(language).map(|r| format!(" {r}")).unwrap_or_default(),
         ),
         None => format!("{RULES_EN}6. Every text is one short sentence (at most 25 words), in natural English."),
     }
@@ -123,9 +162,9 @@ pub(crate) fn user_text(facts: &str) -> String {
     )
 }
 
-/// The shape of the answer: two short lists.
-pub(crate) fn schema() -> Value {
-    let item = json!({ "type": "string", "minLength": 1, "maxLength": MAX_ITEM_CHARS });
+/// The shape of the answer in `language`: two short lists.
+pub(crate) fn schema(language: &str) -> Value {
+    let item = json!({ "type": "string", "minLength": 1, "maxLength": max_item_chars(language) });
     json!({
         "type": "object",
         "properties": {
@@ -158,7 +197,9 @@ pub(crate) fn chat_system_prompt(language: &str) -> String {
     }
     match language_name(language) {
         Some((name, native)) => format!(
-            "{CHAT_EN}- Answer in 2 to 4 short sentences, in natural {name} ({native}), with no list, no heading, no Markdown, no English word.\n\nWrite only in {name}."
+            "{CHAT_EN}- Answer in 2 to 4 short sentences, in natural {name} ({native}), with no list, no heading, no Markdown, {}.{}\n\nWrite only in {name}.",
+            no_english(language),
+            register(language).map(|r| format!("\n- {r}")).unwrap_or_default(),
         ),
         None => format!("{CHAT_EN}- Answer in 2 to 4 short sentences, in natural English, with no list, no heading, no Markdown."),
     }
@@ -231,6 +272,7 @@ mod tests {
         assert!(ja.contains("(at most 50 characters), written in natural Japanese (日本語)"));
         assert!(system_prompt("ko").contains("(at most 25 words), written in natural Korean (한국어)"));
         assert!(system_prompt("zh-Hant").contains("Traditional Chinese (繁體中文, as written in Taiwan)"));
+        assert!(de.contains("(Deutsch), with no English word.\n\n"));
         for code in crate::settings::LANGUAGES {
             assert_eq!(comment_language(code), *code);
             if *code != "en" && *code != "fr" {
@@ -253,9 +295,64 @@ mod tests {
     }
 
     #[test]
+    fn the_polite_register_and_loanwords_where_the_language_has_them() {
+        for (code, form) in
+            [("ja", "です/ます"), ("ko", "합니다체"), ("ru", "вы"), ("uk", "ви"), ("cs", "vy"), ("tr", "siz")]
+        {
+            assert!(system_prompt(code).contains(form), "{code}");
+            assert!(chat_system_prompt(code).contains(form), "{code}");
+        }
+        for code in ["ja", "ko"] {
+            assert!(system_prompt(code).contains("no Latin letter (common loanwords"), "{code}");
+            assert!(chat_system_prompt(code).contains("no Latin letter (common loanwords"), "{code}");
+            assert!(!system_prompt(code).contains("English word"), "{code}");
+        }
+        for code in ["de", "zh", "fi", "da"] {
+            assert!(!system_prompt(code).contains("formal") && !system_prompt(code).contains("polite"), "{code}");
+            assert!(chat_system_prompt(code).ends_with(&format!(
+                "no Markdown, no English word.\n\nWrite only in {}.",
+                language_name(code).unwrap().0
+            )));
+        }
+    }
+
+    #[test]
+    fn a_sentence_of_25_words_is_never_cut() {
+        // Wordy but ordinary 25-word sentences: longer than the default limit
+        // in Finnish, Russian and Ukrainian.
+        for (code, text) in [
+            (
+                "fi",
+                "Sulhasen silmät ovat kiinni juuri sillä hetkellä, kun morsian katsoo häntä, ja kirkkaasti valaistu ikkuna vasemmassa yläkulmassa vie huomion kasvoilta pois koko kuvan keskeltä takaisin.",
+            ),
+            (
+                "fi",
+                "Morsiamen hymy on luonteva, mutta oikealla puolella valokuvaavat vieraat peittävät hänen pukunsa, ja ylivalottunut ikkuna vasemmassa yläkulmassa hajottaa katsojan huomion pois hääkuvan päähenkilöstä kohti taustaa.",
+            ),
+            (
+                "ru",
+                "Невеста улыбается, но фотографирующие гости справа перекрывают её платье, а пересвеченное окно в левом верхнем углу рассеивает внимание зрителя, уводя взгляд от главного действующего лица.",
+            ),
+            (
+                "uk",
+                "Наречена усміхається, але гості праворуч, що фотографують, перекривають її сукню, а пересвічене вікно у верхньому лівому куті розсіює увагу глядача, відводячи погляд від головної нареченої.",
+            ),
+        ] {
+            assert_eq!(text.split_whitespace().count(), 25, "{code}");
+            let chars = text.chars().count() as u64;
+            assert!(chars > u64::from(MAX_ITEM_CHARS), "{code}: {chars}");
+            assert!(chars <= schema(code)["properties"]["issues"]["items"]["maxLength"].as_u64().unwrap(), "{code}");
+        }
+        // The other languages keep the limit their rules were tuned with.
+        for code in ["en", "fr", "de", "es", "it", "pt", "nl", "pl", "sv"] {
+            assert_eq!(schema(code)["properties"]["strengths"]["items"]["maxLength"], json!(MAX_ITEM_CHARS));
+        }
+    }
+
+    #[test]
     fn the_image_comes_first() {
         let u = user_text("- Faces: none detected.");
         assert!(u.starts_with(MEDIA_MARKER) && u.contains("- Faces: none detected.\n"));
-        assert_eq!(schema()["required"], json!(["strengths", "issues"]));
+        assert_eq!(schema("fr")["required"], json!(["strengths", "issues"]));
     }
 }

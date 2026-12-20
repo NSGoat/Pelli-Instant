@@ -461,6 +461,11 @@ mod tests {
             keep(r#"{"strengths":["La mariée sourit à gauche."],"issues":[]}"#, "ja").retry,
             Some("not written in the app's language")
         );
+        // Photo words borrowed in katakana or hangul are the language's own.
+        let c = keep(r#"{"strengths":[],"issues":["右上のハイライトが飛び、シャープネスも足りません"]}"#, "ja");
+        assert_eq!((c.advice.issues.len(), c.retry), (1, None));
+        let c = keep(r#"{"strengths":[],"issues":["오른쪽 위 하이라이트가 날아갔습니다"]}"#, "ko");
+        assert_eq!((c.advice.issues.len(), c.retry), (1, None));
         // An empty answer is no wrong language.
         assert_eq!(keep(r#"{"strengths":[],"issues":[]}"#, "zh").retry, None);
     }

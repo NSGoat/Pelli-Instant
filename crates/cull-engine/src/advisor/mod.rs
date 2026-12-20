@@ -609,7 +609,7 @@ impl Engine {
             system: prompt::system_prompt(input.language),
             user: prompt::user_text(&input.facts),
             image,
-            schema: prompt::schema(),
+            schema: prompt::schema(input.language),
             sampling: prompt::sampling(job.attempt),
         });
         let Some(h) = helper.as_mut() else { return };
@@ -837,7 +837,7 @@ impl Engine {
                 "- Verdict of the sorting: Selected (score 80/100), no defect found.\n- Faces: none detected.",
             ),
             image: test_image(),
-            schema: prompt::schema(),
+            schema: prompt::schema(language),
             sampling: prompt::sampling(0),
         });
         h.send(&request).map_err(Prep::Gpu)?;
