@@ -151,7 +151,7 @@ Compatibility: a Pelli that predates `arch` refuses the field (`400 invalid_requ
 }
 ```
 
-→ `204`. `installId`: a random UUID v4, created when telemetry is on, deleted when it is turned off, never linked to the device hash. The free version sends nothing else: its statistics are anonymous. With Plus active, every event but `model_pack_failed` says whose Plus it is: a licence adds its signed token as `license` (optional field), a Pelli account sends its token in `Authorization: Bearer`, as every account request; Pelli then names the licence (masked key) or the account in its notes. `platform`: `mac` | `windows` | `linux`; `arch`: `arm64` | `x64`; `locale`: the app language only, never a region. Validated strictly: an unknown event, field or property is `400 invalid_request`.
+→ `204`. `installId`: a random UUID v4, created when telemetry is on, deleted when it is turned off, never linked to the device hash. The free version sends nothing else: its statistics are anonymous. With Plus active, every event but `model_pack_failed` says whose Plus it is: a licence adds its signed token as `license` (optional field), a Pelli account sends its token in `Authorization: Bearer`, as every account request; Pelli then names the licence (masked key) or the account in its notes. `platform`: `mac` | `windows` | `linux`; `arch`: `arm64` | `x64`; `locale`: the app language, never a region: a language (`ja`) or a language and its script (`zh-Hant`). Validated strictly: an unknown event, field or property is `400 invalid_request`.
 
 | `event` | When | `props` |
 |---|---|---|
