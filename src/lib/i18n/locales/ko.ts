@@ -168,7 +168,7 @@ export const ko: Catalogue<typeof fr> = {
   },
   verdict: {
     keep: 'AI가 채택',
-    maybe: '직접 결정하세요',
+    maybe: '직접 판단',
     reject: 'AI가 제외',
     pending: '대기 중',
     selected: '채택',
@@ -229,7 +229,7 @@ export const ko: Catalogue<typeof fr> = {
     noLabel: '레이블 없음',
     flash: {
       picked: '채택함',
-      rejected: '제외',
+      rejected: '제외함',
       unflagged: '플래그 해제됨',
       labels: {
         red: '빨강 레이블',
@@ -286,7 +286,7 @@ export const ko: Catalogue<typeof fr> = {
     },
     notAvailable: '—',
     aestheticHelp: '미적 점수는 촬영 전체와 연사 안에서 사진의 순위를 매기는 데만 쓰입니다. 이 점수만으로 사진을 제외하지 않습니다.',
-    closeUps: '얼굴 확대',
+    closeUps: '얼굴 클로즈업',
     closeUpsHint: '얼굴을 클릭하면 확대됩니다.',
     closeUpsPickHint: '얼굴을 클릭하면 크게 보이고, 한 번 더 클릭하면 확대됩니다.',
     noFaces: '얼굴을 찾지 못했습니다',
@@ -832,7 +832,7 @@ export const ko: Catalogue<typeof fr> = {
       try: '직접 해 보세요: ↑ 또는 ↓를 누르세요',
       tried: '좋습니다. Lightroom처럼 P, X, U 키도 사용할 수 있습니다.',
       kept: '채택함',
-      rejected: '제외',
+      rejected: '제외함',
       keep: '채택',
       reject: '제외',
       prev: '이전',
