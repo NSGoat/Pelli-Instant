@@ -68,6 +68,15 @@ export const SCENE_LABELS: Partial<Record<Language, Record<SceneKind, string>>> 
     dinner: 'Ужин',
     party: 'Танцы',
   },
+  ja: {
+    prep: 'お支度',
+    ceremony: '挙式',
+    groups: '集合写真',
+    couple: 'カップル撮影',
+    cocktail: 'カクテルアワー',
+    dinner: 'ディナー',
+    party: 'ダンスパーティー',
+  },
 }
 
 /** Plans the mock can sign in with (`?mockPlan=`): the four Pelli plans and a running trial. */
