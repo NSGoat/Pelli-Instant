@@ -74,7 +74,7 @@ export const zhHant: Catalogue<typeof fr> = {
     subjectOutOfFocusArtistic: '保留藝術模糊時不檢查此項。',
     artisticBlur: '保留藝術模糊',
     artisticBlurHint: '只有整張都不清晰時，才會因模糊而排除。',
-    artisticBlurDetail: '適用於散景、淺景深與刻意的模糊：明顯柔焦的照片會放到「待確認」而不會被排除，輕微柔焦不再標示，也不檢查主體對焦。',
+    artisticBlurDetail: '適用於散景、淺景深與刻意的模糊：明顯模糊的照片會放到「待確認」而不會被排除，輕微模糊不再標示，也不檢查主體對焦。',
     artisticBlurShort: '藝術模糊',
     eyesClosedHint: '即使在團體照中，也能找出眨眼。',
     underexposed: '曝光不足',
@@ -362,7 +362,7 @@ export const zhHant: Catalogue<typeof fr> = {
   export: {
     title: '匯出挑片結果',
     cards: {
-      xmp: '給 Lightroom 的星等',
+      xmp: 'Lightroom 星等與標籤',
       xmpBody: '把星等、色彩標籤與旗標寫入每個 RAW 旁的 .xmp 檔。你的照片絕不會被修改。',
       copy: { one: '複製留用的照片', other: '複製留用的 {count} 張照片' },
       copyBody: 'RAW 與 JPEG 會複製到你指定的資料夾，原始檔留在原處。',
@@ -381,7 +381,7 @@ export const zhHant: Catalogue<typeof fr> = {
       reject: '排除',
       userMarksWin: '你自己給的星等、標籤與旗標永遠優先。',
       labelNames: '色彩名稱',
-      labelNamesHelp: '必須與你的 Lightroom 語言一致：中繼資料 › 顏色標籤集。',
+      labelNamesHelp: '必須與你的 Lightroom 語言一致：中繼資料 › 色彩標籤集。',
     },
     copy: {
       choose: '選擇…',
@@ -835,8 +835,8 @@ export const zhHant: Catalogue<typeof fr> = {
       rejected: '已排除',
       keep: '留用',
       reject: '排除',
-      prev: '上一步',
-      next: '下一步',
+      prev: '上一張',
+      next: '下一張',
     },
     export: {
       title: '挑片結果，直接進 Lightroom。',
