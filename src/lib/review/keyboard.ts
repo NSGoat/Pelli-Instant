@@ -40,6 +40,9 @@ export interface KeyInput {
   ctrlKey: boolean
   shiftKey: boolean
   altKey: boolean
+  /** an input method (Japanese, Chinese, Korean) is composing text */
+  isComposing?: boolean
+  keyCode?: number
 }
 
 const LABEL_KEYS: Record<number, ColorLabel> = { 6: 'red', 7: 'yellow', 8: 'green', 9: 'blue' }
@@ -64,9 +67,12 @@ function digitOf(e: KeyInput): number | null {
  * full screen (Lightroom's key).
  */
 export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutAction | null {
+  // A key typed into an input method's text (229, "Process" in WebKit) is no shortcut.
+  if (e.isComposing || e.key === 'Process' || e.keyCode === 229) return null
   const mod = e.metaKey || e.ctrlKey
-  // Keep the advertised Lightroom keys usable on a Cyrillic keyboard.
-  const latinKey = /^[а-яё]$/i.test(e.key) ? /^Key([A-Z])$/.exec(e.code)?.[1] : undefined
+  // Keep the advertised Lightroom keys usable on a keyboard of another
+  // script (Russian, Ukrainian, Korean, Japanese kana…): its physical key.
+  const latinKey = /^\p{L}$/u.test(e.key) && !/\p{Script=Latin}/u.test(e.key) ? /^Key([A-Z])$/.exec(e.code)?.[1] : undefined
   const key = latinKey?.toLowerCase() ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
 
   if (mod && !e.altKey) {

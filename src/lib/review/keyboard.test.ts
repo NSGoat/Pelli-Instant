@@ -25,6 +25,31 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut(key('с', { code: 'KeyC' }), 'compare')).toEqual({ type: 'escape' })
   })
 
+  it('keeps the shortcuts on Ukrainian, Korean and Japanese keyboards', () => {
+    // Ukrainian: S types "і", outside the Russian alphabet.
+    expect(resolveShortcut(key('і', { code: 'KeyS' }), 'grid')).toEqual({ type: 'choose' })
+    expect(resolveShortcut(key('м', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('М', { code: 'KeyV', shiftKey: true }), 'loupe')).toEqual({ type: 'closeUpFace' })
+    expect(resolveShortcut(key('ф', { code: 'KeyA' }), 'loupe')).toEqual({ type: 'advisor' })
+    // Russian: V and ⇧V.
+    expect(resolveShortcut(key('м', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('М', { code: 'KeyV', shiftKey: true }), 'loupe')).toEqual({ type: 'closeUpFace' })
+    // Korean (V types ㅍ) and Japanese kana input (V types ひ).
+    expect(resolveShortcut(key('ㅍ', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('ひ', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    // Latin layouts keep their own letters: AZERTY's A key types Q.
+    expect(resolveShortcut(key('q', { code: 'KeyA' }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('ı', { code: 'KeyI' }), 'loupe')).toBeNull()
+  })
+
+  it('leaves the keys of an input method alone', () => {
+    expect(resolveShortcut(key('v', { isComposing: true }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('Process', { code: 'KeyV' }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('Process', { code: 'Digit1' }), 'grid')).toBeNull()
+    expect(resolveShortcut(key('1', { keyCode: 229 }), 'grid')).toBeNull()
+    expect(resolveShortcut(key(' ', { code: 'Space', isComposing: true }), 'grid')).toBeNull()
+  })
+
   it('reads digits from the physical row on AZERTY keyboards', () => {
     // AZERTY: the "1" key without Shift produces "&".
     expect(resolveShortcut({ ...key('&'), code: 'Digit1' }, 'grid')).toEqual({ type: 'rating', rating: 1 })
