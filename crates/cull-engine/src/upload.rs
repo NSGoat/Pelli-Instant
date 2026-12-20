@@ -732,7 +732,7 @@ mod tests {
         assert_eq!(scene_folder_name("ru", 1, None, true), "Без даты");
         assert_eq!(scene_folder_name("pt", 2, None, false), "Sem data");
         // Another language: English, never French.
-        assert_eq!(scene_folder_name("ja", 2, Some(t), false), "Moment 2 · 14:05");
+        assert_eq!(scene_folder_name("th", 2, Some(t), false), "Moment 2 · 14:05");
         assert_eq!(scene_folder_name("", 1, None, false), "Undated");
         assert_eq!(civil_from_days(0), (1970, 1, 1));
         assert_eq!(civil_from_days(-1), (1969, 12, 31));

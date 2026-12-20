@@ -97,7 +97,7 @@ describe('i18n', () => {
   it('lists the same languages in the interface and the persisted engine settings', () => {
     const rust = readFileSync(new URL('../../../crates/cull-engine/src/settings.rs', import.meta.url), 'utf8')
     const languages = rust.match(/const LANGUAGES: .*?= &\[([^\]]+)\]/)?.[1]
-    expect([...languages!.matchAll(/"(\w+)"/g)].map((match) => match[1])).toEqual(LANGUAGES)
+    expect([...languages!.matchAll(/"([\w-]+)"/g)].map((match) => match[1])).toEqual(LANGUAGES)
   })
 
   it('picks the computer language the app speaks, else English', () => {
@@ -105,11 +105,11 @@ describe('i18n', () => {
     expect(detectLanguage(['ru-RU', 'en-US'])).toBe('ru')
     expect(detectLanguage(['ru_RU'])).toBe('ru')
     expect(detectLanguage(['pt-BR'])).toBe('pt')
-    expect(detectLanguage(['ja-JP', 'sv-SE'])).toBe('sv')
+    expect(detectLanguage(['th-TH', 'sv-SE'])).toBe('sv')
     expect(detectLanguage(['zh-CN', 'en-US'])).toBe('zh')
     expect(detectLanguage(['zh-Hans'])).toBe('zh')
     expect(detectLanguage(['zh'])).toBe('zh')
-    expect(detectLanguage(['ja-JP'])).toBe('en')
+    expect(detectLanguage(['th-TH'])).toBe('en')
     expect(detectLanguage([])).toBe('en')
   })
 })

@@ -8,8 +8,9 @@
 //! terms) pass through unchanged.
 //! Matching ignores case and accents. Colours are also matched inflected
 //! ("bleues", "rotes") and placed before their noun, as CLIP reads them best:
-//! "haut rouge" and "rotes Kleid" become "red top" and "red dress". Chinese is
-//! typed without spaces: its known words are first set apart ([`segment_han`]).
+//! "haut rouge" and "rotes Kleid" become "red top" and "red dress". Chinese and
+//! Japanese are typed without spaces, and Korean joins its particles to the
+//! words: their known words are first set apart ([`segment`]).
 //!
 //! A multilingual text encoder aligned with CLIP would remove the need for
 //! this glossary (v2); the glossary costs nothing and covers the frequent
@@ -756,25 +757,39 @@ const COLOURS_BEFORE: &[&str] =
 /// Whether this colour of the glossary comes before its noun: also in every
 /// language of the glossary that isn't written in the Latin alphabet.
 fn colour_first(key: &str) -> bool {
-    !key.is_ascii() || COLOURS_BEFORE.contains(&key)
+    !key.is_ascii()
+        || COLOURS_BEFORE.contains(&key)
+        || COLOUR_STEMS.iter().any(|(stems, _)| stems.iter().any(|(stem, _)| *stem == key))
 }
+
+/// What separates words besides spaces.
+const PUNCTUATION: &str = "'’ʼ,;.!?\"«»„“”()，。、；：！？（）《》「」『』・";
 
 fn fold(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars().flat_map(char::to_lowercase) {
         match c {
             'à' | 'â' | 'ä' | 'á' | 'ã' => out.push('a'),
-            'é' | 'è' | 'ê' | 'ë' => out.push('e'),
-            'î' | 'ï' | 'í' | 'ì' => out.push('i'),
+            'é' | 'è' | 'ê' | 'ë' | 'ě' => out.push('e'),
+            'î' | 'ï' | 'í' | 'ì' | 'ı' => out.push('i'),
+            // The dot that lowercasing leaves on the Turkish "İ".
+            '\u{307}' => {}
             'ô' | 'ö' | 'ó' | 'ò' | 'õ' => out.push('o'),
-            'ù' | 'û' | 'ü' | 'ú' => out.push('u'),
-            'ç' => out.push('c'),
-            'ñ' => out.push('n'),
+            'ù' | 'û' | 'ü' | 'ú' | 'ů' => out.push('u'),
+            'ç' | 'č' => out.push('c'),
+            'ď' => out.push('d'),
+            'ğ' => out.push('g'),
+            'ñ' | 'ň' => out.push('n'),
+            'ř' => out.push('r'),
+            'š' | 'ş' => out.push('s'),
+            'ť' => out.push('t'),
+            'ý' => out.push('y'),
+            'ž' => out.push('z'),
             'ё' => out.push('е'),
             'ß' => out.push_str("ss"),
             'œ' => out.push_str("oe"),
             'æ' => out.push_str("ae"),
-            '\'' | '’' | ',' | ';' | '.' | '!' | '?' | '"' | '«' | '»' | '(' | ')' => out.push(' '),
+            c if PUNCTUATION.contains(c) => out.push(' '),
             c => out.push(c),
         }
     }
@@ -792,12 +807,22 @@ const COLOUR_ENDINGS: &[&str] = &[
     "ым", "им", "ом", "ем", "ую", "юю", "ых", "их", "ыми", "ими",
 ];
 
+/// Colours that take endings of their own: the stems of a language, and the
+/// endings that only go with them ("cerven" + "ou").
+type ColourStems = (&'static [(&'static str, &'static str)], &'static [&'static str]);
+const COLOUR_STEMS: &[ColourStems] = &[];
+
 /// Glossary entry of an inflected colour: "bleues" → "bleu", "rotes" → "rot",
 /// "rojas" → "roja", "красное" → "красн".
 fn inflected_colour(word: &str) -> Option<(&'static str, &'static str)> {
-    COLOUR_ENDINGS.iter().find_map(|end| {
+    let common = COLOUR_ENDINGS.iter().find_map(|end| {
         let stem = word.strip_suffix(end)?;
         GLOSSARY.iter().copied().find(|&(key, en)| key == stem && COLOURS.contains(&en))
+    });
+    common.or_else(|| {
+        COLOUR_STEMS.iter().find_map(|&(stems, endings)| {
+            stems.iter().copied().find(|(stem, _)| word.strip_prefix(stem).is_some_and(|end| endings.contains(&end)))
+        })
     })
 }
 
@@ -805,45 +830,94 @@ fn is_han(c: char) -> bool {
     ('\u{4e00}'..='\u{9fff}').contains(&c)
 }
 
-/// The query with its known Chinese words set apart by spaces, longest first:
-/// "海滩上的新娘" → "海滩 新娘". Characters between two known words are kept
-/// whole (a name), or dropped when they are only little words. A query without
-/// Chinese, or without a known word in it, is left as it is.
-fn segment_han(query: &str) -> String {
-    fn flush(out: &mut String, unknown: &mut String) {
-        if !unknown.chars().all(|c| STOP_WORDS.iter().any(|w| w.chars().eq([c]))) {
-            out.push(' ');
-            out.push_str(unknown);
-        }
-        out.push(' ');
-        unknown.clear();
+fn is_hangul(c: char) -> bool {
+    ('\u{ac00}'..='\u{d7a3}').contains(&c)
+}
+
+fn is_katakana(c: char) -> bool {
+    ('\u{30a1}'..='\u{30fa}').contains(&c) || c == 'ー'
+}
+
+/// A letter of a script that doesn't put a space between all its words:
+/// Chinese, Japanese and Korean.
+fn is_joined(c: char) -> bool {
+    is_han(c) || is_hangul(c) || is_katakana(c) || ('\u{3041}'..='\u{3096}').contains(&c)
+}
+
+/// Whether `text` is only little words: "的", "での", "에서".
+fn only_little_words(text: &str) -> bool {
+    STOP_WORDS.contains(&text) || text.chars().all(|c| STOP_WORDS.iter().any(|w| w.chars().eq([c])))
+}
+
+/// The longest glossary key `rest` starts with.
+fn longest_key(rest: &str) -> Option<&'static str> {
+    GLOSSARY.iter().map(|&(key, _)| key).filter(|key| rest.starts_with(key)).max_by_key(|key| key.len())
+}
+
+/// Whether `key`, found at the start of `rest` after the `unknown` characters,
+/// is a word there and not a piece of a longer one: "ドレス" isn't in
+/// "アドレス", "개" (dog) isn't in "무지개" (rainbow), and "山" isn't in "山田".
+fn is_whole_word(key: &str, rest: &str, unknown: &str) -> bool {
+    let (Some(first), Some(last)) = (key.chars().next(), key.chars().next_back()) else { return false };
+    let after = &rest[key.len()..];
+    let next = after.chars().next();
+    let free_before = only_little_words(unknown);
+    let run = after.find(|c| !is_joined(c)).map_or(after, |end| &after[..end]);
+    // Little words may follow, then another word: "신부의드레스", "狗和猫".
+    let word_follows = |s: &str| s.is_empty() || longest_key(s).is_some();
+    let ends = word_follows(run)
+        || only_little_words(run)
+        || STOP_WORDS.iter().any(|w| run.strip_prefix(w).is_some_and(word_follows));
+    if is_hangul(first) {
+        return free_before && ends;
     }
+    if is_han(first) && key.chars().count() == 1 {
+        return free_before && (ends || !next.is_some_and(is_han));
+    }
+    let cut_before = is_katakana(first) && unknown.chars().next_back().is_some_and(is_katakana);
+    let cut_after = is_katakana(last) && next.is_some_and(is_katakana) && longest_key(after).is_none();
+    !cut_before && !cut_after
+}
+
+/// The query with its known Chinese, Japanese and Korean words set apart by
+/// spaces, longest first: "海滩上的新娘" → "海滩 新娘". Characters between two
+/// known words are kept whole (a name), or dropped when they are only little
+/// words. A query without a known word in it is left as it is.
+fn segment(query: &str) -> String {
     let mut out = String::with_capacity(query.len() * 2);
     let mut unknown = String::new();
+    // A known word touches the unknown characters before them.
+    let mut after_word = false;
     let mut rest = query;
     while let Some(c) = rest.chars().next() {
-        let known = is_han(c).then(|| {
-            GLOSSARY.iter().map(|&(key, _)| key).filter(|key| rest.starts_with(key)).max_by_key(|key| key.len())
-        });
-        if let Some(Some(key)) = known {
-            flush(&mut out, &mut unknown);
+        let joined = is_joined(c);
+        let known = if joined { longest_key(rest).filter(|key| is_whole_word(key, rest, &unknown)) } else { None };
+        if known.is_some() || !joined {
+            let touches = after_word || known.is_some();
+            if !(unknown.is_empty() || touches && only_little_words(&unknown)) {
+                out.push(' ');
+                out.push_str(&unknown);
+            }
+            unknown.clear();
+        }
+        if let Some(key) = known {
+            out.push(' ');
             out.push_str(key);
             out.push(' ');
             rest = &rest[key.len()..];
-            continue;
-        }
-        if is_han(c) {
-            unknown.push(c);
         } else {
-            if !unknown.is_empty() {
-                flush(&mut out, &mut unknown);
+            if joined {
+                unknown.push(c);
+            } else {
+                out.push(c);
             }
-            out.push(if "，。、；：！？（）“”《》".contains(c) { ' ' } else { c });
+            rest = &rest[c.len_utf8()..];
         }
-        rest = &rest[c.len_utf8()..];
+        after_word = known.is_some() || joined && after_word;
     }
-    if !unknown.is_empty() {
-        flush(&mut out, &mut unknown);
+    if !(unknown.is_empty() || after_word && only_little_words(&unknown)) {
+        out.push(' ');
+        out.push_str(&unknown);
     }
     out
 }
@@ -889,11 +963,11 @@ impl Items {
 /// English prompt for CLIP. Returns the query unchanged when nothing was
 /// recognised (already English, or names).
 pub fn to_clip_prompt(query: &str) -> String {
-    let segmented = if query.contains(is_han) { segment_han(query) } else { query.to_string() };
+    let segmented = if query.contains(is_joined) { segment(query) } else { query.to_string() };
     let folded = fold(&segmented);
     let words: Vec<&str> = folded.split_whitespace().collect();
     let originals: Vec<String> = segmented
-        .split(|c: char| c.is_whitespace() || "'’,;.!?\"«»()".contains(c))
+        .split(|c: char| c.is_whitespace() || PUNCTUATION.contains(c))
         .filter(|w| !w.is_empty())
         .map(str::to_lowercase)
         .collect();

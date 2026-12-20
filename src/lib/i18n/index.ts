@@ -54,11 +54,17 @@ export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (LANGUAGES as string[]).includes(value)
 }
 
+/** The language code a locale tag of the computer asks for. */
+function languageOf(tag: string): string {
+  const [base] = tag.toLowerCase().split(/[-_]/)
+  return base
+}
+
 /** The first of the computer's preferred languages the app speaks, else English. */
 export function detectLanguage(preferred: readonly string[] = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language])): Language {
   for (const tag of preferred) {
-    const base = tag.toLowerCase().split(/[-_]/)[0]
-    if (isLanguage(base)) return base
+    const language = languageOf(tag)
+    if (isLanguage(language)) return language
   }
   return 'en'
 }

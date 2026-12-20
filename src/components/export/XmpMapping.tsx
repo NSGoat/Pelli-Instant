@@ -6,8 +6,8 @@ import { DecisionDot } from '@/components/ui/Decision'
 import { LABEL_COLOR } from '@/components/ui/Marks'
 import type { ColorLabel, FinalDecision, Language } from '@/lib/contract'
 import { cn } from '@/lib/cn'
-import { LANGUAGE_NAMES, LANGUAGES, useLanguage, useT } from '@/lib/i18n'
-import { labelName, labelNamesSample, resolveLabelLanguage } from '@/lib/label-names'
+import { LANGUAGE_NAMES, useLanguage, useT } from '@/lib/i18n'
+import { LABEL_LANGUAGES, labelName, labelNamesSample, resolveLabelLanguage, type LabelLanguage } from '@/lib/label-names'
 import { usePrefsStore } from '@/store/prefs-store'
 
 const DECISIONS: FinalDecision[] = ['selected', 'toReview', 'rejected']
@@ -35,7 +35,7 @@ function Choice({ on, label, onPress, children, plain = false, className }: { on
 }
 
 /** Stars (or "reject") and colour of one decision, as the summary line shows them (`names`: the label set's language). */
-function Written({ rating, label, names }: { rating: number; label: ColorLabel; names: Language }) {
+function Written({ rating, label, names }: { rating: number; label: ColorLabel; names: LabelLanguage }) {
   const t = useT()
   if (rating === 0 && label === 'none') return <span className="text-default-400">–</span>
   return (
@@ -91,7 +91,7 @@ function LabelLanguageChoice() {
             onAction={(key) => setLabelLanguage(key as Language)}
             classNames={{ list: 'max-h-[min(360px,50vh)] overflow-y-auto' }}
           >
-            {LANGUAGES.map((language) => (
+            {LABEL_LANGUAGES.map((language) => (
               <DropdownItem key={language} textValue={LANGUAGE_NAMES[language]} lang={language}>
                 {LANGUAGE_NAMES[language]} <span className="text-default-500">· {labelNamesSample(language)}</span>
               </DropdownItem>

@@ -154,7 +154,7 @@ function Showcase() {
       </div>
       <div className="absolute inset-x-6 bottom-7">
         <PlusMark className="size-10 rounded-xl" />
-        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c9c1ff]">{t('plus.name')}</p>
+        <p lang="en" className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c9c1ff]">{t('plus.name')}</p>
         <h2 className="mt-1.5 text-balance text-[25px] font-semibold leading-[1.12] tracking-[-0.02em] text-white">{t('plus.headline')}</h2>
         <p className="mt-2.5 text-pretty text-[13px] leading-relaxed text-white/70">{t('plus.lead')}</p>
       </div>

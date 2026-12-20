@@ -14,15 +14,24 @@
   font-display: swap;
 }
 
+/* Each language brings the system's fonts for its script, the language menu's names included. */
+[lang] {
+  font-family: var(--font-sans);
+}
+
 /* Cabinet Grotesk has no Cyrillic. */
-:root:lang(ru) {
+:lang(ru) {
   --font-sans: 'Segoe UI', system-ui, sans-serif;
 }
 
-/* The system's Simplified Chinese fonts, after the usual ones. */
-:root:lang(zh) {
-  --font-sans: 'Cabinet Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', monospace;
+/*
+ * The same character is drawn differently in Chinese, Japanese and Korean:
+ * each names its own fonts before `system-ui`, which follows the computer's
+ * language rather than the app's.
+ */
+:lang(zh) {
+  --font-sans: 'Cabinet Grotesk', -apple-system, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', monospace;
 }
 
 @theme {

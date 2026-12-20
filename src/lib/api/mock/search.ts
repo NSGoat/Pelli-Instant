@@ -39,7 +39,8 @@ export function normalise(text: string): string {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-zа-я\u4e00-\u9fff0-9 ]+/g, ' ')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N} ]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -61,7 +62,7 @@ export function concepts(query: string): string[] {
       q = q.replace(` ${phrase} `, ' ')
     }
   }
-  for (const word of q.split(' ').filter((w) => w.length >= 3 || /[\u4e00-\u9fff]/.test(w))) {
+  for (const word of q.split(' ').filter((w) => w.length >= 3 || /[\p{sc=Han}\p{sc=Hangul}\p{sc=Hiragana}\p{sc=Katakana}]/u.test(w))) {
     found.push(CANONICAL.get(word) ?? word)
   }
   return [...new Set(found)]

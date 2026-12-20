@@ -181,17 +181,23 @@ export function formatAperture(value: number | null, language?: Language): strin
   return value === null ? null : `ƒ/${formatNumber(value, language, { maximumFractionDigits: 1 })}`
 }
 
+/** Seconds and millimetres where they aren't written "s" and "mm". */
+const SECONDS: Partial<Record<Language, string>> = { ru: 'с' }
+const MILLIMETRES: Partial<Record<Language, string>> = { ru: 'мм' }
+
 /** The engine provides a fraction ("1/250") or a number of seconds with a quote ("0.5""). */
 export function formatShutter(value: string | null, language?: Language): string | null {
   if (!value) return null
-  if (lang(language) !== 'ru') return `${value} s`
-  return `${value.replace(/"$/, '').replace('.', ',')} с`
+  const unit = SECONDS[lang(language)]
+  if (!unit) return `${value} s`
+  const decimal = formatNumber(0.5, language).charAt(1)
+  return `${value.replace(/"$/, '').replace('.', decimal)} ${unit}`
 }
 
 export function formatFocal(value: number | null, language?: Language): string | null {
   if (value === null) return null
-  const unit = lang(language) === 'ru' ? ' мм' : ' mm'
-  return `${formatNumber(value, language, { maximumFractionDigits: 0 })}${unit}`
+  const unit = MILLIMETRES[lang(language)]
+  return `${formatNumber(value, language, { maximumFractionDigits: 0 })}${unit ? ` ${unit}` : ' mm'}`
 }
 
 /** Middle-ellipsis for long paths: "/Users/camille/…/Mariage Léa & Thomas". */
