@@ -232,12 +232,19 @@ builds there.
 - **Interface strings** live in all the catalogues of `src/lib/i18n/locales`
   (`fr.ts` is the reference: the types come from it); a test fails if a key
   or a `{placeholder}` is missing from one of them. Plurals take `one` and
-  `other`, plus `few` and `many` where the language needs them (Polish, Russian). A
-  new language is a new file there, plus `CATALOGUES`, `LANGUAGES`,
-  `LANGUAGE_NAMES` and `LOCALES` in `src/lib/i18n/index.ts`, `Language` in
+  `other`, plus `few` and `many` where the language needs them (Polish,
+  Russian, Czech, Ukrainian). A new language is a new file there, plus
+  `CATALOGUES`, `LANGUAGES`, `LANGUAGE_NAMES` and `LOCALES` in `src/lib/i18n/index.ts`, `Language` in
   `src/lib/contract.ts`, `LANGUAGES` in `crates/cull-engine/src/settings.rs`,
   the installer languages (`bundle.windows.nsis.languages` in
-  `src-tauri/tauri.conf.json`), and its voice and lines in
+  `src-tauri/tauri.conf.json`; when the bundler has no messages for it, add
+  them in `src-tauri/installer/` and list them in `customLanguageFiles`),
+  its exported folder names in `crates/cull-engine/src/upload.rs`, its font
+  in `src/styles/globals.css` when the app font lacks its script, and
+  its label names in `src/lib/label-names.ts` and `cull-types` only when
+  Lightroom's own names are confirmed (without them, labels keep the English
+  names: a wrong name gives a white label). Without a voice of its own, the
+  welcome tour speaks English; a voice goes with its lines in
   `scripts/voice/narration.json` (then `pnpm voices <language>` for ElevenLabs
   voices). The Russian clips are recorded locally with Piper 1.5.0 and
   [Dmitri Medium](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/dmitri/medium).

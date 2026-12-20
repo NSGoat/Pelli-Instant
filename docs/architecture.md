@@ -136,7 +136,7 @@ TanStack Virtual and framer-motion, bundled by Vite.
 | `src/store/` | Zustand stores: the app (account, settings, projects), the analysis, the review (filters, selection, marks, undo), the workspace, the export, Plus (`plus-store.ts`), the Maximum pack (`pack-store.ts`), the updates (`update-store.ts`), and the photographer's preferences, kept in the webview's local storage (`prefs-store.ts`: sounds, voice-over, sub-folders…). |
 | `src/components/` | One folder per screen or flow: `boot`, `home`, `criteria` (before the first analysis), `analysis`, `review` (grid), `loupe`, `compare`, `export`, `settings`, `precision` (Standard or Maximum, the pack's download), `plus` (the Plus dialog and its settings), `stats` (the Statistics view of the home screen, its locked preview without Plus), `privacy` (what is never sent, and the usage statistics switch), `promo` (the Pelli cards of the free version), `update`, `onboarding` (the welcome tour and its voice-over), plus `ui` for shared components. |
 | `src/lib/review/` | Pure logic with tests: keyboard shortcuts (`keyboard.ts`), selection, what the grid shows. |
-| `src/lib/i18n/` | 11 languages, `fr.ts` as the reference, kept in sync by a test. |
+| `src/lib/i18n/` | 20 languages, `fr.ts` as the reference, kept in sync by a test. |
 | `src/assets/onboarding/` | The welcome tour's photos and voice-over, credited in [`CREDITS.md`](../src/assets/onboarding/CREDITS.md). |
 
 ## Plus, telemetry and the optional Pelli account
