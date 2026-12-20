@@ -284,7 +284,10 @@ build on a Mac.
 so it repeats the engine's rare mistakes (a jack-o'-lantern's "eyes"), and
 still sometimes says something the photo does not show (closed eyes on an
 open-eyed groom). The other languages than French and English use rules
-written in English. On Windows the speed depends on the graphics card more
+written in English. Its comments in the languages added in 1.2.0 (Chinese,
+Japanese, Korean, Russian, Ukrainian, Norwegian, Danish, Finnish, Czech,
+Turkish) have not been checked on photos yet; an answer in another script,
+or in the other Chinese script, is asked again once. On Windows the speed depends on the graphics card more
 than on a Mac, and the estimates there are rougher until the preparation
 measures it.
 
