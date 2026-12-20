@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
+import type { PhotoView } from '@/lib/contract'
 import { isTypingTarget, leftToControl, resolveShortcut, type KeyTarget, type ShortcutAction } from '@/lib/review/keyboard'
+import { mainFace, nextFraming } from '@/lib/review/close-up'
 import { useAppStore } from '@/store/app-store'
 import { usePrefsStore } from '@/store/prefs-store'
 import { useReviewStore } from '@/store/review-store'
@@ -21,7 +23,7 @@ export function compareCandidates(): string[] {
 /** Zoom target of the loupe: the sharpest face, else the centre. */
 export function zoomTarget(photoId: string | null): { x: number; y: number } {
   const photo = photoId ? useReviewStore.getState().photos[photoId] : undefined
-  const face = [...(photo?.faces ?? [])].sort((a, b) => (b.sharpness ?? 0) * b.bbox.h - (a.sharpness ?? 0) * a.bbox.h)[0]
+  const face = photo?.faces[mainFace(photo.faces)]
   return face ? { x: face.bbox.x + face.bbox.w / 2, y: face.bbox.y + face.bbox.h * 0.45 } : { x: 0.5, y: 0.5 }
 }
 
@@ -37,6 +39,17 @@ export function pickCompareWinner(index: number): void {
   if (!winner) return
   void useReviewStore.getState().choose({ id: winner, seen: page, pool: ws.compareIds, advance: false })
   ws.closeOverlay()
+}
+
+/** Face shown in the loupe's close-up: the one picked on this photo, else the main one; -1 without faces. */
+export function closeUpFaceIndex(photo: PhotoView, picked: { photoId: string; index: number } | null): number {
+  return picked?.photoId === photo.id && picked.index < photo.faces.length ? picked.index : mainFace(photo.faces)
+}
+
+/** The close-up's next face, in the order of the inspector's thumbnails. */
+export function showNextFace(photo: PhotoView): void {
+  const ws = useWorkspaceStore.getState()
+  if (photo.faces.length > 1) ws.setCloseUpFace(photo.id, (closeUpFaceIndex(photo, ws.closeUpFace) + 1) % photo.faces.length)
 }
 
 function run(action: ShortcutAction): void {
@@ -110,6 +123,19 @@ function run(action: ShortcutAction): void {
     case 'advisor':
       usePrefsStore.getState().showAdvisor()
       break
+    // Without a face, or the room for it, the close-up is not there to change.
+    case 'closeUp': {
+      if (!ws.closeUpFits) break
+      const prefs = usePrefsStore.getState()
+      if (prefs.closeUpOpen) prefs.setCloseUpFraming(nextFraming(prefs.closeUpFraming))
+      else prefs.toggleCloseUp()
+      break
+    }
+    case 'closeUpFace': {
+      const photo = review.focusId ? review.photos[review.focusId] : undefined
+      if (photo && ws.closeUpFits && usePrefsStore.getState().closeUpOpen) showNextFace(photo)
+      break
+    }
     case 'undo':
       void review.undo()
       break

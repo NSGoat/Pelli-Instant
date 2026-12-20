@@ -47,6 +47,11 @@ export interface NormRect {
   h: number
 }
 
+export interface NormPoint {
+  x: number
+  y: number
+}
+
 export interface ScoreBreakdown {
   focus: number
   exposure: number
@@ -163,6 +168,8 @@ export interface Progress {
 
 export interface FaceView {
   bbox: NormRect
+  /** centres of the right and left eyes (the subject's), as the detector placed them */
+  eyes: [NormPoint, NormPoint]
   confidence: number
   /** null when unknown */
   rightEyeOpen: number | null

@@ -691,6 +691,7 @@ impl Engine {
                         .iter()
                         .map(|f| FaceView {
                             bbox: f.bbox,
+                            eyes: [f.landmarks[0], f.landmarks[1]],
                             confidence: f.confidence,
                             right_eye_open: f.right_eye_open,
                             left_eye_open: f.left_eye_open,

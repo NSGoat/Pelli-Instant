@@ -62,3 +62,11 @@ export function faceBox(person: Person, aspect: number): NormBox {
   const w = (person.size * 0.76) / aspect
   return { x: person.x - w / 2, y: person.y - h / 2, w, h }
 }
+
+/** Centres of a person's eyes (right, left), normalised to the image: where the renderer draws them. */
+export function eyePoints(person: Person, aspect: number): [{ x: number; y: number }, { x: number; y: number }] {
+  const { w, h } = faceBox(person, aspect)
+  const centre = person.x + person.turn * (w / 2) * 0.3
+  const eye = (dir: -1 | 1) => ({ x: centre + dir * (w / 2) * 0.42 * (1 - dir * person.turn * 0.3), y: person.y - (h / 2) * 0.02 })
+  return [eye(-1), eye(1)]
+}

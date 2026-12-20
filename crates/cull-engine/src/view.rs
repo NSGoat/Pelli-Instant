@@ -2,8 +2,8 @@
 //! change both together.
 
 use cull_types::{
-    Assessment, ColorLabel, CullSettings, FileKind, FinalDecision, LabelLanguage, NormRect, Precision, Reason, Scene,
-    SimilarGroup, UserMark,
+    Assessment, ColorLabel, CullSettings, FileKind, FinalDecision, LabelLanguage, NormPoint, NormRect, Precision,
+    Reason, Scene, SimilarGroup, UserMark,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -12,6 +12,8 @@ use std::collections::BTreeMap;
 #[serde(rename_all = "camelCase")]
 pub struct FaceView {
     pub bbox: NormRect,
+    /// Centres of the right and left eyes (the subject's), as the detector placed them.
+    pub eyes: [NormPoint; 2],
     pub confidence: f32,
     pub right_eye_open: Option<f32>,
     pub left_eye_open: Option<f32>,
