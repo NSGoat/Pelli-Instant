@@ -1227,6 +1227,69 @@ const GLOSSARY: &[(&str, &str)] = &[
     ("snøen", "snow"),
     ("motlys", "backlit"),
     ("silhuett", "silhouette"),
+    // ---- Danish ------------------------------------------------------------
+    ("bruden og gommen", "bride and groom"),
+    ("gommen", "groom"),
+    ("gom", "groom"),
+    ("brudeparret", "bride and groom"),
+    ("børn", "children"),
+    ("børnene", "children"),
+    ("barnets", "child"),
+    ("gaester", "guests"),
+    ("gaesterne", "guests"),
+    ("foraeldre", "parents"),
+    ("mor og far", "parents"),
+    ("bedstemor", "grandmother"),
+    ("bedstefar", "grandfather"),
+    ("brudepige", "bridesmaid"),
+    ("brudepiger", "bridesmaids"),
+    ("kvinde", "woman"),
+    ("mand", "man"),
+    ("pige", "girl"),
+    ("dreng", "boy"),
+    ("veninder", "friends"),
+    ("kat", "cat"),
+    ("brudebuket", "bridal bouquet"),
+    ("buket", "bouquet of flowers"),
+    ("vielsesringe", "wedding rings"),
+    ("bryllupskage", "wedding cake"),
+    ("kage", "cake"),
+    ("jakkesaet", "suit"),
+    ("bukser", "trousers"),
+    ("nederdel", "skirt"),
+    ("grøn", "green"),
+    ("blåt", "blue"),
+    ("hvid", "white"),
+    ("hvidt", "white"),
+    ("lyserød", "pink"),
+    ("lyserødt", "pink"),
+    ("guld", "gold"),
+    ("sorte", "black"),
+    ("sort kjole", "black dress"),
+    ("sort hund", "black dog"),
+    ("sort jakkesaet", "black suit"),
+    ("rådhuset", "town hall"),
+    ("bjerg", "mountain"),
+    ("bjerge", "mountains"),
+    ("skov", "forest"),
+    ("skoven", "forest"),
+    ("sø", "lake"),
+    ("søen", "lake"),
+    ("gaden", "street"),
+    ("kys", "kiss"),
+    ("kram", "hug"),
+    ("krammer", "hug"),
+    ("aftensmad", "dinner"),
+    ("portraet", "portrait"),
+    ("gruppebillede", "group photo"),
+    ("gruppebilleder", "group photo"),
+    ("sort-hvid", "black and white"),
+    ("sort hvid", "black and white"),
+    ("fødselsdag", "birthday party"),
+    ("solopgang", "sunrise"),
+    ("sne", "snow"),
+    ("sneen", "snow"),
+    ("modlys", "backlit"),
 ];
 
 /// Little words that carry no meaning for CLIP.
@@ -1237,7 +1300,7 @@ const STOP_WORDS: &[&str] = &[
     "на", "с", "со", "и", "у", "к", "по", "под", "для", "из", "от", "за", "の", "と", "を", "に", "で", "は", "が",
     "も", "や", "へ", "た", "から", "まで", "은", "는", "이", "가", "을", "를", "과", "와", "의", "에", "도", "만",
     "로", "들", "랑", "에서", "으로", "하고", "속", "위", "與", "著", "裡", "裏", "穿著", "og", "på", "med", "av",
-    "det",
+    "det", "af", "ved",
 ];
 
 /// English colours of the prompt ("rose" and "beige" are also French): each
@@ -1251,7 +1314,7 @@ const COLOURS: &[&str] = &[
 /// and Italian ones after it ("robe rouge").
 const COLOURS_BEFORE: &[&str] = &[
     "rot", "blau", "grun", "gelb", "schwarz", "weiss", "grau", "braun", "silber", "silbern", "gul", "gult", "svart",
-    "hvit", "hvitt", "lilla", "oransje", "gull",
+    "hvit", "hvitt", "lilla", "oransje", "gull", "hvid", "hvidt", "guld", "sorte",
 ];
 
 /// Whether this colour of the glossary comes before its noun: also in every
@@ -1626,6 +1689,16 @@ mod tests {
         assert_eq!(to_clip_prompt("familie i solnedgang"), "a photo of family, i, sunset");
         assert_eq!(to_clip_prompt("røde blomster"), "a photo of red flowers");
         assert_eq!(to_clip_prompt("brudevals"), "a photo of first dance");
+    }
+
+    #[test]
+    fn danish_search() {
+        assert_eq!(to_clip_prompt("brud buket"), "a photo of bride, bouquet of flowers");
+        assert_eq!(to_clip_prompt("blå kjole"), "a photo of blue dress");
+        assert_eq!(to_clip_prompt("familie ved solnedgang"), "a photo of family, sunset");
+        assert_eq!(to_clip_prompt("hvidt slør"), "a photo of white veil");
+        assert_eq!(to_clip_prompt("børn på stranden"), "a photo of children, beach");
+        assert_eq!(to_clip_prompt("sort-hvid"), "a photo of black and white");
     }
 
     #[test]

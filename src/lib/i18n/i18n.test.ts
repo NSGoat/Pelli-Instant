@@ -35,7 +35,7 @@ describe('i18n', () => {
   })
 
   it('is a real translation, not a copy of English', () => {
-    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb'] as const) {
+    for (const language of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'sv', 'zh', 'ru', 'ja', 'ko', 'zh-Hant', 'nb', 'da'] as const) {
       expect(translate(language, 'review.tabs.selected')).not.toBe(translate('en', 'review.tabs.selected'))
       expect(translate(language, 'plus.headline')).not.toBe(translate('en', 'plus.headline'))
     }
@@ -144,6 +144,16 @@ describe('i18n', () => {
     expect(detectLanguage(['no-NO'])).toBe('nb')
     expect(detectLanguage(['nn-NO'])).toBe('nb')
     expect(detectLanguage(['nn'])).toBe('nb')
+  })
+
+  it('speaks Danish', () => {
+    const photos = (count: number) => translate('da', 'common.photos', { count })
+    expect(photos(0)).toBe('0 billeder')
+    expect(photos(1)).toBe('1 billede')
+    expect(photos(1284)).toBe('1.284 billeder')
+    expect(formatShutter('1/250', 'da')).toBe('1/250 s')
+    expect(formatShutter('0.5"', 'da')).toBe('0,5 s')
+    expect(detectLanguage(['da-DK'])).toBe('da')
   })
 
   it('lists the same languages in the interface and the persisted engine settings', () => {

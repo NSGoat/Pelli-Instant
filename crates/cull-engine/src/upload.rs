@@ -406,6 +406,11 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
             "Uten dato",
             ["jan.", "feb.", "mars", "april", "mai", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "des."],
         ),
+        "da" => (
+            "Del",
+            "Uden dato",
+            ["jan.", "feb.", "mar.", "apr.", "maj", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "dec."],
+        ),
         _ => {
             ("Moment", "Undated", ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
         }
@@ -427,6 +432,7 @@ fn scene_folder_name(lang: &str, index: usize, start_ms: Option<i64>, multi_day:
         "ko" => format!("{month} {day}일"),
         "zh-Hant" => format!("{month}{day}日"),
         "nb" => format!("{day}. {month}"),
+        "da" => format!("{day}. {month}"),
         _ => format!("{month} {day}"),
     };
     format!("{word} {index} · {date} {time}")
@@ -765,6 +771,9 @@ mod tests {
         assert_eq!(scene_folder_name("nb", 2, Some(t), false), "Del 2 · 14:05");
         assert_eq!(scene_folder_name("nb", 1, Some(june), true), "Del 1 · 14. juni 14:05");
         assert_eq!(scene_folder_name("nb", 1, None, true), "Uten dato");
+        assert_eq!(scene_folder_name("da", 2, Some(t), false), "Del 2 · 14:05");
+        assert_eq!(scene_folder_name("da", 1, Some(june), true), "Del 1 · 14. juni 14:05");
+        assert_eq!(scene_folder_name("da", 1, None, true), "Uden dato");
         // Another language: English, never French.
         assert_eq!(scene_folder_name("th", 2, Some(t), false), "Moment 2 · 14:05");
         assert_eq!(scene_folder_name("", 1, None, false), "Undated");

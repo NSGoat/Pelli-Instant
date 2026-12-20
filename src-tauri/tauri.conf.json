@@ -101,8 +101,12 @@
           "Japanese",
           "Korean",
           "TradChinese",
-          "Norwegian"
+          "Norwegian",
+          "Danish"
         ],
+        "customLanguageFiles": {
+          "Danish": "installer/Danish.nsh"
+        },
         "displayLanguageSelector": false
       }
     },
