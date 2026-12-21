@@ -66,7 +66,8 @@ createInterface({ input: helper.stdout }).on('line', (line) => {
   const e = JSON.parse(line)
   if (e.type === 'ready') {
     console.log(`ready on ${e.device} in ${e.loadMs} ms`)
-    helper.stdin.end(`${JSON.stringify(request)}\n`)
+    // Kept open until the answer: the helper quits as soon as its input closes.
+    helper.stdin.write(`${JSON.stringify(request)}\n`)
   } else if (e.type === 'done') {
     const answer = JSON.parse(e.text)
     if (!Array.isArray(answer.strengths) || !Array.isArray(answer.issues) || answer.strengths.length + answer.issues.length === 0) {
@@ -76,6 +77,7 @@ createInterface({ input: helper.stdout }).on('line', (line) => {
     console.log(`answer in ${Date.now() - started} ms (from start), timings ${JSON.stringify(e.timings)}`)
     console.log(JSON.stringify(answer, null, 2))
     done = true
+    helper.stdin.end()
   } else if (e.type === 'failed') {
     console.error('failed:', e.message)
     process.exit(1)
