@@ -1,4 +1,5 @@
 import { Modal, ModalBody, ModalContent, ModalHeader } from '@heroui/react'
+import { supportsRawPreview } from '@/hooks/use-raw-preview'
 import { Toggle } from '@/components/ui/Toggle'
 import { Keyboard } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -57,6 +58,7 @@ export function ShortcutsDialog() {
       rows: [
         { label: 'shortcuts.loupe', keys: [t('shortcuts.space')] },
         { label: 'shortcuts.zoom', keys: ['Z'] },
+        ...(supportsRawPreview() ? [{ label: 'loupe.rawToggle' as const, keys: ['R'] }] : []),
         { label: 'shortcuts.fullscreen', keys: ['F'] },
         { label: 'shortcuts.closeUp', keys: ['V'] },
         { label: 'shortcuts.closeUpFace', keys: ['⇧', 'V'] },

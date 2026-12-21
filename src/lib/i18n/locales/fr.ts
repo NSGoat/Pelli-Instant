@@ -240,6 +240,9 @@ export const fr = {
     failed: 'Impossible d’enregistrer le marquage. Réessayez.',
   },
   loupe: {
+    rawToggle: 'Basculer entre le JPEG du boîtier et le RAW Apple',
+    rawLoading: 'Développement du RAW Apple…',
+    rawUnavailable: 'RAW indisponible. Affichage du JPEG du boîtier.',
     backToGrid: 'Retour à la grille',
     position: '{index} sur {total}',
     fit: 'Ajuster',

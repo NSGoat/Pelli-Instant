@@ -242,6 +242,9 @@ export const sv: Catalogue<typeof fr> = {
     failed: 'Det gick inte att spara markeringen. Försök igen.',
   },
   loupe: {
+    rawToggle: 'Växla mellan kamerans JPEG och Apple RAW',
+    rawLoading: 'Framkallar Apple RAW…',
+    rawUnavailable: 'RAW är inte tillgängligt. Kamerans JPEG visas.',
     backToGrid: 'Tillbaka till rutnätet',
     position: '{index} av {total}',
     fit: 'Anpassa',

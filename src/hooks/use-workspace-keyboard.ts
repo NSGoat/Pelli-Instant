@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { PhotoView } from '@/lib/contract'
+import { supportsRawPreview } from './use-raw-preview'
 import { isTypingTarget, leftToControl, resolveShortcut, type KeyTarget, type ShortcutAction } from '@/lib/review/keyboard'
 import { mainFace, nextFraming } from '@/lib/review/close-up'
 import { useAppStore } from '@/store/app-store'
@@ -113,6 +114,9 @@ function run(action: ShortcutAction): void {
     case 'export':
       app.openDialog('export')
       break
+    case 'toggleRaw':
+      ws.toggleRawPreview()
+      break
     case 'zoom':
       if (ws.mode === 'grid') {
         if (!review.focusId) break
@@ -174,6 +178,10 @@ export function useWorkspaceKeyboard(): void {
       if (document.querySelector('[data-slot="base"][role="dialog"], [role="menu"]')) return
       const action = resolveShortcut(e, useWorkspaceStore.getState().mode)
       if (!action) return
+      if (action.type === 'toggleRaw') {
+        const { photos, focusId } = useReviewStore.getState()
+        if (e.repeat || !focusId || photos[focusId]?.kind !== 'raw' || !supportsRawPreview()) return
+      }
       e.preventDefault()
       run(action)
     }

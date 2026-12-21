@@ -94,6 +94,7 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | <kbd>C</kbd> | Comparer |
 | <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Gros plan du visage principal : yeux, visage ou tête / visage suivant |
 | <kbd>Z</kbd> | Zoom 100 % |
+| <kbd>R</kbd> | Basculer entre le JPEG du boîtier et le RAW Apple dans la loupe (macOS, fichiers RAW compatibles) |
 | <kbd>F</kbd> | Plein écran, la photo seule (<kbd>Échap</kbd> pour sortir) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | Recherche IA (Plus) |
 | <kbd>⌘</kbd> <kbd>E</kbd> | Exporter |

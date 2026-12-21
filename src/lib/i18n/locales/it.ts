@@ -242,6 +242,9 @@ export const it: Catalogue<typeof fr> = {
     failed: 'Impossibile salvare la marcatura. Riprova.',
   },
   loupe: {
+    rawToggle: 'Alterna JPEG della fotocamera e RAW Apple',
+    rawLoading: 'Elaborazione RAW Apple…',
+    rawUnavailable: 'RAW non disponibile. Viene mostrato il JPEG della fotocamera.',
     backToGrid: 'Torna alla griglia',
     position: '{index} di {total}',
     fit: 'Adatta',

@@ -30,6 +30,8 @@
 
 pub mod account;
 pub mod advisor;
+#[cfg(target_os = "macos")]
+mod apple_raw;
 pub mod commands;
 pub mod export;
 pub mod modelpack;

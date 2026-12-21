@@ -94,6 +94,7 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | <kbd>C</kbd> | Compare |
 | <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Close-up of the main face: eyes, face or head / next face |
 | <kbd>Z</kbd> | Zoom 100 % |
+| <kbd>R</kbd> | Switch between camera JPEG and Apple RAW in the loupe (macOS, supported RAW files only) |
 | <kbd>F</kbd> | Full screen, the photo alone (<kbd>Esc</kbd> to leave) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | AI search (Plus) |
 | <kbd>⌘</kbd> <kbd>E</kbd> | Export |
