@@ -2,11 +2,12 @@ import { Button, Tooltip } from '@heroui/react'
 import { useReducedMotion } from 'framer-motion'
 import { Award, CircleCheck, Columns2, Info, Loader } from 'lucide-react'
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { AdvisorSection } from '@/components/advisor/AdvisorSection'
 import { DecisionDot, DECISION_ICON, DECISION_TEXT } from '@/components/ui/Decision'
 import { ReasonIcon } from '@/components/ui/ReasonIcon'
-import type { FaceView, PhotoView, ScoreBreakdown } from '@/lib/contract'
+import type { PhotoView, ScoreBreakdown } from '@/lib/contract'
 import { cn } from '@/lib/cn'
-import { formatAperture, formatBytes, formatCaptureDate, formatFocal, formatNumber, formatPercent } from '@/lib/format'
+import { formatAperture, formatBytes, formatCaptureDate, formatFocal, formatNumber, formatPercent, formatShutter } from '@/lib/format'
 import { useT } from '@/lib/i18n'
 import { effectiveSort, groupOrder } from '@/lib/review/view'
 import { useReviewStore } from '@/store/review-store'
@@ -64,8 +65,21 @@ function Field({ label, value }: { label: string; value: ReactNode }) {
 
 const BREAKDOWN: (keyof ScoreBreakdown)[] = ['focus', 'exposure', 'eyes', 'aesthetic', 'uniqueness']
 
-/** Right panel of the loupe: decision and reasons, score, close-ups, EXIF, file. */
-export function Inspector({ photo, previewUrl, onFocusFace, onHoverFace }: { photo: PhotoView; previewUrl: string | null; onFocusFace: (face: FaceView) => void; onHoverFace: (index: number | null) => void }) {
+/** Right panel of the loupe: decision and reasons, score, the advisor's comment, close-ups, EXIF, file. */
+export function Inspector({
+  photo,
+  previewUrl,
+  currentFace,
+  onFocusFace,
+  onHoverFace,
+}: {
+  photo: PhotoView
+  previewUrl: string | null
+  /** face shown in the large close-up, null without it */
+  currentFace: number | null
+  onFocusFace: (index: number) => void
+  onHoverFace: (index: number | null) => void
+}) {
   const t = useT()
   const group = useReviewStore((s) => {
     const gid = photo.assessment?.groupId
@@ -145,8 +159,10 @@ export function Inspector({ photo, previewUrl, onFocusFace, onHoverFace }: { pho
         )}
       </Section>
 
+      <AdvisorSection photo={photo} />
+
       <Section title={t('inspector.closeUps')} aside={photo.faces.length > 0 && <span className="tabular text-xs text-default-400">{photo.faces.length}</span>}>
-        <CloseUps faces={photo.faces} src={previewUrl ?? photo.thumbUrl} aspect={aspect} onFocusFace={onFocusFace} onHover={onHoverFace} />
+        <CloseUps faces={photo.faces} src={previewUrl ?? photo.thumbUrl} aspect={aspect} current={currentFace} onFocusFace={onFocusFace} onHover={onHoverFace} />
       </Section>
 
       {group && group.photoIds.length > 1 && (
@@ -170,7 +186,7 @@ export function Inspector({ photo, previewUrl, onFocusFace, onHoverFace }: { pho
           <Field label={t('inspector.camera')} value={photo.exif.camera} />
           <Field label={t('inspector.lens')} value={photo.exif.lens} />
           <Field label={t('inspector.iso')} value={photo.exif.iso !== null ? formatNumber(photo.exif.iso) : null} />
-          <Field label={t('inspector.shutter')} value={photo.exif.shutter ? `${photo.exif.shutter} s` : null} />
+          <Field label={t('inspector.shutter')} value={formatShutter(photo.exif.shutter)} />
           <Field label={t('inspector.aperture')} value={formatAperture(photo.exif.aperture)} />
           <Field label={t('inspector.focal')} value={formatFocal(photo.exif.focalLength)} />
           <div className="col-span-2">

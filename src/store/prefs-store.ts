@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import type { ColorLabel, FinalDecision, Language, XmpExportOptions } from '@/lib/contract'
-import { isLanguage } from '@/lib/i18n'
-import { resolveLabelLanguage } from '@/lib/label-names'
+import { LABEL_LANGUAGES, resolveLabelLanguage } from '@/lib/label-names'
+import type { Framing } from '@/lib/review/close-up'
 
 /** Stars (0..5, -1 = rejected) and colour label the XMP sidecars get for each decision. */
 export interface XmpMapping {
@@ -25,6 +25,14 @@ export interface PrefsState {
   thumbSize: number
   sidebarOpen: boolean
   inspectorOpen: boolean
+  /** the advisor's section of the inspector is open (the advisor comments the photos while it is) */
+  advisorOpen: boolean
+  /** the advisor comments the photos in the loupe at all (Settings → AI advisor) */
+  advisorEnabled: boolean
+  /** the large close-up of the main face, beside the photo in the loupe */
+  closeUpOpen: boolean
+  /** what that close-up shows, kept from one photo to the next */
+  closeUpFraming: Framing
   autoAdvance: boolean
   includeSubfolders: boolean
   /** small chimes when an analysis or an export ends */
@@ -38,6 +46,12 @@ export interface PrefsState {
   setThumbSize: (size: number) => void
   toggleSidebar: () => void
   toggleInspector: () => void
+  toggleAdvisor: () => void
+  setAdvisorEnabled: (value: boolean) => void
+  /** A in the loupe: opens the inspector on the advisor, or folds the advisor away */
+  showAdvisor: () => void
+  toggleCloseUp: () => void
+  setCloseUpFraming: (framing: Framing) => void
   setAutoAdvance: (value: boolean) => void
   setIncludeSubfolders: (value: boolean) => void
   setSounds: (value: boolean) => void
@@ -68,7 +82,8 @@ export function migratePrefs(persisted: unknown): Partial<PrefsState> {
     xmpMapping: {
       rating: { ...DEFAULT_XMP_MAPPING.rating, ...mapping.rating },
       label: { ...DEFAULT_XMP_MAPPING.label, ...mapping.label },
-      labelLanguage: isLanguage(mapping.labelLanguage) ? mapping.labelLanguage : null,
+      // Only a language Lightroom names labels in (not Japanese, say): else the app language's.
+      labelLanguage: LABEL_LANGUAGES.find((l) => l === mapping.labelLanguage) ?? null,
     },
   }
 }
@@ -104,6 +119,10 @@ export const usePrefsStore = create<PrefsState>()(
       thumbSize: 208,
       sidebarOpen: true,
       inspectorOpen: true,
+      advisorOpen: true,
+      advisorEnabled: true,
+      closeUpOpen: true,
+      closeUpFraming: 'face',
       autoAdvance: true,
       includeSubfolders: true,
       sounds: true,
@@ -113,6 +132,11 @@ export const usePrefsStore = create<PrefsState>()(
       setThumbSize: (size) => set({ thumbSize: Math.round(Math.min(THUMB_MAX, Math.max(THUMB_MIN, size))) }),
       toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
       toggleInspector: () => set((s) => ({ inspectorOpen: !s.inspectorOpen })),
+      toggleAdvisor: () => set((s) => ({ advisorOpen: !s.advisorOpen })),
+      setAdvisorEnabled: (advisorEnabled) => set({ advisorEnabled }),
+      showAdvisor: () => set((s) => (s.inspectorOpen ? { advisorOpen: !s.advisorOpen } : { inspectorOpen: true, advisorOpen: true })),
+      toggleCloseUp: () => set((s) => ({ closeUpOpen: !s.closeUpOpen })),
+      setCloseUpFraming: (closeUpFraming) => set({ closeUpFraming }),
       setAutoAdvance: (autoAdvance) => set({ autoAdvance }),
       setIncludeSubfolders: (includeSubfolders) => set({ includeSubfolders }),
       setSounds: (sounds) => set({ sounds }),
@@ -139,6 +163,10 @@ export const usePrefsStore = create<PrefsState>()(
         thumbSize: s.thumbSize,
         sidebarOpen: s.sidebarOpen,
         inspectorOpen: s.inspectorOpen,
+        advisorOpen: s.advisorOpen,
+        advisorEnabled: s.advisorEnabled,
+        closeUpOpen: s.closeUpOpen,
+        closeUpFraming: s.closeUpFraming,
         autoAdvance: s.autoAdvance,
         includeSubfolders: s.includeSubfolders,
         sounds: s.sounds,

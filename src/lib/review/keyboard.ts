@@ -22,6 +22,12 @@ export type ShortcutAction =
   | { type: 'search' }
   | { type: 'export' }
   | { type: 'zoom' }
+  /** the local advisor's comment, in the loupe's inspector (A) */
+  | { type: 'advisor' }
+  /** the loupe's large close-up: shows it, then goes from eyes to face to head (V) */
+  | { type: 'closeUp' }
+  /** the next face in that close-up (⇧V) */
+  | { type: 'closeUpFace' }
   | { type: 'undo' }
   | { type: 'help' }
   | { type: 'winner'; index: number }
@@ -34,10 +40,27 @@ export interface KeyInput {
   ctrlKey: boolean
   shiftKey: boolean
   altKey: boolean
+  /** an input method (Japanese, Chinese, Korean) is composing text */
+  isComposing?: boolean
+  keyCode?: number
 }
 
 const LABEL_KEYS: Record<number, ColorLabel> = { 6: 'red', 7: 'yellow', 8: 'green', 9: 'blue' }
 const ARROWS: Record<string, Direction> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
+
+/**
+ * A key typed into an input method's text (Japanese, Chinese, Korean), not a
+ * command. WebKit (macOS) reports the key that ends a word with
+ * `isComposing` false: `keyCode` 229 or the key "Process" give it away.
+ */
+export function composing(e: Pick<KeyInput, 'key' | 'isComposing' | 'keyCode'>): boolean {
+  return Boolean(e.isComposing) || e.key === 'Process' || e.keyCode === 229
+}
+
+/** In a message field, Enter sends (⇧Enter breaks the line), unless it ends an input method's word. */
+export function sendsMessage(e: Pick<KeyInput, 'key' | 'shiftKey' | 'isComposing' | 'keyCode'>): boolean {
+  return e.key === 'Enter' && !e.shiftKey && !composing(e)
+}
 
 /** Digit of the physical number row / keypad (AZERTY users need no Shift). */
 function digitOf(e: KeyInput): number | null {
@@ -58,8 +81,12 @@ function digitOf(e: KeyInput): number | null {
  * full screen (Lightroom's key).
  */
 export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutAction | null {
+  if (composing(e)) return null
   const mod = e.metaKey || e.ctrlKey
-  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+  // Keep the advertised Lightroom keys usable on a keyboard of another
+  // script (Russian, Ukrainian, Korean, Japanese kana…): its physical key.
+  const latinKey = /^\p{L}$/u.test(e.key) && !/\p{Script=Latin}/u.test(e.key) ? /^Key([A-Z])$/.exec(e.code)?.[1] : undefined
+  const key = latinKey?.toLowerCase() ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
 
   if (mod && !e.altKey) {
     if (key === 'a') return { type: 'selectAll' }
@@ -101,6 +128,8 @@ export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutActio
   if (key === 'c') return { type: 'compare' }
   if (key === 'g') return { type: 'group' }
   if (key === 'z') return { type: 'zoom' }
+  if (key === 'a' && context === 'loupe') return { type: 'advisor' }
+  if (key === 'v' && context === 'loupe') return { type: e.shiftKey ? 'closeUpFace' : 'closeUp' }
 
   const digit = digitOf(e)
   if (digit !== null) {

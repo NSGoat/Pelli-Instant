@@ -14,6 +14,42 @@
   font-display: swap;
 }
 
+/* Each language brings the system's fonts for its script, the language menu's names included. */
+[lang] {
+  font-family: var(--font-sans);
+}
+
+/* Cabinet Grotesk has no Cyrillic. */
+:lang(ru),
+:lang(uk) {
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+}
+
+/*
+ * The same character is drawn differently in Chinese, Japanese and Korean:
+ * each names its own fonts before `system-ui`, which follows the computer's
+ * language rather than the app's.
+ */
+:lang(zh) {
+  --font-sans: 'Cabinet Grotesk', -apple-system, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', monospace;
+}
+
+:lang(ja) {
+  --font-sans: 'Cabinet Grotesk', -apple-system, 'Segoe UI', 'Yu Gothic UI', Meiryo, 'Hiragino Sans', 'Noto Sans CJK JP', 'Noto Sans JP', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Yu Gothic UI', Meiryo, 'Hiragino Sans', 'Noto Sans CJK JP', 'Noto Sans JP', monospace;
+}
+
+:lang(ko) {
+  --font-sans: 'Cabinet Grotesk', -apple-system, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', monospace;
+}
+
+:lang(zh-Hant) {
+  --font-sans: 'Cabinet Grotesk', -apple-system, 'Segoe UI', 'Microsoft JhengHei UI', 'PingFang TC', 'Noto Sans CJK TC', 'Noto Sans TC', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, 'Microsoft JhengHei UI', 'PingFang TC', 'Noto Sans CJK TC', 'Noto Sans TC', monospace;
+}
+
 @theme {
   --font-sans: 'Cabinet Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;

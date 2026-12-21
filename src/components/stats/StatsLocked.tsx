@@ -46,7 +46,7 @@ export function StatsLocked({ stats }: { stats: StatsOverview }) {
             <span className="brand-fill flex size-12 items-center justify-center rounded-2xl shadow-[0_12px_32px_-10px_rgba(88,64,240,0.9)]" aria-hidden>
               <ChartColumn className="size-[22px]" strokeWidth={1.9} />
             </span>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c9c1ff]">{t('plus.name')}</p>
+            <p lang="en" className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c9c1ff]">{t('plus.name')}</p>
             <h3 className="mt-1.5 max-w-[480px] text-balance text-[24px] font-semibold leading-tight tracking-[-0.02em] text-white">{t('stats.locked.title')}</h3>
             <p className="mt-2.5 max-w-[480px] text-pretty text-[13.5px] leading-relaxed text-white/60">{t('stats.locked.body')}</p>
             <Button radius="full" className="btn-brand mt-6 h-12 px-7 text-[15px] font-semibold" endContent={<ArrowRight className="size-4" />} onPress={unlock}>

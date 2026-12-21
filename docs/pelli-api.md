@@ -6,7 +6,7 @@ Sorting never calls this API: the app sorts without an account, without a quota 
 
 - Base URL: `https://app.pelli.io`. Routes are `POST {base}/api/cull/<route>` with a JSON body (send `{}` when a route takes no input), except `GET plus/offer`; answers are JSON (`telemetry` answers `204` without body).
 - Another Pelli (staging, local, the fake): set `PELLI_API_URL`. **Release builds read it when they are compiled, never at run time**, so an official build always talks to the Pelli it was built for (a fake Pelli would hand out Plus); debug builds (`pnpm tauri dev`, `pnpm app:fake-pelli`, the dev bridge) also read it at run time (`cull_engine::pelli::api_url`).
-- Headers: `User-Agent: PelliInstant/<version> (<macos|windows|linux>)` and `Accept-Language`: the app language (`en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `sv`), which localises `account.planLabel`, the price label and error messages.
+- Headers: `User-Agent: PelliInstant/<version> (<macos|windows|linux>)` and `Accept-Language`: the app language (`en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `sv`, `zh`, `ru`, `ja`, `ko`, `zh-Hant`, `nb`, `da`, `fi`, `cs`, `tr`, `uk`), which localises `account.planLabel`, the price label and error messages.
 - Bearer routes take `Authorization: Bearer <accessToken>` (the token from `auth/check-session`, valid 30 days). There is no refresh token: on `401` sign in again.
 
 ## Errors
@@ -104,7 +104,7 @@ Currency from the visitor's country (`cf-ipcountry`, never stored): EU/EEA, Swit
 
 ### `models` (licence or Bearer)
 
-`{ "license": "<token>", "arch": "arm64" }`, or `{ "arch": "arm64" }` with the Bearer of an account whose plan includes Plus. `arch` (optional): the processor architecture, `"arm64"` | `"x64"`, as in telemetry. Apps from 1.1.1 always send it; apps up to 1.1.0 never do:
+`{ "license": "<token>", "arch": "arm64" }`, or `{ "arch": "arm64" }` with the Bearer of an account whose plan includes Plus. `arch` (optional): the processor architecture, `"arm64"` | `"x64"`, as in telemetry. Apps from 1.1.1 always send it; apps up to 1.1.0 never do. `pack` (optional): `"advisor"` for the local advisor's pack (below); absent, the Maximum pack, as every version asks for it:
 
 ```json
 {
@@ -133,6 +133,15 @@ The five files of the Maximum pack, with download links valid 12 hours (`expires
 
 The app checks each file against the size and SHA-256 compiled into it (`models/manifest.json`), not against these fields. Downloads resume with range requests; when the storage answers `403` (a link expired), the app asks `models` again. Where the files are stored is Pelli's configuration, not this repository's. Errors: `403 plusRequired`; `400 invalid_request` for an unknown `arch` value.
 
+With `"pack": "advisor"` (apps with the local advisor), the two files of the advisor pack, links valid 12 hours too; never asked without `arch`, never retried without `pack`:
+
+| File | Size (bytes) | SHA-256 | Source |
+|---|---|---|---|
+| `Qwen3.5-4B-Q4_K_M.gguf` | 3 032 091 584 | `217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14` | `https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf` |
+| `mmproj-Qwen3.5-4B-Q8_0.gguf` | 366 894 560 | `5a5ba634d46f9888599963bfc52194eadf099e1efdbee46d71957d911cf62654` | same folder, `mmproj-Qwen3.5-4B-Q8_0.gguf` |
+
+A Pelli without the advisor pack refuses the field (`400 invalid_request`): the app shows the pack as not available yet (`unsupported`). Deploy the Pelli side before releasing the app.
+
 Compatibility: a Pelli that predates `arch` refuses the field (`400 invalid_request`, strict body); the app then asks again without it and gets the 1.1.0 list, which lacks `dinov2-base-fp32.onnx`: the pack fails at once with the code `unsupported` (*not available for this computer yet*), before downloading anything, and stays so until the user retries. Deploy the Pelli side before releasing the app.
 
 ## Telemetry
@@ -151,7 +160,7 @@ Compatibility: a Pelli that predates `arch` refuses the field (`400 invalid_requ
 }
 ```
 
-→ `204`. `installId`: a random UUID v4, created when telemetry is on, deleted when it is turned off, never linked to the device hash. The free version sends nothing else: its statistics are anonymous. With Plus active, every event but `model_pack_failed` says whose Plus it is: a licence adds its signed token as `license` (optional field), a Pelli account sends its token in `Authorization: Bearer`, as every account request; Pelli then names the licence (masked key) or the account in its notes. `platform`: `mac` | `windows` | `linux`; `arch`: `arm64` | `x64`; `locale`: the app language only, never a region. Validated strictly: an unknown event, field or property is `400 invalid_request`.
+→ `204`. `installId`: a random UUID v4, created when telemetry is on, deleted when it is turned off, never linked to the device hash. The free version sends nothing else: its statistics are anonymous. With Plus active, every event but `model_pack_failed` says whose Plus it is: a licence adds its signed token as `license` (optional field), a Pelli account sends its token in `Authorization: Bearer`, as every account request; Pelli then names the licence (masked key) or the account in its notes. `platform`: `mac` | `windows` | `linux`; `arch`: `arm64` | `x64`; `locale`: the app language, never a region: a language (`ja`) or a language and its script (`zh-Hant`). Validated strictly: an unknown event, field or property is `400 invalid_request`.
 
 | `event` | When | `props` |
 |---|---|---|

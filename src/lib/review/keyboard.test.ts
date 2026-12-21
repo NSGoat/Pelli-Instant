@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { leftToControl, resolveShortcut, resultEnterReviews, type KeyInput, type KeyTarget } from './keyboard'
+import {
+  composing,
+  leftToControl,
+  resolveShortcut,
+  resultEnterReviews,
+  sendsMessage,
+  type KeyInput,
+  type KeyTarget,
+} from './keyboard'
 
 function key(k: string, extra: Partial<KeyInput> = {}): KeyInput {
   const code = /^\d$/.test(k) ? `Digit${k}` : k.length === 1 ? `Key${k.toUpperCase()}` : k
@@ -15,6 +23,51 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut(key('5'), 'grid')).toEqual({ type: 'rating', rating: 5 })
     expect(resolveShortcut(key('6'), 'grid')).toEqual({ type: 'label', label: 'red' })
     expect(resolveShortcut(key('9'), 'grid')).toEqual({ type: 'label', label: 'blue' })
+  })
+
+  it('keeps Lightroom shortcuts on a Russian keyboard', () => {
+    expect(resolveShortcut(key('з', { code: 'KeyP' }), 'grid')).toEqual({ type: 'flag', flag: 'pick' })
+    expect(resolveShortcut(key('ч', { code: 'KeyX' }), 'loupe')).toEqual({ type: 'flag', flag: 'reject' })
+    expect(resolveShortcut(key('Г', { code: 'KeyU', shiftKey: true }), 'grid')).toEqual({ type: 'flag', flag: 'none' })
+    expect(resolveShortcut(key('у', { code: 'KeyE', ctrlKey: true }), 'grid')).toEqual({ type: 'export' })
+    expect(resolveShortcut(key('с', { code: 'KeyC' }), 'compare')).toEqual({ type: 'escape' })
+  })
+
+  it('keeps the shortcuts on Ukrainian, Korean and Japanese keyboards', () => {
+    // Ukrainian: S types "і", outside the Russian alphabet.
+    expect(resolveShortcut(key('і', { code: 'KeyS' }), 'grid')).toEqual({ type: 'choose' })
+    expect(resolveShortcut(key('м', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('М', { code: 'KeyV', shiftKey: true }), 'loupe')).toEqual({ type: 'closeUpFace' })
+    expect(resolveShortcut(key('ф', { code: 'KeyA' }), 'loupe')).toEqual({ type: 'advisor' })
+    // Russian: V and ⇧V.
+    expect(resolveShortcut(key('м', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('М', { code: 'KeyV', shiftKey: true }), 'loupe')).toEqual({ type: 'closeUpFace' })
+    // Korean (V types ㅍ) and Japanese kana input (V types ひ).
+    expect(resolveShortcut(key('ㅍ', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('ひ', { code: 'KeyV' }), 'loupe')).toEqual({ type: 'closeUp' })
+    // Latin layouts keep their own letters: AZERTY's A key types Q.
+    expect(resolveShortcut(key('q', { code: 'KeyA' }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('ı', { code: 'KeyI' }), 'loupe')).toBeNull()
+  })
+
+  it('leaves the keys of an input method alone', () => {
+    expect(resolveShortcut(key('v', { isComposing: true }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('Process', { code: 'KeyV' }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('Process', { code: 'Digit1' }), 'grid')).toBeNull()
+    expect(resolveShortcut(key('1', { keyCode: 229 }), 'grid')).toBeNull()
+    expect(resolveShortcut(key(' ', { code: 'Space', isComposing: true }), 'grid')).toBeNull()
+  })
+
+  it('sends a message with Enter, but not the Enter that ends an input method’s word', () => {
+    expect(sendsMessage(key('Enter'))).toBe(true)
+    expect(sendsMessage(key('Enter', { shiftKey: true }))).toBe(false)
+    expect(sendsMessage(key('Enter', { isComposing: true }))).toBe(false)
+    // WebKit (macOS): isComposing is false, keyCode says 229.
+    expect(sendsMessage(key('Enter', { isComposing: false, keyCode: 229 }))).toBe(false)
+    expect(sendsMessage(key('Enter', { keyCode: 13 }))).toBe(true)
+    // Esc that cancels the word is no Esc for the dialog.
+    expect(composing(key('Escape', { keyCode: 229 }))).toBe(true)
+    expect(composing(key('Escape', { keyCode: 27 }))).toBe(false)
   })
 
   it('reads digits from the physical row on AZERTY keyboards', () => {
@@ -48,6 +101,15 @@ describe('keyboard shortcuts', () => {
 
   it('maps command shortcuts with Cmd or Ctrl', () => {
     expect(resolveShortcut(key('a', { metaKey: true }), 'grid')).toEqual({ type: 'selectAll' })
+    // A shows the advisor in the loupe only.
+    expect(resolveShortcut(key('a'), 'loupe')).toEqual({ type: 'advisor' })
+    expect(resolveShortcut(key('a'), 'grid')).toBeNull()
+    // So does V with the close-up: its framing, and with Shift its face.
+    expect(resolveShortcut(key('v'), 'loupe')).toEqual({ type: 'closeUp' })
+    expect(resolveShortcut(key('V', { shiftKey: true }), 'loupe')).toEqual({ type: 'closeUpFace' })
+    expect(resolveShortcut(key('v'), 'grid')).toBeNull()
+    expect(resolveShortcut(key('v'), 'compare')).toBeNull()
+    expect(resolveShortcut(key('v', { ctrlKey: true }), 'loupe')).toBeNull()
     expect(resolveShortcut(key('f', { ctrlKey: true }), 'grid')).toEqual({ type: 'search' })
     expect(resolveShortcut(key('e', { metaKey: true }), 'grid')).toEqual({ type: 'export' })
     expect(resolveShortcut(key('z', { ctrlKey: true }), 'grid')).toEqual({ type: 'undo' })

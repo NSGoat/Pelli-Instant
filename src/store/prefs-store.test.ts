@@ -16,7 +16,9 @@ describe('preferences', () => {
     // Their stars and colours stay; the names follow the app language, as before.
     expect(migrated.xmpMapping).toEqual({ ...v1Mapping, labelLanguage: null })
     expect(migratePrefs({ xmpMapping: { ...v1Mapping, labelLanguage: 'de' } }).xmpMapping?.labelLanguage).toBe('de')
+    expect(migratePrefs({ xmpMapping: { ...v1Mapping, labelLanguage: 'ru' } }).xmpMapping?.labelLanguage).toBe('ru')
     expect(migratePrefs({ xmpMapping: { ...v1Mapping, labelLanguage: 'ja' } }).xmpMapping?.labelLanguage).toBeNull()
+    expect(migratePrefs({ xmpMapping: { ...v1Mapping, labelLanguage: 'th' } }).xmpMapping?.labelLanguage).toBeNull()
     expect(migratePrefs({ xmpMapping: { rating: { selected: 5 } } }).xmpMapping).toEqual({
       ...DEFAULT_XMP_MAPPING,
       rating: { ...DEFAULT_XMP_MAPPING.rating, selected: 5 },

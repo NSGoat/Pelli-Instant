@@ -29,4 +29,14 @@ describe('loupe transform', () => {
     expect(Math.min(view.tx, view.ty)).toBeCloseTo(0)
     expect(view.width).toBeCloseTo(1473, 0)
   })
+
+  it('moves the photo beside the close-up without shrinking it', () => {
+    const alone = computeTransform(1100, 760, 2048 / 1.5, 2048, FIT, 20, 60)
+    const beside = computeTransform(1100, 760, 2048 / 1.5, 2048, FIT, 20, 60, 560)
+    expect(beside.width).toBe(alone.width)
+    expect(beside.ty).toBe(alone.ty)
+    expect(beside.tx).toBeCloseTo(560 + (1100 - 560 - beside.width) / 2)
+    // At 100 % the close-up is gone: the whole width.
+    expect(computeTransform(1100, 760, 2048 / 1.5, 2048, ACTUAL(0.5), 20, 60, 560)).toEqual(computeTransform(1100, 760, 2048 / 1.5, 2048, ACTUAL(0.5), 20, 60))
+  })
 })

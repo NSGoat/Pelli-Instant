@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Pelli Instant",
   "mainBinaryName": "Pelli Instant",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "identifier": "io.pelli.instant",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -86,6 +86,7 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
+        "installerHooks": "installer/hooks.nsh",
         "sidebarImage": "installer/nsis-sidebar.bmp",
         "languages": [
           "French",
@@ -95,8 +96,24 @@
           "Italian",
           "Portuguese",
           "Dutch",
-          "Swedish"
+          "Swedish",
+          "SimpChinese",
+          "Russian",
+          "Japanese",
+          "Korean",
+          "TradChinese",
+          "Norwegian",
+          "Danish",
+          "Finnish",
+          "Czech",
+          "Turkish",
+          "Ukrainian"
         ],
+        "customLanguageFiles": {
+          "Danish": "installer/Danish.nsh",
+          "Finnish": "installer/Finnish.nsh",
+          "Czech": "installer/Czech.nsh"
+        },
         "displayLanguageSelector": false
       }
     },

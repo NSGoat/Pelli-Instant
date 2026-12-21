@@ -47,6 +47,11 @@
     "sv": {
       "id": "zyfJspwEDo0sxPeFmtsn",
       "name": "Malin"
+    },
+    "ru": {
+      "id": "ru_RU-dmitri-medium",
+      "name": "Piper Dmitri",
+      "provider": "piper"
     }
   },
   "lines": {
@@ -121,6 +126,14 @@
       "export": "Ditt urval hamnar direkt i Lightroom, med stjärnor och färger. Och dina original ändras aldrig.",
       "precision": "Allt sker på din egen dator. Standard är snabb, och redan mycket noggrann. För de finaste valen byter du till maximal precision.",
       "ready": "Allt är klart. Släpp in din första fotografering."
+    },
+    "ru": {
+      "welcome": "Это Пэлли Инстант. Перетащите папку со съёмкой. Программа отложит неудачные кадры и покажет лучшие.",
+      "eye": "Программа проверяет резкость, глаза и экспозицию. Лучший кадр каждой серии показывается первым.",
+      "keys": "Последнее слово за вами. Стрелка вверх оставляет кадр, стрелка вниз отправляет его в брак. Попробуйте.",
+      "export": "Звёзды и цветовые метки можно передать в Лайтрум. Исходные фотографии при этом не меняются.",
+      "precision": "Анализ идёт на вашем компьютере. Стандартная точность подходит для большинства съёмок. Для сложных кадров можно включить максимальную точность.",
+      "ready": "Всё готово. Перетащите папку с первой съёмкой."
     }
   }
 }

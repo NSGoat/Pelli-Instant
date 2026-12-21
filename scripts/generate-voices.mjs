@@ -40,6 +40,10 @@ for (const [lang, lines] of Object.entries(source.lines)) {
   if (only.length && !only.includes(lang)) continue
   const voice = source.voices[lang]
   if (!voice) throw new Error(`no voice for ${lang}`)
+  if (voice.provider === 'piper') {
+    if (only.includes(lang)) throw new Error(`Generate ${lang} locally with Piper (see docs/contributing.md).`)
+    continue
+  }
   const spellings = Object.entries(source.pronounce?.[lang] ?? {})
   for (const [step, line] of Object.entries(lines)) {
     const text = spellings.reduce((t, [word, spoken]) => t.replaceAll(word, spoken), line)

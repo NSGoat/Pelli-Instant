@@ -5,6 +5,26 @@ becomes the text of its GitHub release and the `notes` of `latest.json`: the
 in-app announcement of a new version shows its first points, in English, or
 in French from the `Français` block.
 
+## 1.2.0 — 2026-12-21
+
+- **New: the AI advisor, with Plus.** A frank opinion on every photo: what makes it work, what holds it back, and a conversation to ask it why. It runs on your computer, even offline: your photos are never sent.
+- **Check the eyes without zooming**: in the loupe, a large close-up of the main face beside portrait photos. V switches between the eyes, the face and the whole head; ⇧V goes to the next face.
+- **Pelli Instant now speaks 20 languages**: Japanese, Korean, Chinese (Simplified and Traditional), Russian, Ukrainian, Turkish, Czech, Finnish, Danish and Norwegian join the list. AI search also understands Chinese and Russian.
+- The confirmation of a mark no longer covers the photo: it shows at the bottom of the screen and goes away when you undo.
+- More reliable updates on Windows.
+- The advisor is installed from *Settings → AI advisor* (a 3.4 GB download). It takes a few seconds per photo on a Mac with Apple silicon or a PC with a graphics card, and longer on the processor alone.
+
+<details><summary>Français</summary>
+
+- **Nouveau : le conseiller IA, avec Plus.** Un avis franc sur chaque photo : ce qui fonctionne, ce qui la dessert, et une conversation pour lui demander pourquoi. Il tourne sur votre ordinateur, même hors ligne : vos photos ne sont jamais envoyées.
+- **Vérifiez les yeux sans zoomer** : dans la loupe, un grand gros plan du visage principal à côté des photos en portrait. V passe des yeux au visage puis à la tête entière ; ⇧V passe au visage suivant.
+- **Pelli Instant parle maintenant 20 langues** : le japonais, le coréen, le chinois (simplifié et traditionnel), le russe, l'ukrainien, le turc, le tchèque, le finnois, le danois et le norvégien rejoignent la liste. La recherche IA comprend aussi le chinois et le russe.
+- La confirmation d'une note ne recouvre plus la photo : elle s'affiche en bas de l'écran et disparaît quand vous annulez.
+- Des mises à jour plus fiables sur Windows.
+- Le conseiller s'installe depuis *Réglages → Conseiller IA* (un téléchargement de 3,4 Go). Il prend quelques secondes par photo sur un Mac Apple Silicon ou un PC avec carte graphique, et plus longtemps sur le processeur seul.
+
+</details>
+
 ## 1.1.3 — 2026-12-16
 
 - **On Windows, Pelli Instant now opens on computers without Microsoft's Visual C++ runtime.** It installed, then didn't start, with *MSVCP140.dll was not found* (or MSVCP140_1.dll): the runtime is now installed with the app. If the previous version didn't open, download this one and install it over it.

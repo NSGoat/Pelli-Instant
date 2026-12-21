@@ -5,13 +5,14 @@ members = [
   "crates/cull-decode",
   "crates/cull-analysis",
   "crates/cull-ml",
+  "crates/cull-advisor",
   "crates/cull-engine",
   "crates/cull-cli",
   "src-tauri",
 ]
 
 [workspace.package]
-version = "1.1.3"
+version = "1.2.0"
 edition = "2021"
 license = "MIT"
 authors = ["Synapsr"]
@@ -25,6 +26,7 @@ cull-types = { path = "crates/cull-types" }
 cull-decode = { path = "crates/cull-decode" }
 cull-analysis = { path = "crates/cull-analysis" }
 cull-ml = { path = "crates/cull-ml" }
+cull-advisor = { path = "crates/cull-advisor" }
 cull-engine = { path = "crates/cull-engine" }
 
 serde = { version = "1", features = ["derive"] }

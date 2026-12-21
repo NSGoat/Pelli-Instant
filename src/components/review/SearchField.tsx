@@ -3,6 +3,7 @@ import { Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { useT } from '@/lib/i18n'
+import { composing } from '@/lib/review/keyboard'
 import { modLabel } from '@/lib/platform'
 import { useAppStore } from '@/store/app-store'
 import { useReviewStore } from '@/store/review-store'
@@ -54,6 +55,8 @@ export function SearchField({ autoFocus = false }: { autoFocus?: boolean }) {
         disabled={!available}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
+          // Enter and Esc that end an input method's word stay with it.
+          if (composing({ key: e.key, isComposing: e.nativeEvent.isComposing, keyCode: e.nativeEvent.keyCode })) return
           if (e.key === 'Enter') {
             e.preventDefault()
             void runSearch(value)

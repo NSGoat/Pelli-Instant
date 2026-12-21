@@ -30,6 +30,7 @@ engine through one contract.
 | `cull-ml` | The neural networks, run by ONNX Runtime through [`ort`](https://ort.pyke.io): YuNet finds faces, MediaPipe Face Mesh measures the eyes and the head pose, the Face Blendshapes read the expression (`expression.rs`: a blink, a squint, a smile) and refine the eye state, CLIP gives each photo an embedding (similar shots, search), and a LAION linear head turns it into an aesthetic score. `maximum.rs` holds the Maximum pack's models (`MaximumModels`, `MaximumText`) and their check against reference outputs. Verifies every model's SHA-256 at load; DirectML when compiled in and working, the CPU otherwise. See [docs/models.md](models.md). |
 | `cull-analysis` | Classic image analysis, no neural network: focus (edge width), motion blur, exposure in stops, perceptual hashes, groups of similar shots, scores and verdicts, XMP sidecars. Cheap, deterministic and explainable. Its [README](../crates/cull-analysis/README.md) explains every rule, for photographers and for developers. |
 | `cull-engine` | The engine the shell and the CLI drive, and `commands::dispatch`, which maps every command of the contract to a method. Its modules are listed below. |
+| `cull-advisor` | The local advisor's protocol (the library, serde only) and the `pelli-advisor` helper (feature `runtime`): llama.cpp (`llama-cpp-2`, compiled in: Metal on a Mac, Vulkan or the processor on Windows) runs the advisor pack's vision model in its own process, one JSON line per request and per event on its standard input and output. See its [README](../crates/cull-advisor/README.md). |
 | `cull-cli` | The `pelli-cull` binary: `analyze <folder>` sorts a folder in the terminal (`--precision maximum` with a prepared pack); `serve` exposes the engine over HTTP for the interface in a browser. |
 | `src-tauri` | The desktop shell. One invoke handler routes every command to `dispatch` (except the three update commands), engine events become Tauri events, previews are served by the asset protocol (scope: the cache and the folders you opened), the Pelli token goes to the system keychain in release builds, native dialogs pick folders, and `updates.rs` runs the in-app updater. |
 
@@ -45,7 +46,8 @@ engine through one contract.
 | `stats.rs` | The statistics across every shoot (`stats_overview`): one pass over the decisions already in memory (verdicts are not stored, they are decided again when a project loads, and the home screen loads every project), plus the measured speed summed in SQL from the analysis runs. The totals for everyone, the details with Plus. About 20 ms for 100,000 photos. |
 | `settings.rs` | App settings: language, theme, `background`, `precision`, default criteria, `telemetry`, `onboarded`. |
 | `system.rs` | Cores, efficiency cores, memory; the background mode's thread count and priority; `KeepAwake`, which keeps a long job at full speed and the computer out of idle sleep. |
-| `modelpack.rs` | The Maximum pack: download with resume, SHA-256, preparation, loading for an analysis. |
+| `modelpack.rs` | The optional packs (`PackId`): the Maximum pack and the advisor pack. Download with resume, SHA-256, preparation, loading for an analysis. |
+| `advisor/` | The local advisor (Plus): the photo's facts, the prompt, the `pelli-advisor` helper and its queue (the photo on screen, then the next ones), the tidying and the kept comments, and whether this computer suits it. See [docs/models.md](models.md#advisor-the-optional-pack). |
 | `plus.rs` | Pelli Instant Plus: the licence (key, device hash, signed token checked offline), the checkout, activation, release and the daily check. |
 | `telemetry.rs` | Anonymous telemetry, opt-out: the six events, the random install id, fire-and-forget sending. |
 | `account.rs`, `pelli.rs` | The optional Pelli account (browser sign-in, cached account; a Pro or Ultra plan includes Plus) and the client of the Pelli API. |
@@ -134,9 +136,9 @@ TanStack Virtual and framer-motion, bundled by Vite.
 | `src/lib/contract.ts` | The contract with the engine: every command (`CullApi`, `COMMANDS`), every event (`CullEvents`, among them `model-pack` and `update-status`), every type, every error code. |
 | `src/lib/api/` | The three transports. `tauri.ts`: Tauri `invoke` and events, in the desktop app. `http.ts`: the `pelli-cull serve` bridge, `POST /invoke/<command>` and events as server-sent events, when `VITE_BRIDGE_URL` is set. `mock/`: a simulated engine with procedurally drawn photos, for `pnpm dev`, screenshots and tests. `index.ts` picks one at start-up. |
 | `src/store/` | Zustand stores: the app (account, settings, projects), the analysis, the review (filters, selection, marks, undo), the workspace, the export, Plus (`plus-store.ts`), the Maximum pack (`pack-store.ts`), the updates (`update-store.ts`), and the photographer's preferences, kept in the webview's local storage (`prefs-store.ts`: sounds, voice-over, sub-folders…). |
-| `src/components/` | One folder per screen or flow: `boot`, `home`, `criteria` (before the first analysis), `analysis`, `review` (grid), `loupe`, `compare`, `export`, `settings`, `precision` (Standard or Maximum, the pack's download), `plus` (the Plus dialog and its settings), `stats` (the Statistics view of the home screen, its locked preview without Plus), `privacy` (what is never sent, and the usage statistics switch), `promo` (the Pelli cards of the free version), `update`, `onboarding` (the welcome tour and its voice-over), plus `ui` for shared components. |
-| `src/lib/review/` | Pure logic with tests: keyboard shortcuts (`keyboard.ts`), selection, what the grid shows. |
-| `src/lib/i18n/` | 9 languages, `fr.ts` as the reference, kept in sync by a test. |
+| `src/components/` | One folder per screen or flow: `boot`, `home`, `criteria` (before the first analysis), `analysis`, `review` (grid), `loupe` (the photo, its filmstrip and inspector, and the large close-up of a face when the photo leaves room for it), `compare`, `export`, `settings`, `precision` (Standard or Maximum, the pack's download), `plus` (the Plus dialog and its settings), `stats` (the Statistics view of the home screen, its locked preview without Plus), `privacy` (what is never sent, and the usage statistics switch), `promo` (the Pelli cards of the free version), `update`, `onboarding` (the welcome tour and its voice-over), plus `ui` for shared components. |
+| `src/lib/review/` | Pure logic with tests: keyboard shortcuts (`keyboard.ts`), selection, the close-up's face and framing (`close-up.ts`), what the grid shows. |
+| `src/lib/i18n/` | 20 languages, `fr.ts` as the reference, kept in sync by a test. |
 | `src/assets/onboarding/` | The welcome tour's photos and voice-over, credited in [`CREDITS.md`](../src/assets/onboarding/CREDITS.md). |
 
 ## Plus, telemetry and the optional Pelli account
@@ -146,7 +148,7 @@ talks to Pelli (`https://app.pelli.io/api/cull/*`, [docs/pelli-api.md](pelli-api
 `PELLI_API_URL` points a debug build elsewhere, for instance at `pnpm fake-pelli`)
 for three optional things.
 
-**Pelli Instant Plus** (`plus.rs`): the Maximum pack, AI search, the detailed
+**Pelli Instant Plus** (`plus.rs`): the Maximum pack, the local advisor, AI search, the detailed
 statistics and no Pelli cards in the app. It comes from a licence bought for
 this computer, or from a signed-in Pelli account on a Pro or Ultra plan; the
 licence wins when both.
@@ -289,6 +291,7 @@ Nothing is written in your photo folders until you export.
 | --- | --- | --- |
 | Library: projects, measures, decisions, marks, analysis runs, the photos each Pelli gallery received, settings, Plus licence, telemetry install id (`library.sqlite`) | `~/Library/Application Support/io.pelli.instant/` | `%APPDATA%\io.pelli.instant\` |
 | Maximum pack, when downloaded | `models/maximum/` next to the library | `models\maximum\` next to the library |
+| Advisor pack, when downloaded; its comments are in the library | `models/advisor/` next to the library | `models\advisor\` next to the library |
 | Preview cache, one folder per project | `~/Library/Caches/io.pelli.instant/previews/` | `%LOCALAPPDATA%\io.pelli.instant\previews\` |
 | Pelli token (release builds) | Keychain, service `io.pelli.instant` | Credential Manager, `io.pelli.instant` |
 | Standard AI models | Inside the app: `Pelli Instant.app/Contents/Resources/models/` | `models\` in the install folder |

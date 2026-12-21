@@ -326,6 +326,36 @@ mod tests {
     }
 
     #[test]
+    fn the_locale_is_a_language_never_a_region() {
+        // Pelli takes a language (`ja`) or a language and its script
+        // (`zh-Hant`); a region (`zh-TW`) loses the whole event.
+        let tmp = tempfile::tempdir().unwrap();
+        let (engine, _) = engine(tmp.path());
+        for code in crate::settings::LANGUAGES {
+            engine.set_settings(patch(|p| p.language = Some(code.to_string()))).unwrap();
+            let locale =
+                engine.telemetry_payload("id", "app_opened", json!({}))["locale"].as_str().unwrap().to_string();
+            assert_eq!(locale, *code);
+            let (language, script) = locale.split_once('-').unwrap_or((&locale, ""));
+            assert!((2..=3).contains(&language.len()) && language.chars().all(|c| c.is_ascii_lowercase()), "{locale}");
+            let mut s = script.chars();
+            assert!(
+                script.is_empty()
+                    || (script.len() == 4
+                        && s.next().is_some_and(|c| c.is_ascii_uppercase())
+                        && s.all(|c| c.is_ascii_lowercase())),
+                "{locale}"
+            );
+        }
+        let locale = |code: &str| {
+            engine.set_settings(patch(|p| p.language = Some(code.into()))).unwrap();
+            engine.telemetry_payload("id", "app_opened", json!({}))["locale"].clone()
+        };
+        assert_eq!(locale("zh-Hant"), "zh-Hant");
+        assert_eq!(locale("nb"), "nb");
+    }
+
+    #[test]
     fn turning_it_off_sends_one_last_event_and_forgets_the_id() {
         let tmp = tempfile::tempdir().unwrap();
         let (engine, sender) = engine(tmp.path());

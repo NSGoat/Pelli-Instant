@@ -74,7 +74,8 @@ export interface ChooseOptions {
 export interface MarkFlash {
   /** changes on every mark, so the same mark twice shows twice */
   seq: number
-  patch: Partial<UserMark>
+  /** `null` after an undo: the confirmation goes away at once */
+  patch: Partial<UserMark> | null
 }
 
 interface Derived {
@@ -509,7 +510,9 @@ export const useReviewStore = create<ReviewState>((set, get) => {
       const changes = [...byMark.values()]
       const { photos } = applyLocal(changes)
       const firstId = Object.keys(entry.before)[0]
-      update({ photos, undoStack: s.undoStack.slice(0, -1) }, firstId ?? s.focusId)
+      // The mark being confirmed no longer stands: take its confirmation down.
+      const flash = s.flash ? { seq: s.flash.seq + 1, patch: null } : null
+      update({ photos, undoStack: s.undoStack.slice(0, -1), flash }, firstId ?? s.focusId)
       notify({ title: t('marks.undone'), timeout: 2000 })
       try {
         await Promise.all(changes.map((c) => api().setMarks(entry.projectId, c.ids, c.patch)))
