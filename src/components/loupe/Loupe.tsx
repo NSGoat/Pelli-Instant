@@ -98,7 +98,6 @@ export function Loupe() {
   const toggleRawPreview = useWorkspaceStore((s) => s.toggleRawPreview)
   const canRender = photo?.kind === 'raw' && supportsRawPreview()
   const raw = useRawPreview(projectId, focusId, canRender && rawPreview)
-  // A RAW hit skips both camera layers, including the monochrome thumbnail.
   const showCamera = !raw.checking && !raw.url
   const cameraUrl = useLargePreview(projectId, showCamera ? focusId : null, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
 

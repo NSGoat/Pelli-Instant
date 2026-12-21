@@ -8,8 +8,6 @@ export function supportsRawPreview(): boolean {
 
 type Preview = { status: 'loading' | 'failed' } | { status: 'ready'; url: string }
 
-// Only new renders wait for navigation to settle. Cache reads must never
-// queue behind a previous frame's Core Image render.
 let pending = Promise.resolve()
 
 export function requestRawPreview(projectId: string, photoId: string, show: (preview: Preview) => void) {

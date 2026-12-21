@@ -1,4 +1,3 @@
-//! On-demand colour previews, isolated from camera previews and analysis.
 use crate::{Engine, EngineError, Result};
 use cull_types::FileKind;
 use parking_lot::Mutex;
@@ -20,8 +19,7 @@ fn render(input: &Path, output: &Path) -> Result<()> {
     };
     let source = path(input)?;
     let destination = path(output)?;
-    // SAFETY: the two NUL-terminated paths live for this synchronous call.
-    // The native function retains neither pointer and catches ObjC exceptions.
+    // SAFETY: the two NUL-terminated paths live for this synchronous call. The native function retains neither pointer and catches ObjC exceptions.
     if unsafe { pelli_render_apple_raw(source.as_ptr(), destination.as_ptr()) } == 0 {
         return Err(EngineError::io(input, std::io::Error::other("Apple RAW preview unavailable")));
     }
@@ -30,8 +28,6 @@ fn render(input: &Path, output: &Path) -> Result<()> {
 
 type Entries = VecDeque<(PathBuf, u64)>;
 
-/// One budget across projects. Index only paths and sizes, never decoded pixels.
-/// Keep lookups independent of the slow Core Image render lock.
 #[derive(Default)]
 pub(crate) struct RawCache {
     renderer: Mutex<()>,
@@ -39,7 +35,6 @@ pub(crate) struct RawCache {
 }
 
 impl RawCache {
-    // Cache clearing and project removal must also invalidate the in-memory index.
     pub(crate) fn before_removal(
         &self,
     ) -> (parking_lot::MutexGuard<'_, ()>, parking_lot::MutexGuard<'_, Option<Entries>>) {
@@ -49,13 +44,10 @@ impl RawCache {
         (renderer, index)
     }
 
-    // Read existing previews once per session. Only files created by this
-    // renderer are eligible, never thumbnails, camera JPEGs or compiled models.
     fn scan(root: &Path) -> Entries {
         let mut files = Vec::new();
         let Ok(projects) = fs::read_dir(root) else { return Entries::new() };
         for dir in projects.flatten() {
-            // Each project gets a 16-digit hex directory under previews/.
             let project = dir.file_name();
             if project.len() != 16
                 || !project.as_bytes().iter().all(u8::is_ascii_hexdigit)
@@ -66,8 +58,12 @@ impl RawCache {
             let Ok(children) = fs::read_dir(dir.path()) else { continue };
             for file in children.flatten() {
                 let name = file.file_name();
-                let Some((id, suffix)) = name.to_str().and_then(|n| n.split_once(".apple-v1-")) else { continue };
-                if id.len() != 40 || !id.bytes().all(|b| b.is_ascii_hexdigit()) || !suffix.ends_with(".jpg") {
+                let Some((id, suffix)) = name.to_str().and_then(|n| n.split_once(".apple-v")) else { continue };
+                if id.len() != 40
+                    || !id.bytes().all(|b| b.is_ascii_hexdigit())
+                    || !(suffix.starts_with("1-") || suffix.starts_with("2-"))
+                    || !suffix.ends_with(".jpg")
+                {
                     continue;
                 }
                 let Ok(meta) = file.metadata() else { continue };
@@ -121,7 +117,6 @@ impl Engine {
         RawCache::trim(entries, self.raw_budget());
     }
 
-    /// Delete only this project's developed previews after an explicit request.
     pub(crate) fn clear_raw_previews(&self, project_id: &str) -> Result<()> {
         let _guard = self.raw_cache.renderer.lock();
         let project = self.project_row(project_id)?;
@@ -140,9 +135,7 @@ impl Engine {
     }
 
     pub(crate) fn apple_raw_preview(&self, project_id: &str, photo_id: &str, cached_only: bool) -> Result<String> {
-        // Only a miss requested by a settled Loupe may start a render.
         let _guard = (!cached_only).then(|| self.raw_cache.renderer.lock());
-        // Resolve the file from the project. Never accept a path from the webview.
         let state = self.state(project_id)?;
         let source = state
             .lock()
@@ -153,7 +146,7 @@ impl Engine {
             .ok_or_else(|| EngineError::PhotoNotFound(photo_id.to_string()))?;
 
         let dir = self.project_cache_dir(project_id);
-        let cached = dir.join(format!("{photo_id}.apple-v1-{}-{}.jpg", source.modified_ms, source.size));
+        let cached = dir.join(format!("{photo_id}.apple-v2-{}-{}.jpg", source.modified_ms, source.size));
         if !self.raw_cache.touch(self.cache_dir(), &cached, self.raw_budget()) {
             if cached_only {
                 return Ok(String::new());
@@ -182,7 +175,7 @@ mod tests {
 
     fn preview(dir: &Path, number: usize) -> PathBuf {
         fs::create_dir_all(dir).unwrap();
-        let path = dir.join(format!("{number:040x}.apple-v1-1-1.jpg"));
+        let path = dir.join(format!("{number:040x}.apple-v2-1-1.jpg"));
         fs::write(&path, [1; 4]).unwrap();
         path
     }
@@ -230,7 +223,7 @@ mod tests {
         }
         assert_eq!(engine.apple_raw_preview(&project, &asset.id, true).unwrap(), "");
         let cached =
-            dir.join(format!("{}.apple-v1-{}-{}.jpg", asset.id, asset.primary.modified_ms, asset.primary.size));
+            dir.join(format!("{}.apple-v2-{}-{}.jpg", asset.id, asset.primary.modified_ms, asset.primary.size));
         fs::write(&cached, b"cached").unwrap();
         let url = engine.apple_raw_preview(&project, &asset.id, true).unwrap();
         assert_eq!(url, engine.url_for(&cached));

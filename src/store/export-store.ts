@@ -72,7 +72,6 @@ export function uploadErrorText(code: string | null, message: string | null): st
   return t('export.uploadError', { message: message || code || '' })
 }
 
-// An optional cleanup failure must never turn a successful export into a failure.
 async function clearAfterExport(projectId: string, context: ExportContext | null, report: ExportReport | null) {
   if (!context?.clearRaw || report?.errors.length !== 0) return
   try {

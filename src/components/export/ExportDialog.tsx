@@ -161,7 +161,6 @@ function ExportContent({ onClose }: { onClose: () => void }) {
   const run = useExportStore((s) => s.run)
   const signInError = useExportStore((s) => s.signInError)
   const [options, setOptions] = useState<ExportOptions>(remembered?.options ?? DEFAULT_EXPORT)
-  // One export only. Never remember this choice across projects.
   const [clearRaw, setClearRaw] = useState(false)
   const [uploadOn, setUploadOn] = useState(remembered?.upload ?? false)
   const [gallery, setGallery] = useState<GalleryChoice>({
