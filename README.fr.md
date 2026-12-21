@@ -64,7 +64,7 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | **Trois sévérités** | Stricte, Équilibrée ou Souple. Changer de sévérité retrie la séance instantanément, sans tout réanalyser. |
 | **Vos critères** | Avant la première analyse d'une séance, activez ou désactivez chaque vérification : flou, bougé, mise au point sur le sujet, yeux fermés, sous- et surexposition, images similaires, doublons exacts. *Respecter le flou artistique* est là pour le bokeh et le flou voulu. Chaque séance garde ses propres critères ; ceux par défaut sont dans *Réglages → Analyse*. |
 | **La précision Standard, gratuite** | Les modèles livrés avec l'app : rapides, et déjà très fins. La précision *Maximale*, avec des modèles plus grands, fait partie de [Plus](#pelli-instant-plus). |
-| **Le tri au clavier** | Grille, loupe avec zoom à 100 % et plein écran (F), comparaison côte à côte d'une rafale. Toutes les photos ou une décision à la fois, filtre par raison (Floue, Yeux fermés…). Dans la loupe, ↑ garde et ↓ rejette ; ⌥← / ⌥→ parcourent une rafale sans la déplier, et S choisit l'image affichée : elle est gardée, les autres images sélectionnées de la rafale sont rejetées. À côté de la photo, dans la place qu'elle laisse, un grand gros plan du visage principal montre les yeux, le visage ou la tête (V). Dans une rafale, les images suivent le tri de la grille (ordre de prise de vue par date). Les touches de Lightroom P, X et U marchent partout. |
+| **Le tri au clavier** | Grille, loupe avec zoom à 100 % et plein écran (F), comparaison côte à côte d'une rafale. Toutes les photos ou une décision à la fois, filtre par raison (Floue, Yeux fermés…). Dans la loupe, ↑ garde et ↓ rejette ; ⌥← / ⌥→ parcourent une rafale sans la déplier, et S choisit l'image affichée : elle est gardée, les autres images sélectionnées de la rafale sont rejetées. À côté d'une photo en portrait, dans la place qu'elle laisse, un grand gros plan du visage principal montre les yeux, le visage ou la tête (V ; ⇧V pour le visage suivant), et garde son cadrage d'une photo à l'autre. Dans une rafale, les images suivent le tri de la grille (ordre de prise de vue par date). Les touches de Lightroom P, X et U marchent partout. |
 | **La recherche IA** (Plus) | Tapez « mariée bouquet », « première danse » ou « robe bleue » et les bonnes photos remontent en tête. |
 | **Des notes pour Lightroom** | Écrit étoiles, étiquettes de couleur et marqueurs Retenue et Rejetée dans un fichier `.xmp` à côté de chaque RAW, pour Lightroom, Capture One, Bridge ou darktable. Vous choisissez à l'export les étoiles et la couleur de chaque décision (par défaut : Sélectionnées ★★★ vert, À vérifier jaune, Rejetées en rejet), et les noms des couleurs sont écrits dans la langue de votre Lightroom. Les photos sélectionnées arrivent marquées *Retenue* et les rejetées *Rejetée* dans Lightroom Classic 13.2 et suivants. Les étoiles données dans le boîtier comptent comme les vôtres, un `.xmp` existant garde tous ses réglages, et les étoiles, étiquettes et marqueurs d'un autre logiciel restent, sauf si vous les changez dans Pelli Instant. |
 | **La copie de la sélection** | RAW, JPEG ou les deux, dans le dossier de votre choix, sous-dossiers compris. Pelli Instant vous dit combien de place prendra la copie. Chaque fichier est copié en entier ou pas du tout, et un nouvel export ne copie pas deux fois la même photo. |
@@ -75,6 +75,7 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | **La plupart des appareils** | Canon CR2 et CR3, Nikon NEF, Sony ARW, Fujifilm RAF, DNG, Olympus et OM System ORF, Panasonic RW2, Pentax PEF, Samsung SRW, ainsi que JPEG, PNG et TIFF. |
 | **Reprendre là où vous en étiez** | Vos projets restent sur l'écran d'accueil. Rouvrir un dossier n'analyse que les photos nouvelles ou modifiées. |
 | **Vos statistiques** | *Statistiques*, sur l'écran d'accueil : les photos triées et les séances, depuis quand. Avec Plus, le détail sur toutes vos séances (voir plus bas). Calculées sur votre ordinateur à partir de sa propre bibliothèque, jamais envoyées. |
+| **Le conseiller IA** (Plus) | Un avis franc sur la photo dans la loupe : au plus deux points forts et deux points faibles, chacun lié à ce qu'on voit, dans la langue de l'app, et une conversation pour l'interroger sur la photo. Un modèle de vision qui tourne sur votre ordinateur, hors ligne aussi ; il ne change jamais le verdict. Voir [Plus](#pelli-instant-plus). |
 | **Un démarrage guidé** | Une courte présentation au premier lancement, avec une voix que vous pouvez couper : comment il juge une photo, les raccourcis, les exports et la précision. À revoir depuis *Réglages → À propos*. |
 | **Pensé pour juger des photos** | Une interface sombre et neutre, comme Lightroom, pour juger les couleurs sur un fond neutre. En 20 langues. |
 
@@ -91,6 +92,7 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | <kbd>6</kbd>–<kbd>9</kbd> | Étiquette rouge, jaune, verte, bleue |
 | <kbd>Espace</kbd> | Loupe |
 | <kbd>C</kbd> | Comparer |
+| <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Gros plan du visage principal : yeux, visage ou tête / visage suivant |
 | <kbd>Z</kbd> | Zoom 100 % |
 | <kbd>F</kbd> | Plein écran, la photo seule (<kbd>Échap</kbd> pour sortir) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | Recherche IA (Plus) |
@@ -109,7 +111,8 @@ Le tri reste gratuit et illimité. **Plus**, c'est pour vos séances les plus ex
 
 | Avec Plus | Ce que ça apporte |
 | --- | --- |
-| **La précision maximale** | 5 modèles de plus, environ 1 Go à télécharger une fois : RetinaFace ResNet-50 trouve les petits visages des photos de groupe (un second passage à 1 280 px), DINOv2 regroupe les rafales et les quasi-doublons (il sépare les doublons des scènes différentes environ deux fois plus nettement que le CLIP B/32 de la précision Standard : +0,25 de cosinus contre +0,11), CLIP ViT-L/14 (un modèle de vision environ 3,5 fois plus grand) pour la recherche et la note esthétique, RF-DETR-Seg juge les sujets sans visage exploitable (de dos, les animaux), avec la note esthétique LAION V2. Plus lent, plus fin. |
+| **La précision maximale** | Un pack d'IA haute précision dédié aux séances exigeantes (environ 1 Go, téléchargé une fois depuis l'app) : repère les petits visages dans les grandes photos de groupe, distingue bien plus nettement les rafales et quasi-doublons des scènes différentes, juge les sujets sans visage utilisable (de dos, à contre-jour, animaux) sur leur propre netteté et leur exposition, et affine la recherche IA comme la note esthétique. Plus lent, plus fin. |
+| **Le conseiller IA** | Un avis franc sur chaque photo, écrit sur votre ordinateur : au plus deux points forts et deux points faibles, chacun une phrase courte liée à un détail visible (les yeux, la lumière, le cadrage…), dans la langue de l'app, sans jamais contredire le verdict ni les mesures. Interrogez-le sur la photo dans une conversation. Il s'appuie sur un modèle de vision local (3,4 Go, téléchargé une fois depuis *Réglages → Conseiller IA*) : quelques secondes par photo sur un Mac Apple Silicon ou un PC avec carte graphique, plus longtemps sur le processeur seul. Vos photos ne quittent jamais l'ordinateur. |
 | **La recherche IA** | Tapez « première danse », « robe bleue » ou « blue dress » : les bonnes photos remontent en tête. |
 | **Des statistiques détaillées** | Sur toutes vos séances : le taux de sélection, global et par séance ; pourquoi des photos sont rejetées (la raison principale donnée par l'IA, ou votre propre choix) ; combien de fois vous avez inversé le choix de l'IA, dans un sens et dans l'autre ; les photos par mois de prise de vue ; les rafales regroupées ; vos boîtiers et leur taux de sélection ; et la vitesse d'analyse mesurée sur votre ordinateur, par précision. Un tableau de vos séances ouvre chacune d'elles. Calculées sur votre ordinateur, jamais envoyées. |
 | **Aucune promotion Pelli** | La version gratuite montre deux petites cartes Pelli, sur l'écran d'accueil et à la fin d'un export, et, au passage vers la revue de chaque tri terminé, une fenêtre légère qui invite à suivre Pelli sur Instagram ou à mettre une étoile au projet sur GitHub (la fermer mène directement à la revue). Plus les retire. |
@@ -121,10 +124,6 @@ Le tri reste gratuit et illimité. **Plus**, c'est pour vos séances les plus ex
 <p align="center">
   <img src="docs/images/fr/plus.webp" width="760" alt="L'offre Pelli Instant Plus : recherche IA, précision maximale, rafales mieux triées, statistiques détaillées, aucune promotion, 25 € une fois" />
 </p>
-
-### Bientôt
-
-- **Des conseils d'IA en local**, dans Plus : un modèle facultatif, lui aussi sur votre ordinateur, qui commente chaque photo ou toute une séance.
 
 <p align="center">
   <img src="docs/images/fr/onboarding.webp" width="600" alt="La présentation de Pelli Instant : votre séance, triée en un instant. Gratuit, illimité, sans compte" />
@@ -139,7 +138,7 @@ Le tri reste gratuit et illimité. **Plus**, c'est pour vos séances les plus ex
 | macOS 12 ou plus récent, Apple Silicon (M1 ou plus récent) | [PelliInstant-macos-arm64.dmg](https://github.com/Synapsr/Pelli-Instant/releases/latest/download/PelliInstant-macos-arm64.dmg)|
 | Windows 10 et 11 (x64) | [PelliInstant-windows-x64-setup.exe](https://github.com/Synapsr/Pelli-Instant/releases/latest/download/PelliInstant-windows-x64-setup.exe) |
 
-Les modèles Standard sont livrés dans l'installeur : Pelli Instant fonctionne dès qu'il est installé, hors ligne compris ; ceux de la précision Maximale se téléchargent depuis l'app, avec Plus, seulement si vous la choisissez. Chaque téléchargement est accompagné de son empreinte SHA-256 (`.sha256`), et chaque version produite par le [workflow de publication](.github/workflows/release.yml) fournit un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Synapsr/Pelli-Instant`.
+Les modèles Standard sont livrés dans l'installeur : Pelli Instant fonctionne dès qu'il est installé, hors ligne compris ; ceux de la précision Maximale et du conseiller IA se téléchargent depuis l'app, avec Plus, seulement si vous les choisissez. Chaque téléchargement est accompagné de son empreinte SHA-256 (`.sha256`), et chaque version produite par le [workflow de publication](.github/workflows/release.yml) fournit un fichier `SHA256SUMS` et une [attestation de build](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) vérifiable avec `gh attestation verify <fichier> --repo Synapsr/Pelli-Instant`.
 
 <details>
 <summary><b>Mac Intel</b></summary>
@@ -219,34 +218,37 @@ Chaque message porte aussi un identifiant d'installation aléatoire (un nombre t
 
 ### Ce qui parle aussi à internet
 
-- **Pelli Instant Plus, si vous l'utilisez.** Afficher le prix le demande à Pelli (Pelli lit votre pays depuis la connexion pour choisir euros ou dollars, et ne le garde pas). Acheter envoie une empreinte de l'identifiant de votre ordinateur, la langue, le système et la version de l'app, puis attend le paiement. Activer une clé envoie la clé et cette empreinte. Au plus une fois par jour en ligne, l'app vérifie que la licence est toujours valable ; la précision Maximale se télécharge depuis des liens que Pelli donne après avoir vérifié la licence, et chaque fichier est vérifié par son empreinte SHA-256.
+- **Pelli Instant Plus, si vous l'utilisez.** Afficher le prix le demande à Pelli (Pelli lit votre pays depuis la connexion pour choisir euros ou dollars, et ne le garde pas). Acheter envoie une empreinte de l'identifiant de votre ordinateur, la langue, le système et la version de l'app, puis attend le paiement. Activer une clé envoie la clé et cette empreinte. Au plus une fois par jour en ligne, l'app vérifie que la licence est toujours valable ; la précision Maximale et le modèle du conseiller IA se téléchargent depuis des liens que Pelli donne après avoir vérifié la licence, et chaque fichier est vérifié par son empreinte SHA-256.
 - **Le compte Pelli facultatif**, seulement si vous vous connectez, pour envoyer dans une galerie ou obtenir Plus avec un forfait Pro ou Ultra : Pelli reçoit le nom de votre ordinateur, affiché sur la page d'autorisation dans votre navigateur ; le jeton est ensuite rangé dans le Trousseau macOS ou le Gestionnaire d'identification Windows. Se déconnecter l'efface.
 - **L'envoi dans une galerie Pelli**, seulement quand vous cliquez : la galerie et ses dossiers sont créés dans votre compte Pelli, puis chaque photo part vers le service d'envoi de Pelli avec un jeton d'envoi de courte durée, propre à cette galerie. Les photos déjà reçues par chaque galerie sont notées dans la bibliothèque locale, pour qu'un nouvel envoi n'envoie que les nouvelles.
 - **Les mises à jour** : l'app lit le fichier `latest.json` de la dernière version publiée sur GitHub, et ne télécharge une mise à jour que lorsque vous l'installez.
+- **Le conseiller IA ne va jamais sur internet.** Son modèle tourne dans un programme à part sur votre ordinateur, qui ne fait aucune requête réseau : la photo, ses mesures et vos questions restent là.
 - Les requêtes à Pelli indiquent la version de l'app, le système et la langue de l'interface. **Aucun rapport de plantage.** La télémétrie propre à ONNX Runtime est désactivée.
 - **Les modèles d'IA** sont des fichiers figés, à des versions fixées, et leur empreinte SHA-256 est vérifiée au chargement. Depuis les sources, `pnpm models` télécharge une fois les modèles Standard depuis Hugging Face et les autres sources listées dans [`models/manifest.json`](models/manifest.json).
-- **Retirer un projet** de l'écran d'accueil efface ses aperçus et son analyse, jamais vos photos. **Supprimer la précision Maximale** (*Réglages → Analyse*) libère environ 1 Go.
+- **Retirer un projet** de l'écran d'accueil efface ses aperçus et son analyse, jamais vos photos. **Supprimer la précision Maximale** (*Réglages → Analyse*) libère environ 1 Go, **supprimer le conseiller IA** (*Réglages → Conseiller IA*) ses 3,4 Go.
 - **Un fichier journal reste sur votre ordinateur** (`pelli-instant.log`, quelques Mo au plus) : ce qu'ont fait la précision maximale, ses modèles, le démarrage de l'app et les mises à jour, pour aider quand quelque chose ne va pas. Aucun nom de photo ni de dossier, ni nom d'utilisateur, ni licence, et il n'est jamais envoyé. Où le trouver : [Questions fréquentes](#questions-fréquentes).
 
 ## Langues
 
-**Interface :** anglais, français, espagnol, allemand, italien, portugais, néerlandais, polonais et suédois, avec la présentation de bienvenue racontée dans chacune. [Ajoutez la vôtre](docs/contributing.md#conventions).
+**Interface :** 20 langues : anglais, français, espagnol, allemand, italien, portugais, néerlandais, polonais, suédois, danois, norvégien, finnois, tchèque, russe, ukrainien, turc, japonais, coréen et chinois (simplifié et traditionnel). La présentation de bienvenue est racontée en anglais, français, espagnol, allemand, italien, portugais, néerlandais, polonais, suédois et russe, et en anglais pour les autres. [Ajoutez la vôtre](docs/contributing.md#conventions).
 
-**Recherche IA :** le modèle comprend l'anglais. Un glossaire intégré traduit le vocabulaire courant du mariage, de l'événementiel et du portrait, les couleurs, les vêtements et les lieux depuis le français, l'espagnol, l'allemand et l'italien ; les autres mots passent tels quels.
+**Conseiller IA :** il écrit dans la langue de l'app. Ses commentaires dans les langues ajoutées en 1.2.0 n'ont pas encore été vérifiés sur des photos : dites-nous si l'un d'eux sonne bizarrement.
+
+**Recherche IA :** le modèle comprend l'anglais. Un glossaire intégré traduit le vocabulaire courant du mariage, de l'événementiel et du portrait, les couleurs, les vêtements et les lieux depuis le français, l'espagnol, l'allemand, l'italien, le chinois simplifié et le russe ; les autres mots passent tels quels.
 
 ## Questions fréquentes
 
 <details>
 <summary><b>Pelli Instant est-il gratuit ?</b></summary>
 
-Oui, et sans limite : triez autant de photos que vous voulez, en précision Standard, sans compte. L'app est open source, sous licence MIT. [Plus](#pelli-instant-plus) est facultatif : 25 € en Europe ou 25 $ ailleurs, une seule fois, pour la précision maximale, la recherche IA, des statistiques détaillées et aucune carte Pelli.
+Oui, et sans limite : triez autant de photos que vous voulez, en précision Standard, sans compte. L'app est open source, sous licence MIT. [Plus](#pelli-instant-plus) est facultatif : 25 € en Europe ou 25 $ ailleurs, une seule fois, pour le conseiller IA, la précision maximale, la recherche IA, des statistiques détaillées et aucune carte Pelli.
 
 </details>
 
 <details>
 <summary><b>Précision Standard ou Maximale ?</b></summary>
 
-La précision Standard est livrée avec l'app, rapide, et convient à la plupart des séances. La Maximale, comprise dans Plus, ajoute des modèles plus grands, environ 1 Go à télécharger une fois : un second détecteur de visages pour les photos de groupe, un modèle qui distingue plus nettement les rafales et les quasi-doublons des scènes différentes, un modèle CLIP plus grand pour la recherche et la note esthétique, et le contour des personnes et des animaux, pour qu'un sujet sans visage visible (de dos, en contre-jour) soit jugé sur sa propre netteté et sa propre exposition. L'analyse est plus lente et demande plus de mémoire.
+La précision Standard est livrée avec l'app, rapide, et convient à la plupart des séances. La Maximale, comprise dans Plus, débloque un pack d'IA haute précision bien plus puissant (environ 1 Go, téléchargé une fois depuis l'app) : une détection beaucoup plus fine des petits visages sur les photos de groupe, une séparation plus nette entre rafales, quasi-doublons et scènes différentes, une meilleure compréhension visuelle pour la recherche IA et la note esthétique, ainsi que le détourage des personnes et des animaux pour juger un sujet sans visage visible (de dos, en contre-jour) sur sa propre netteté et sa propre exposition. L'analyse est plus lente et demande plus de mémoire.
 
 Avec Plus, choisissez-la dans *Réglages → Analyse → Précision* (ou pendant la présentation) : le téléchargement démarre en arrière-plan, reprend là où il s'était arrêté si vous le mettez en pause ou quittez l'app, et chaque fichier est vérifié avant usage. En attendant, les analyses se font en Standard. Une séance déjà triée peut être réanalysée en Maximale.
 
@@ -329,6 +331,13 @@ Chaque photo reçoit une note de 0 à 100 qui mêle la netteté, une note esthé
 </details>
 
 <details>
+<summary><b>Le conseiller IA tournera-t-il sur mon ordinateur ?</b></summary>
+
+*Réglages → Conseiller IA* le dit avant tout téléchargement. Il prend environ 4 Go de mémoire pendant qu'il travaille et 3,4 Go sur le disque. Sur un Mac Apple Silicon, il tourne sur la puce graphique : quelques secondes par photo. Sur Windows, il utilise la carte graphique (Vulkan) s'il y en a une, quelques secondes par photo aussi ; sans carte graphique, il tourne sur le processeur, d'une dizaine de secondes à une minute par photo, et le processeur doit avoir les instructions AVX2 (presque tous les PC des dix dernières années). Vous pouvez le désactiver dans ses réglages sans le supprimer.
+
+</details>
+
+<details>
 <summary><b>Mes photos servent-elles à entraîner des IA ?</b></summary>
 
 Non. Le tri se fait sur votre ordinateur et n'envoie jamais vos photos : ni Pelli ni personne d'autre ne les reçoit pour entraîner quoi que ce soit. Les modèles sont des fichiers figés ; ils n'apprennent rien de vos séances.
@@ -355,7 +364,7 @@ Si Pelli Instant vous épargne une soirée de tri, une étoile aide d'autres pho
 
 ## Remerciements
 
-Pelli Instant fait tourner [YuNet](https://github.com/opencv/opencv_zoo) (OpenCV Zoo) pour trouver les visages, [MediaPipe Face Mesh et Face Blendshapes](https://github.com/google-ai-edge/mediapipe) (Google ; Face Mesh converti en ONNX par [PINTO0309](https://github.com/PINTO0309/PINTO_model_zoo)) pour lire les yeux et les expressions, [CLIP](https://github.com/openai/CLIP) (OpenAI, ONNX par [Xenova](https://huggingface.co/Xenova)) pour les images semblables et la recherche, et le [prédicteur esthétique de LAION](https://github.com/LAION-AI/aesthetic-predictor). La précision Maximale ajoute CLIP ViT-L/14, [DINOv2](https://github.com/facebookresearch/dinov2) (Meta, ONNX par [onnx-community](https://huggingface.co/onnx-community/dinov2-base-ONNX)), [RF-DETR](https://github.com/roboflow/rf-detr) (Roboflow), [RetinaFace](https://github.com/biubug6/Pytorch_Retinaface) (biubug6) et le [prédicteur esthétique amélioré](https://github.com/christophschuhmann/improved-aesthetic-predictor) (Christoph Schuhmann). Le tout tourne avec [ONNX Runtime](https://onnxruntime.ai) et [`ort`](https://ort.pyke.io). L'app est construite avec [Tauri](https://tauri.app), React et [HeroUI](https://heroui.com). Les photos et la voix de la présentation sont créditées dans [`src/assets/onboarding/CREDITS.md`](src/assets/onboarding/CREDITS.md). Voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Pelli Instant fait tourner [YuNet](https://github.com/opencv/opencv_zoo) (OpenCV Zoo) pour trouver les visages, [MediaPipe Face Mesh et Face Blendshapes](https://github.com/google-ai-edge/mediapipe) (Google ; Face Mesh converti en ONNX par [PINTO0309](https://github.com/PINTO0309/PINTO_model_zoo)) pour lire les yeux et les expressions, [CLIP](https://github.com/openai/CLIP) (OpenAI, ONNX par [Xenova](https://huggingface.co/Xenova)) pour les images semblables et la recherche, et le [prédicteur esthétique de LAION](https://github.com/LAION-AI/aesthetic-predictor), le tout avec [ONNX Runtime](https://onnxruntime.ai) et [`ort`](https://ort.pyke.io), ainsi que [llama.cpp](https://github.com/ggml-org/llama.cpp) via [`llama-cpp-2`](https://github.com/utilityai/llama-cpp-rs) pour le conseiller IA local. L'app est construite avec [Tauri](https://tauri.app), React et [HeroUI](https://heroui.com). Les photos et la voix de la présentation sont créditées dans [`src/assets/onboarding/CREDITS.md`](src/assets/onboarding/CREDITS.md). Voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) pour l'ensemble des licences tierces.
 
 ## Licence
 

@@ -64,8 +64,8 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | **Three sensitivities** | Strict, Balanced or Lenient. Switching re-sorts the shoot instantly, without analysing it again. |
 | **Your criteria** | Before the first analysis of a shoot, turn each check on or off: blur, motion blur, subject focus, closed eyes, under- and overexposure, similar shots, exact copies. *Respect artistic blur* is there for bokeh and blur on purpose. Each shoot keeps its own criteria; the defaults are in *Settings → Analysis*. |
 | **Standard precision, free** | The models that come with the app: fast, and already very fine. *Maximum*, with bigger models, is part of [Plus](#pelli-instant-plus). |
-| **Review at the keyboard** | Grid, loupe with zoom at 100 % and full screen (F), and side-by-side compare of a burst. All photos or one decision at a time, filtered by reason (Blurry, Eyes closed…). In the loupe, ↑ keeps and ↓ rejects; ⌥← / ⌥→ step through a burst without unstacking it, and S chooses the frame you're on: it is kept, the burst's other selected frames are rejected. Beside the photo, in the space it leaves, a large close-up of the main face shows the eyes, the face or the head (V). Inside a burst, frames follow the grid's sort (capture order by date). The Lightroom keys P, X and U work everywhere. |
-| **AI search** (Plus) | Type "bride bouquet" or "first dance" and the matching photos come first. Common wedding, event and portrait words, colours and clothing ("robe bleue", "haut rouge") also work in French, Spanish, German and Italian. |
+| **Review at the keyboard** | Grid, loupe with zoom at 100 % and full screen (F), and side-by-side compare of a burst. All photos or one decision at a time, filtered by reason (Blurry, Eyes closed…). In the loupe, ↑ keeps and ↓ rejects; ⌥← / ⌥→ step through a burst without unstacking it, and S chooses the frame you're on: it is kept, the burst's other selected frames are rejected. Beside a portrait photo, in the space it leaves, a large close-up of the main face shows the eyes, the face or the head (V; ⇧V for the next face), and keeps its framing from one photo to the next. Inside a burst, frames follow the grid's sort (capture order by date). The Lightroom keys P, X and U work everywhere. |
+| **AI search** (Plus) | Type "bride bouquet" or "first dance" and the matching photos come first. Common wedding, event and portrait words, colours and clothing ("robe bleue", "haut rouge") also work in French, Spanish, German, Italian, Chinese and Russian. |
 | **Ratings for Lightroom** | Writes stars, colour labels and Pick/Reject flags to an `.xmp` file next to each RAW, for Lightroom, Capture One, Bridge or darktable. You choose the stars and colour of each decision in the export (Selected ★★★ green, To review yellow, Rejected by default), and the colour names are written in your Lightroom's language. Selected photos arrive flagged *Picked* and rejects *Rejected* in Lightroom Classic 13.2 and later. Stars you gave in the camera count as yours, an existing `.xmp` keeps all its settings, and stars, labels and flags from another app stay unless you change them in Pelli Instant. |
 | **Copy the selection** | RAW, JPEG or both, to the folder of your choice, sub-folders kept. Pelli Instant tells you how much disk space the copy needs. Each file is copied whole or not at all, and exporting again doesn't copy a photo twice. |
 | **Rejects filed away** | Moves the rejects to a `_Rejets Pelli` sub-folder next to the originals: a RAW, its JPEG and its `.xmp` move together. Nothing is deleted. |
@@ -75,6 +75,7 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | **Most cameras** | Canon CR2 and CR3, Nikon NEF, Sony ARW, Fujifilm RAF, DNG, Olympus and OM System ORF, Panasonic RW2, Pentax PEF, Samsung SRW, plus JPEG, PNG and TIFF. |
 | **Picks up where you left off** | Your projects stay on the home screen. Opening a folder again only analyses new or changed photos. |
 | **Your statistics** | *Statistics*, on the home screen: the photos sorted and the shoots, since when. With Plus, the details across all your shoots (see below). Computed on your computer from its own library, never sent. |
+| **AI advisor** (Plus) | A frank comment on the photo in the loupe: at most two strengths and two weaknesses, each tied to something you can see, in the app's language, and a conversation to ask it about the photo. A vision model running on your computer, offline too; it never changes the verdict. See [Plus](#pelli-instant-plus). |
 | **A guided start** | A short tour on first launch, with a voice-over you can mute: how it judges a photo, the keys, the exports and the precision. Replay it from *Settings → About*. |
 | **Made for judging photos** | A dark, neutral interface, like Lightroom, so you judge colours on a neutral surround. In 20 languages. |
 
@@ -91,6 +92,7 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | <kbd>6</kbd>–<kbd>9</kbd> | Red, yellow, green, blue label |
 | <kbd>Space</kbd> | Loupe |
 | <kbd>C</kbd> | Compare |
+| <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Close-up of the main face: eyes, face or head / next face |
 | <kbd>Z</kbd> | Zoom 100 % |
 | <kbd>F</kbd> | Full screen, the photo alone (<kbd>Esc</kbd> to leave) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | AI search (Plus) |
@@ -109,7 +111,8 @@ Sorting stays free and unlimited. **Plus** is for your most demanding shoots: **
 
 | With Plus | What it brings |
 | --- | --- |
-| **Maximum precision** | 5 more models, about 1 GB, downloaded once: RetinaFace ResNet-50 finds the small faces of group photos (a second pass at 1280 px), DINOv2 groups bursts and near-duplicates (it separates duplicates from different scenes about twice as clearly as Standard's CLIP B/32: +0.25 of cosine against +0.11), CLIP ViT-L/14 (a vision model about 3.5 times bigger) for search and the aesthetic score, RF-DETR-Seg judges subjects without a usable face (seen from behind, animals), with the LAION V2 aesthetic head. Slower, finer. |
+| **Maximum precision** | A dedicated high-precision AI pack (about 1 GB, downloaded once from the app): spots small faces in large group photos, separates bursts and near-duplicates from different scenes far more cleanly, judges subjects without a usable face (seen from behind, back-lit, animals) on their own sharpness and exposure, and sharpens both AI search and aesthetic ranking. Slower, finer. |
+| **AI advisor** | A frank opinion on each photo, written on your computer: at most two strengths and two weaknesses, each one short sentence tied to a visible detail (the eyes, the light, the framing…), in the app's language, never contradicting the verdict or the measures. Ask it about the photo in a conversation. Runs a local vision model (3.4 GB, downloaded once from *Settings → AI advisor*): a few seconds a photo on a Mac with Apple silicon or a PC with a graphics card, longer on the processor alone. Your photos never leave the computer. |
 | **AI search** | Type "first dance", "blue dress" or "robe bleue": the matching photos come first. |
 | **Detailed statistics** | Across all your shoots: the keep rate, overall and per shoot; why photos were rejected (the main reason the AI gave, or your own choice); how often you turned the AI's call around, both ways; photos per month of capture; bursts stacked; your cameras and their keep rate; and the analysis speed measured on your computer, per precision. A table of your shoots opens each one. Computed on your computer, never sent. |
 | **No Pelli promotion** | The free version shows two small Pelli cards, on the home screen and at the end of an export, and, on the way to the review of each completed sort, a light dialog inviting you to follow Pelli on Instagram or star the project on GitHub (closing it goes straight on to the review). Plus removes them. |
@@ -121,10 +124,6 @@ Sorting stays free and unlimited. **Plus** is for your most demanding shoots: **
 <p align="center">
   <img src="docs/images/plus.webp" width="760" alt="The Pelli Instant Plus offer: AI search, maximum precision, better-sorted bursts, detailed statistics, no promotion, $25 once" />
 </p>
-
-### Coming soon
-
-- **Local AI advice**, in Plus: an optional model, on your computer too, that comments each photo or a whole shoot.
 
 <p align="center">
   <img src="docs/images/onboarding.webp" width="600" alt="The welcome tour of Pelli Instant: your shoot, sorted in an instant. Free, unlimited, no account" />
@@ -139,7 +138,7 @@ Sorting stays free and unlimited. **Plus** is for your most demanding shoots: **
 | macOS 12 or later, Apple Silicon (M1 or newer) | [PelliInstant-macos-arm64.dmg](https://github.com/Synapsr/Pelli-Instant/releases/latest/download/PelliInstant-macos-arm64.dmg)|
 | Windows 10 and 11 (x64) | [PelliInstant-windows-x64-setup.exe](https://github.com/Synapsr/Pelli-Instant/releases/latest/download/PelliInstant-windows-x64-setup.exe) |
 
-The Standard models come inside the installer, so Pelli Instant works as soon as it is installed, offline included; the Maximum pack is downloaded from the app, with Plus, only if you choose it. Each download has its SHA-256 fingerprint next to it (`.sha256`), and every release built by the [release workflow](.github/workflows/release.yml) comes with a `SHA256SUMS` file and a [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) you can check with `gh attestation verify <file> --repo Synapsr/Pelli-Instant`.
+The Standard models come inside the installer, so Pelli Instant works as soon as it is installed, offline included; the Maximum pack and the AI advisor are downloaded from the app, with Plus, only if you choose them. Each download has its SHA-256 fingerprint next to it (`.sha256`), and every release built by the [release workflow](.github/workflows/release.yml) comes with a `SHA256SUMS` file and a [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) you can check with `gh attestation verify <file> --repo Synapsr/Pelli-Instant`.
 
 <details>
 <summary><b>Intel Macs</b></summary>
@@ -219,34 +218,37 @@ Every message also carries a random install id (a random number, not tied to you
 
 ### What else talks to the internet
 
-- **Pelli Instant Plus, if you use it.** Showing the price asks Pelli for it (Pelli reads your country from the connection to choose euros or dollars, and doesn't keep it). Buying sends a hash of your computer's id, the language, the system and the app version, then waits for the payment. Activating a key sends the key and that hash. At most once a day when online, the app checks the licence is still valid; the Maximum pack is downloaded from links Pelli hands out after checking the licence, and each file is checked against its SHA-256.
+- **Pelli Instant Plus, if you use it.** Showing the price asks Pelli for it (Pelli reads your country from the connection to choose euros or dollars, and doesn't keep it). Buying sends a hash of your computer's id, the language, the system and the app version, then waits for the payment. Activating a key sends the key and that hash. At most once a day when online, the app checks the licence is still valid; the Maximum pack and the AI advisor's model are downloaded from links Pelli hands out after checking the licence, and each file is checked against its SHA-256.
 - **The optional Pelli account**, only if you sign in, to send to a gallery or to get Plus with a Pro or Ultra plan: Pelli receives your computer's name, shown on the consent page in your browser; the token is then kept in the macOS Keychain or the Windows Credential Manager. Signing out deletes it.
 - **Sending to a Pelli gallery**, only when you click: the gallery and its folders are created in your Pelli account, then each photo goes to Pelli's upload service with a short-lived upload token for that gallery. Which photos each gallery received is remembered in the local library, so sending again only sends what's new.
 - **Updates**: the app reads `latest.json` from the latest release on GitHub, and downloads an update only when you install it.
+- **The AI advisor never goes online.** Its model runs in a separate program on your computer that makes no network request: the photo, its measures and your questions stay there.
 - Requests to Pelli carry the app version, the system and the interface language. **No crash reporter.** ONNX Runtime's own telemetry is switched off.
 - **The AI models** are fixed files at pinned versions, and their SHA-256 fingerprints are checked when they load. Built from source, `pnpm models` downloads the Standard ones once from Hugging Face and the other sources listed in [`models/manifest.json`](models/manifest.json).
-- **Removing a project** from the home screen deletes its previews and analysis, never your photos. **Deleting the Maximum pack** (*Settings → Analysis*) frees its 1 GB.
+- **Removing a project** from the home screen deletes its previews and analysis, never your photos. **Deleting the Maximum pack** (*Settings → Analysis*) frees its 1 GB, **deleting the AI advisor** (*Settings → AI advisor*) its 3.4 GB.
 - **A log file stays on your computer** (`pelli-instant.log`, a few MB at most): what Maximum precision, its models, the app's start and updates did, to help when something goes wrong. No photo or folder name, no user name, no licence, and it is never sent. Where to find it: [FAQ](#faq).
 
 ## Languages
 
-**Interface:** English, French, Spanish, German, Italian, Portuguese, Dutch, Polish and Swedish, with the welcome tour narrated in each of them. [Add yours](docs/contributing.md#conventions).
+**Interface:** 20 languages: English, French, Spanish, German, Italian, Portuguese, Dutch, Polish, Swedish, Danish, Norwegian, Finnish, Czech, Russian, Ukrainian, Turkish, Japanese, Korean, and Chinese (Simplified and Traditional). The welcome tour is narrated in English, French, Spanish, German, Italian, Portuguese, Dutch, Polish, Swedish and Russian, and in English for the others. [Add yours](docs/contributing.md#conventions).
 
-**AI search:** the model understands English. A built-in glossary translates common wedding, event and portrait words, colours, clothing and places from French, Spanish, German and Italian; other words pass through as typed.
+**AI advisor:** it writes in the app's language. Its comments in the languages added in 1.2.0 have not been checked on photos yet: tell us if one reads oddly.
+
+**AI search:** the model understands English. A built-in glossary translates common wedding, event and portrait words, colours, clothing and places from French, Spanish, German, Italian, Simplified Chinese and Russian; other words pass through as typed.
 
 ## FAQ
 
 <details>
 <summary><b>Is Pelli Instant free?</b></summary>
 
-Yes, and without limits: sort as many photos as you like, at the Standard precision, without an account. The app is open source under the MIT licence. [Plus](#pelli-instant-plus) is optional: 25 € in Europe or $25 elsewhere, once, for maximum precision, AI search, detailed statistics and no Pelli cards.
+Yes, and without limits: sort as many photos as you like, at the Standard precision, without an account. The app is open source under the MIT licence. [Plus](#pelli-instant-plus) is optional: 25 € in Europe or $25 elsewhere, once, for the AI advisor, maximum precision, AI search, detailed statistics and no Pelli cards.
 
 </details>
 
 <details>
 <summary><b>Standard or Maximum precision?</b></summary>
 
-Standard comes with the app, is fast, and suits most shoots. Maximum, part of Plus, adds bigger models, about 1 GB to download once: a second face detector for group photos, a model that tells bursts and near-duplicates apart from different scenes more clearly, a bigger CLIP model for search and the aesthetic score, and the outline of people and animals, so a subject without a visible face (seen from behind, back-lit) is judged on its own focus and exposure. The analysis is slower and needs more memory.
+Standard comes with the app, is fast, and suits most shoots. Maximum, part of Plus, unlocks a heavier, high-precision AI pack (about 1 GB, downloaded once from the app): much finer detection of small faces in group photos, sharper separation of bursts and near-duplicates from different scenes, stronger vision understanding for search and aesthetic scoring, and subject isolation for people seen from behind, back-lit portraits and animals. The analysis is slower and needs more memory.
 
 With Plus, choose it in *Settings → Analysis → Precision* (or in the welcome tour): the download starts in the background, resumes where it stopped if you pause it or quit, and every file is checked before use. Until it is ready, analyses run in Standard. A shoot already sorted can be analysed again in Maximum.
 
@@ -329,6 +331,13 @@ Every photo gets a score from 0 to 100, which mixes focus, an aesthetic score ma
 </details>
 
 <details>
+<summary><b>Will the AI advisor run on my computer?</b></summary>
+
+*Settings → AI advisor* says so before anything is downloaded. It takes about 4 GB of memory while it works and 3.4 GB of disk space. On a Mac with Apple silicon it runs on the graphics chip: a few seconds a photo. On Windows it uses the graphics card (Vulkan) when there is one, also a few seconds a photo; without one, it runs on the processor, from about ten seconds to a minute a photo, and the processor needs the AVX2 instructions (almost every PC of the last ten years). You can turn it off in its settings without deleting it.
+
+</details>
+
+<details>
 <summary><b>Are my photos used to train AI models?</b></summary>
 
 No. Sorting runs on your computer and never sends your photos, so neither Pelli nor anyone else receives them to train anything. The models are fixed files; they don't learn from your shoots.
@@ -355,7 +364,7 @@ If Pelli Instant saves you an evening of culling, a star helps other photographe
 
 ## Credits
 
-Pelli Instant runs [YuNet](https://github.com/opencv/opencv_zoo) (OpenCV Zoo) to find faces, [MediaPipe Face Mesh and Face Blendshapes](https://github.com/google-ai-edge/mediapipe) (Google; Face Mesh converted to ONNX by [PINTO0309](https://github.com/PINTO0309/PINTO_model_zoo)) to read eyes and expressions, [CLIP](https://github.com/openai/CLIP) (OpenAI, ONNX by [Xenova](https://huggingface.co/Xenova)) for similar shots and search, and the [LAION aesthetic predictor](https://github.com/LAION-AI/aesthetic-predictor). Maximum precision adds CLIP ViT-L/14, [DINOv2](https://github.com/facebookresearch/dinov2) (Meta, ONNX by [onnx-community](https://huggingface.co/onnx-community/dinov2-base-ONNX)), [RF-DETR](https://github.com/roboflow/rf-detr) (Roboflow), [RetinaFace](https://github.com/biubug6/Pytorch_Retinaface) (biubug6) and the [improved aesthetic predictor](https://github.com/christophschuhmann/improved-aesthetic-predictor) (Christoph Schuhmann). All run through [ONNX Runtime](https://onnxruntime.ai) and [`ort`](https://ort.pyke.io). The app is built with [Tauri](https://tauri.app), React and [HeroUI](https://heroui.com). The welcome tour's photos and voice-over are credited in [`src/assets/onboarding/CREDITS.md`](src/assets/onboarding/CREDITS.md). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Pelli Instant runs [YuNet](https://github.com/opencv/opencv_zoo) (OpenCV Zoo) to find faces, [MediaPipe Face Mesh and Face Blendshapes](https://github.com/google-ai-edge/mediapipe) (Google; Face Mesh converted to ONNX by [PINTO0309](https://github.com/PINTO0309/PINTO_model_zoo)) to read eyes and expressions, [CLIP](https://github.com/openai/CLIP) (OpenAI, ONNX by [Xenova](https://huggingface.co/Xenova)) for similar shots and search, and the [LAION aesthetic predictor](https://github.com/LAION-AI/aesthetic-predictor), all through [ONNX Runtime](https://onnxruntime.ai) and [`ort`](https://ort.pyke.io), plus [llama.cpp](https://github.com/ggml-org/llama.cpp) through [`llama-cpp-2`](https://github.com/utilityai/llama-cpp-rs) for the local AI advisor. The app is built with [Tauri](https://tauri.app), React and [HeroUI](https://heroui.com). The welcome tour's photos and voice-over are credited in [`src/assets/onboarding/CREDITS.md`](src/assets/onboarding/CREDITS.md). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for all third-party licences.
 
 ## License
 
