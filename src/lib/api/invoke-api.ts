@@ -69,6 +69,7 @@ export function createInvokeApi(rawInvoke: Invoke, on: Subscribe): CullApi {
         photoId,
         ...(appleRaw && { appleRaw: true }),
         ...(appleRaw === 'cached' && { cachedOnly: true }),
+        ...(appleRaw === 'refresh' && { refresh: true }),
       }),
     search: (projectId, query) => call(COMMANDS.search, { projectId, query }),
     statsOverview: () => call(COMMANDS.statsOverview),

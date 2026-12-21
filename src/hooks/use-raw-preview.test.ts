@@ -58,12 +58,13 @@ describe('Apple RAW previews', () => {
     expect(show).toHaveBeenCalledTimes(2)
   })
 
-  it('falls back to the camera if a cached image cannot be decoded', async () => {
-    largePreview.mockResolvedValue('missing.jpg')
-    decode.mockRejectedValue(new Error('missing'))
+  it('replaces an unreadable cached preview once', async () => {
+    largePreview.mockResolvedValueOnce('missing.jpg').mockResolvedValueOnce('fresh.jpg')
+    decode.mockRejectedValueOnce(new Error('missing'))
     const show = vi.fn()
     requestRawPreview('p', 'photo', show)
-    await vi.advanceTimersByTimeAsync(0)
-    expect(show).toHaveBeenCalledWith({ status: 'failed' })
+    await vi.advanceTimersByTimeAsync(100)
+    expect(largePreview).toHaveBeenLastCalledWith('p', 'photo', 'refresh')
+    expect(show).toHaveBeenLastCalledWith({ status: 'ready', url: expect.stringContaining('fresh.jpg?rawRefresh=') })
   })
 })

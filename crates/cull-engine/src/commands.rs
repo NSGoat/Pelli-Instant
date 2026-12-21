@@ -252,7 +252,8 @@ pub fn dispatch(engine: &Arc<Engine>, host: &dyn Host, command: &str, args: &Val
             #[cfg(target_os = "macos")]
             if arg::<Option<bool>>(args, "appleRaw")?.unwrap_or(false) {
                 let cached_only = arg::<Option<bool>>(args, "cachedOnly")?.unwrap_or(false);
-                return ok(engine.apple_raw_preview(&project_id, &photo_id, cached_only)?);
+                let refresh = arg::<Option<bool>>(args, "refresh")?.unwrap_or(false);
+                return ok(engine.apple_raw_preview(&project_id, &photo_id, cached_only, refresh)?);
             }
             ok(engine.large_preview(&project_id, &photo_id)?)
         }

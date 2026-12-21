@@ -98,7 +98,7 @@ export function Loupe() {
   const toggleRawPreview = useWorkspaceStore((s) => s.toggleRawPreview)
   const canRender = photo?.kind === 'raw' && supportsRawPreview()
   const raw = useRawPreview(projectId, focusId, canRender && rawPreview)
-  const showCamera = !raw.checking && !raw.url
+  const showCamera = !raw.url
   const cameraUrl = useLargePreview(projectId, showCamera ? focusId : null, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
 
   const url = showCamera ? cameraUrl : raw.url
@@ -155,7 +155,7 @@ export function Loupe() {
           <ZoomableImage
             key={photo.id}
             src={url}
-            fallbackSrc={showCamera ? photo.thumbUrl : null}
+            fallbackSrc={photo.thumbUrl}
             photoWidth={photo.width}
             photoHeight={photo.height}
             zoom={zoom}

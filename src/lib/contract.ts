@@ -829,7 +829,7 @@ export interface CullApi {
 
   setMarks(projectId: string, photoIds: string[], patch: Partial<UserMark>): Promise<PhotoView[]>
   /** Camera by default. On macOS, 'cached' returns an existing RAW URL or an empty string without rendering. */
-  largePreview(projectId: string, photoId: string, appleRaw?: boolean | 'cached'): Promise<string>
+  largePreview(projectId: string, photoId: string, appleRaw?: boolean | 'cached' | 'refresh'): Promise<string>
   /** AI search, part of Plus: error `plusRequired` without it */
   search(projectId: string, query: string): Promise<SearchHit[]>
   /** statistics across every shoot, computed on this computer; `detail` only with Plus */
