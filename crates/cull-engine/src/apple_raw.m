@@ -1,9 +1,27 @@
-// Display only. The camera JPEG and the analysis pipeline never use this path.
 #import <CoreImage/CoreImage.h>
 #import <Foundation/Foundation.h>
 
-// Called on a blocking worker. Both paths belong to the engine. No objects
-// cross the FFI boundary, including on an unsupported camera or a decoding error.
+static NSData *renderJPEG(CIRAWFilter *raw) {
+    CGSize size = raw.nativeSize;
+    CGFloat longest = MAX(size.width, size.height);
+    if (longest <= 0) return nil;
+    raw.scaleFactor = MIN(1.0, 2560.0 / longest);
+    CIImage *image = raw.outputImage;
+    if (!image || CGRectIsEmpty(image.extent) || CGRectIsInfinite(image.extent)) return nil;
+    static CIContext *context;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        context = [CIContext contextWithOptions:@{kCIContextCacheIntermediates: @NO}];
+    });
+    CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    if (!srgb) return nil;
+    @try {
+        return [context JPEGRepresentationOfImage:image colorSpace:srgb options:@{}];
+    } @finally {
+        CGColorSpaceRelease(srgb);
+    }
+}
+
 int pelli_render_apple_raw(const char *source, const char *destination) {
     @autoreleasepool {
         @try {
@@ -12,27 +30,27 @@ int pelli_render_apple_raw(const char *source, const char *destination) {
                 NSURL *output = [NSURL fileURLWithFileSystemRepresentation:destination isDirectory:NO relativeToURL:nil];
                 CIRAWFilter *raw = [CIRAWFilter filterWithImageURL:input];
                 if (!raw) return 0;
-                CGSize size = raw.nativeSize;
-                CGFloat longest = MAX(size.width, size.height);
-                if (longest <= 0) return 0;
-                // Core Image applies the RAW orientation. Its previewImage can be
-                // the same monochrome JPEG that the user is switching away from.
-                raw.scaleFactor = MIN(1.0, 2560.0 / longest);
-                CIImage *image = raw.outputImage;
-                if (!image || CGRectIsEmpty(image.extent) || CGRectIsInfinite(image.extent)) return 0;
-                static CIContext *context;
-                static dispatch_once_t once;
-                dispatch_once(&once, ^{
-                    context = [CIContext contextWithOptions:@{kCIContextCacheIntermediates: @NO}];
-                });
-                CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-                if (!srgb) return 0;
-                NSData *jpeg;
-                @try {
-                    jpeg = [context JPEGRepresentationOfImage:image colorSpace:srgb options:@{}];
-                } @finally {
-                    CGColorSpaceRelease(srgb);
+                NSData *jpeg = nil;
+#if __MAC_OS_X_VERSION_MAX_ALLOWED >= 270000
+                if (@available(macOS 27.0, *)) {
+                    CIRAWDecoderVersion preferred = nil;
+                    if ([raw.supportedDecoderVersions containsObject:CIRAWDecoderVersion9]) {
+                        preferred = CIRAWDecoderVersion9;
+                    } else if ([raw.supportedDecoderVersions containsObject:CIRAWDecoderVersion9DNG]) {
+                        preferred = CIRAWDecoderVersion9DNG;
+                    }
+                    if (preferred) {
+                        @try {
+                            raw.decoderVersion = preferred;
+                            jpeg = renderJPEG(raw);
+                        } @catch (NSException *exception) {
+                            jpeg = nil;
+                        }
+                        if (!jpeg.length) raw = [CIRAWFilter filterWithImageURL:input];
+                    }
                 }
+#endif
+                if (!jpeg.length && raw) jpeg = renderJPEG(raw);
                 return jpeg.length && [jpeg writeToURL:output options:NSDataWritingAtomic error:nil];
             }
         } @catch (NSException *exception) {

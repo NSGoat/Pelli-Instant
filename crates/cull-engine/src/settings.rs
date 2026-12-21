@@ -51,7 +51,6 @@ pub struct AppSettings {
     pub telemetry: bool,
     /// The welcome tour is done.
     pub onboarded: bool,
-    /// Disk budget in decimal megabytes for developed Apple RAW previews only.
     pub raw_cache_mb: u32,
     /// Filled when sent to the UI.
     pub cache_dir: String,

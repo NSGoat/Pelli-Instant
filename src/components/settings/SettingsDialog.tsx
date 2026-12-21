@@ -183,7 +183,6 @@ function CachePanel() {
   const clearCache = useAppStore((s) => s.clearCache)
   const [confirm, setConfirm] = useState(false)
   const [clearing, setClearing] = useState(false)
-  // Previews may have been created or cleared since the settings were loaded.
   useEffect(() => {
     const before = useAppStore.getState().settings
     let active = true
@@ -202,6 +201,14 @@ function CachePanel() {
         <Button size="sm" variant="light" radius="lg" startContent={<FolderSearch className="size-4" />} onPress={() => void api().revealInFolder(settings.cacheDir)}>
           {isMac() ? t('common.revealInFinder') : t('common.revealInExplorer')}
         </Button>
+      </Row>
+      <Row label={t('settings.cache.size')} hint={t('settings.cache.clearHint')}>
+        <div className="flex items-center gap-3">
+          <span className="tabular text-sm font-semibold text-foreground">{formatBytes(settings.cacheSizeBytes)}</span>
+          <Button size="sm" variant="flat" radius="lg" isLoading={clearing} isDisabled={settings.cacheSizeBytes === 0} onPress={() => setConfirm(true)}>
+            {t('settings.cache.clear')}
+          </Button>
+        </div>
       </Row>
       {isMac() && (
         <Row label={t('settings.cache.rawLimit')} hint={t('settings.cache.rawHint')}>
@@ -232,14 +239,6 @@ function CachePanel() {
           </label>
         </Row>
       )}
-      <Row label={t('settings.cache.size')} hint={t('settings.cache.clearHint')}>
-        <div className="flex items-center gap-3">
-          <span className="tabular text-sm font-semibold text-foreground">{formatBytes(settings.cacheSizeBytes)}</span>
-          <Button size="sm" variant="flat" radius="lg" isLoading={clearing} isDisabled={settings.cacheSizeBytes === 0} onPress={() => setConfirm(true)}>
-            {t('settings.cache.clear')}
-          </Button>
-        </div>
-      </Row>
       <ConfirmDialog
         open={confirm}
         title={t('settings.cache.clear')}
