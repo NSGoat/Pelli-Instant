@@ -249,6 +249,9 @@ export const ja: Catalogue<typeof fr> = {
     failed: 'マークを保存できませんでした。もう一度お試しください。',
   },
   loupe: {
+    rawToggle: "JPEG / RAW を切り替え",
+    rawLoading: "Apple RAW を現像中…",
+    rawUnavailable: "RAW を利用できません。カメラの JPEG を表示します。",
     backToGrid: 'グリッドに戻る',
     position: '{index} / {total}',
     fit: '全体表示',
@@ -360,6 +363,8 @@ export const ja: Catalogue<typeof fr> = {
     compareHint: '好きな写真を比較するには、写真を選択し（{mod}＋クリック）、Cキーを押します。',
   },
   export: {
+    clearRaw: "書き出し後にプロジェクトの RAW キャッシュを削除",
+    clearRawFailed: "一部の RAW プレビューを削除できませんでした",
     title: 'セレクト結果を書き出す',
     cards: {
       xmp: 'Lightroom用のレーティング',
@@ -544,6 +549,8 @@ export const ja: Catalogue<typeof fr> = {
       autoAdvanceHint: '採用（↑またはP）、除外（↓またはX）、星、ラベルを付けると次の写真に進みます。',
     },
     cache: {
+      rawLimit: "RAW プレビューのキャッシュ上限",
+      rawHint: "全プロジェクトに適用。最後に表示した日時が古い順に削除します。最小 10 MB。",
       location: '場所',
       size: '使用容量',
       clear: 'キャッシュを消去',

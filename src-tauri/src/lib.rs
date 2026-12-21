@@ -33,6 +33,7 @@ const COMMANDS: &[&str] = &[
     "get_settings",
     "set_settings",
     "clear_cache",
+    "clear_raw_previews",
     "auth_status",
     "auth_start",
     "auth_poll",

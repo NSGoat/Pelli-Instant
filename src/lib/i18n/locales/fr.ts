@@ -240,7 +240,7 @@ export const fr = {
     failed: 'Impossible d’enregistrer le marquage. Réessayez.',
   },
   loupe: {
-    rawToggle: 'Basculer entre le JPEG du boîtier et le RAW Apple',
+    rawToggle: 'Basculer JPEG / RAW',
     rawLoading: 'Développement du RAW Apple…',
     rawUnavailable: 'RAW indisponible. Affichage du JPEG du boîtier.',
     backToGrid: 'Retour à la grille',
@@ -354,6 +354,8 @@ export const fr = {
     compareHint: 'Pour comparer n’importe quelles photos : sélectionnez-les ({mod}-clic), puis appuyez sur C.',
   },
   export: {
+    clearRaw: 'Vider le cache des aperçus RAW du projet après l’export',
+    clearRawFailed: 'Certains aperçus RAW n’ont pas pu être effacés',
     title: 'Exporter le tri',
     cards: {
       xmp: 'Notes pour Lightroom',
@@ -533,8 +535,10 @@ export const fr = {
     },
     cache: {
       location: 'Emplacement',
-      size: 'Espace utilisé',
-      clear: 'Vider le cache',
+      size: 'Cache total de l’application',
+      clear: 'Vider tout le cache',
+      rawLimit: 'Limite du cache des aperçus RAW',
+      rawHint: 'Commune à tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. Minimum 10 Mo.',
       clearHint: 'Les aperçus seront régénérés à la prochaine ouverture des projets. Vos photos ne sont pas touchées.',
       cleared: 'Cache vidé',
     },

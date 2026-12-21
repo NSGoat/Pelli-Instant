@@ -242,6 +242,9 @@ export const ru: Catalogue<typeof fr> = {
     failed: 'Не удалось сохранить отметку. Повторите попытку.',
   },
   loupe: {
+    rawToggle: "Переключить JPEG / RAW",
+    rawLoading: "Обработка Apple RAW…",
+    rawUnavailable: "RAW недоступен. Показан JPEG камеры.",
     backToGrid: 'К сетке',
     position: '{index} из {total}',
     fit: 'Вписать',
@@ -353,6 +356,8 @@ export const ru: Catalogue<typeof fr> = {
     compareHint: 'Чтобы сравнить любые кадры, выделите их щелчками с зажатой клавишей {mod}, затем нажмите C.',
   },
   export: {
+    clearRaw: "Очистить кеш RAW проекта после экспорта",
+    clearRawFailed: "Не удалось удалить некоторые превью RAW",
     title: 'Экспорт результатов отбора',
     cards: {
       xmp: 'Рейтинги для Lightroom',
@@ -536,6 +541,8 @@ export const ru: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Программа переходит к следующему кадру после клавиш ↑ или P, ↓ или X, а также после установки звёзд или цветовой метки.',
     },
     cache: {
+      rawLimit: "Лимит кеша превью RAW",
+      rawHint: "Для всех проектов. Сначала удаляются давно не просмотренные превью. Минимум 10 МБ.",
       location: 'Расположение',
       size: 'Занято места',
       clear: 'Очистить кэш',

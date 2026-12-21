@@ -242,7 +242,7 @@ export const es: Catalogue<typeof fr> = {
     failed: 'No se pudo guardar la marca. Inténtalo de nuevo.',
   },
   loupe: {
-    rawToggle: 'Alternar entre JPEG de cámara y RAW de Apple',
+    rawToggle: 'Alternar JPEG / RAW',
     rawLoading: 'Procesando RAW de Apple…',
     rawUnavailable: 'RAW no disponible. Se muestra el JPEG de la cámara.',
     backToGrid: 'Volver a la cuadrícula',
@@ -356,6 +356,8 @@ export const es: Catalogue<typeof fr> = {
     compareHint: 'Para comparar cualquier foto: selecciónalas ({mod}-clic) y pulsa C.',
   },
   export: {
+    clearRaw: 'Vaciar la caché de vistas previas RAW del proyecto tras exportar',
+    clearRawFailed: 'No se pudieron borrar todas las vistas previas RAW',
     title: 'Exportar la selección',
     cards: {
       xmp: 'Valoraciones para Lightroom',
@@ -535,8 +537,10 @@ export const es: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Ubicación',
-      size: 'Espacio utilizado',
-      clear: 'Vaciar la caché',
+      size: 'Caché total de la aplicación',
+      clear: 'Vaciar toda la caché',
+      rawLimit: 'Límite de caché de vistas previas RAW',
+      rawHint: 'Se comparte entre proyectos. Se eliminan primero las vistas previas que llevan más tiempo sin verse. Mínimo 10 MB.',
       clearHint: 'Las vistas previas se regenerarán la próxima vez que abras los proyectos. Tus fotos no se tocan.',
       cleared: 'Caché vaciada',
     },

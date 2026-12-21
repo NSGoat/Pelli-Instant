@@ -94,11 +94,13 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | <kbd>C</kbd> | Comparer |
 | <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Gros plan du visage principal : yeux, visage ou tête / visage suivant |
 | <kbd>Z</kbd> | Zoom 100 % |
-| <kbd>R</kbd> | Basculer entre le JPEG du boîtier et le RAW Apple dans la loupe (macOS, fichiers RAW compatibles) |
+| <kbd>R</kbd> | Basculer JPEG / RAW dans la loupe (macOS) |
 | <kbd>F</kbd> | Plein écran, la photo seule (<kbd>Échap</kbd> pour sortir) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | Recherche IA (Plus) |
 | <kbd>⌘</kbd> <kbd>E</kbd> | Exporter |
 | <kbd>?</kbd> | Tous les raccourcis |
+
+Sur macOS, **R** dans la loupe affiche un rendu en couleur des fichiers RAW compatibles. **Réglages → Cache** limite ces aperçus à 500 Mo par défaut pour tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. À l’export, vous pouvez vider le cache des aperçus RAW du projet en cours une fois l’export réussi.
 
 Sous Windows, <kbd>Ctrl</kbd> remplace <kbd>⌘</kbd>. Sur un clavier AZERTY, les chiffres se tapent sans <kbd>Maj</kbd>.
 

@@ -242,7 +242,7 @@ export const pt: Catalogue<typeof fr> = {
     failed: 'Não foi possível salvar a marcação. Tente novamente.',
   },
   loupe: {
-    rawToggle: 'Alternar entre JPEG da câmera e RAW da Apple',
+    rawToggle: 'Alternar JPEG / RAW',
     rawLoading: 'Processando RAW da Apple…',
     rawUnavailable: 'RAW indisponível. Exibindo o JPEG da câmera.',
     backToGrid: 'Voltar à grade',
@@ -356,6 +356,8 @@ export const pt: Catalogue<typeof fr> = {
     compareHint: 'Para comparar quaisquer fotos: selecione-as ({mod}-clique) e pressione C.',
   },
   export: {
+    clearRaw: 'Limpar cache de prévias RAW do projeto após exportar',
+    clearRawFailed: 'Não foi possível limpar todas as prévias RAW',
     title: 'Exportar a seleção',
     cards: {
       xmp: 'Classificações para o Lightroom',
@@ -535,8 +537,10 @@ export const pt: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Local',
-      size: 'Espaço usado',
-      clear: 'Limpar o cache',
+      size: 'Cache total do aplicativo',
+      clear: 'Limpar todo o cache',
+      rawLimit: 'Limite do cache de prévias RAW',
+      rawHint: 'Compartilhado entre projetos. As prévias há mais tempo sem visualização são removidas primeiro. Mínimo de 10 MB.',
       clearHint: 'As prévias serão geradas de novo na próxima vez que você abrir os projetos. Suas fotos não são alteradas.',
       cleared: 'Cache limpo',
     },

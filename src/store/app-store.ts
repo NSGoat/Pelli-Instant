@@ -14,7 +14,7 @@ export type Dialog = 'settings' | 'export' | 'shortcuts' | 'preAnalysis'
 export type SettingsTab = 'plus' | 'general' | 'analysis' | 'advisor' | 'privacy' | 'cache' | 'about'
 
 /** Settings the interface changes itself (the engine keeps the cache's own). */
-export type SettingsPatch = Partial<Pick<AppSettings, 'theme' | 'language' | 'acceleration' | 'background' | 'precision' | 'cull' | 'telemetry' | 'onboarded'>>
+export type SettingsPatch = Partial<Pick<AppSettings, 'theme' | 'language' | 'acceleration' | 'background' | 'precision' | 'cull' | 'telemetry' | 'onboarded' | 'rawCacheMb'>>
 
 export interface OpenError {
   code: string
