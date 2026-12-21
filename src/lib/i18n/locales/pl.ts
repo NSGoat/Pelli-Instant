@@ -262,6 +262,9 @@ export const pl: Catalogue<typeof fr> = {
     failed: 'Nie udało się zapisać oznaczenia. Spróbuj ponownie.',
   },
   loupe: {
+    rawToggle: 'Przełącz między JPEG z aparatu a Apple RAW',
+    rawLoading: 'Wywoływanie Apple RAW…',
+    rawUnavailable: 'RAW niedostępny. Wyświetlono JPEG z aparatu.',
     backToGrid: 'Wróć do siatki',
     position: '{index} z {total}',
     fit: 'Dopasuj',

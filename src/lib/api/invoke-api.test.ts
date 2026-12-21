@@ -19,6 +19,7 @@ describe('command transport', () => {
     await api.startAnalysis('p1', DEFAULT_SETTINGS)
     await api.setSettings({ theme: 'light' })
     await api.largePreview('p1', 'a')
+    await api.largePreview('p1', 'b', true)
     await api.appInfo()
     await api.installUpdate()
     await api.plusOffer('fr')
@@ -32,6 +33,7 @@ describe('command transport', () => {
       [COMMANDS.startAnalysis, { projectId: 'p1', settings: DEFAULT_SETTINGS }],
       [COMMANDS.setSettings, { patch: { theme: 'light' } }],
       [COMMANDS.largePreview, { projectId: 'p1', photoId: 'a' }],
+      [COMMANDS.largePreview, { projectId: 'p1', photoId: 'b', appleRaw: true }],
       [COMMANDS.appInfo, {}],
       [COMMANDS.installUpdate, {}],
       ['plus_offer', { lang: 'fr' }],

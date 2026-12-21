@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion'
 import { AdvisorChat } from '@/components/advisor/AdvisorChat'
 import { MarkFlash } from '@/components/review/MarkFlash'
 import { useElementSize } from '@/hooks/use-element-size'
+import { supportsRawPreview, useRawPreview } from '@/hooks/use-raw-preview'
 import { useLargePreview } from '@/hooks/use-large-preview'
 import { closeUpFaceIndex, zoomTarget } from '@/hooks/use-workspace-keyboard'
 import { cn } from '@/lib/cn'
@@ -93,7 +94,14 @@ export function Loupe() {
   const chatting = useAdvisorStore((s) => s.chat !== null && s.chat.photoId === focusId)
   const chrome = useIdleChrome(fullscreen)
   const index = focusSlot ? ids.indexOf(focusSlot) : -1
-  const url = useLargePreview(projectId, focusId, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
+  const rawPreview = useWorkspaceStore((s) => s.rawPreview)
+  const toggleRawPreview = useWorkspaceStore((s) => s.toggleRawPreview)
+  const canRender = photo?.kind === 'raw' && supportsRawPreview()
+  const raw = useRawPreview(projectId, focusId, canRender && rawPreview)
+  const cameraUrl = useLargePreview(projectId, focusId, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
+
+  const url = raw.url ?? cameraUrl
+  const notice = raw.failed ? t('loupe.rawUnavailable') : raw.loading ? t('loupe.rawLoading') : null
 
   // The large close-up, when the fitted photo leaves room for it.
   const closeUpOpen = usePrefsStore((s) => s.closeUpOpen)
@@ -171,8 +179,8 @@ export function Loupe() {
               onZoom={() => zoomOnFace(faceIndex)}
             />
           )}
-          {!url && chrome.shown && (
-            <span style={{ left: `calc(50% + ${closeUpInset / 2}px)` }} className="pointer-events-none absolute top-4 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white/80 backdrop-blur-md">{t('loupe.loading')}</span>
+          {(notice || (!url && chrome.shown)) && (
+            <span role="status" style={{ left: `calc(50% + ${closeUpInset / 2}px)` }} className="pointer-events-none absolute top-4 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white/80 backdrop-blur-md">{notice ?? t('loupe.loading')}</span>
           )}
           {!zoom.active && chrome.shown && (
             <>
@@ -238,6 +246,19 @@ export function Loupe() {
               <span className="mx-1 h-6 w-px bg-white/10" aria-hidden />
               <MarkControls photo={photo} />
               <span className="mx-1 h-6 w-px bg-white/10" aria-hidden />
+              {canRender && (
+                <button
+                  type="button"
+                  aria-label={t('loupe.rawToggle')}
+                  aria-pressed={rawPreview}
+                  aria-keyshortcuts="R"
+                  title={`${t('loupe.rawToggle')} (R)`}
+                  onClick={toggleRawPreview}
+                  className={cn('focus-ring h-9 rounded-full px-3 text-xs font-semibold tabular transition-colors', raw.url ? 'bg-white text-[#141414]' : 'text-white/80 hover:bg-white/10')}
+                >
+                  {raw.url ? 'RAW' : 'JPEG'}
+                </button>
+              )}
               <button
                 type="button"
                 aria-pressed={zoom.active}

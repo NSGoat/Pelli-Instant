@@ -242,6 +242,9 @@ export const en: Catalogue<typeof fr> = {
     failed: 'Could not save the mark. Please try again.',
   },
   loupe: {
+    rawToggle: 'Switch between camera JPEG and Apple RAW',
+    rawLoading: 'Rendering Apple RAW…',
+    rawUnavailable: 'RAW unavailable. Showing the camera JPEG.',
     backToGrid: 'Back to grid',
     position: '{index} of {total}',
     fit: 'Fit',

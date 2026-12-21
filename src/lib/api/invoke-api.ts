@@ -62,7 +62,8 @@ export function createInvokeApi(rawInvoke: Invoke, on: Subscribe): CullApi {
     recompute: (projectId, settings) => call(COMMANDS.recompute, { projectId, settings }),
 
     setMarks: (projectId, photoIds, patch) => call(COMMANDS.setMarks, { projectId, photoIds, patch }),
-    largePreview: (projectId, photoId) => call(COMMANDS.largePreview, { projectId, photoId }),
+    largePreview: (projectId, photoId, appleRaw) =>
+      call(COMMANDS.largePreview, appleRaw ? { projectId, photoId, appleRaw } : { projectId, photoId }),
     search: (projectId, query) => call(COMMANDS.search, { projectId, query }),
     statsOverview: () => call(COMMANDS.statsOverview),
 

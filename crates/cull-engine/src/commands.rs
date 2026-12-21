@@ -242,7 +242,13 @@ pub fn dispatch(engine: &Arc<Engine>, host: &dyn Host, command: &str, args: &Val
             ok(engine.set_marks(&arg::<String>(args, "projectId")?, &ids, patch)?)
         }
         "large_preview" => {
-            ok(engine.large_preview(&arg::<String>(args, "projectId")?, &arg::<String>(args, "photoId")?)?)
+            let project_id = arg::<String>(args, "projectId")?;
+            let photo_id = arg::<String>(args, "photoId")?;
+            #[cfg(target_os = "macos")]
+            if arg::<Option<bool>>(args, "appleRaw")?.unwrap_or(false) {
+                return ok(engine.apple_raw_preview(&project_id, &photo_id)?);
+            }
+            ok(engine.large_preview(&project_id, &photo_id)?)
         }
         "search" => ok(engine.search(&arg::<String>(args, "projectId")?, &arg::<String>(args, "query")?)?),
         "stats_overview" => ok(engine.stats_overview()?),

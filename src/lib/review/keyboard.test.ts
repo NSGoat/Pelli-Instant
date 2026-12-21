@@ -87,6 +87,14 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut(key('x'), 'loupe')).toEqual({ type: 'flag', flag: 'reject' })
   })
 
+  it('reserves R for the loupe and leaves command shortcuts alone', () => {
+    expect(resolveShortcut(key('r'), 'loupe')).toEqual({ type: 'toggleRaw' })
+    expect(resolveShortcut(key('R'), 'loupe')).toEqual({ type: 'toggleRaw' })
+    expect(resolveShortcut(key('r'), 'grid')).toBeNull()
+    expect(resolveShortcut(key('r'), 'compare')).toBeNull()
+    expect(resolveShortcut(key('r', { metaKey: true }), 'loupe')).toBeNull()
+  })
+
   it('maps navigation and views', () => {
     expect(resolveShortcut(key('ArrowRight'), 'grid')).toEqual({ type: 'move', dir: 'right' })
     expect(resolveShortcut(key('ArrowDown'), 'grid')).toEqual({ type: 'move', dir: 'down' })

@@ -242,6 +242,9 @@ export const nl: Catalogue<typeof fr> = {
     failed: 'De markering kon niet worden opgeslagen. Probeer het opnieuw.',
   },
   loupe: {
+    rawToggle: 'Wisselen tussen camera-JPEG en Apple RAW',
+    rawLoading: 'Apple RAW wordt verwerkt…',
+    rawUnavailable: 'RAW niet beschikbaar. De JPEG van de camera wordt getoond.',
     backToGrid: 'Terug naar raster',
     position: '{index} van {total}',
     fit: 'Passend',
