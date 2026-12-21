@@ -25,15 +25,25 @@ export function requestRawPreview(projectId: string, photoId: string, show: (pre
     if (active) show({ status: 'ready', url })
   }
 
-  void api().largePreview(projectId, photoId, 'cached').then((url) => {
-    if (!active) return
-    if (url) return display(url)
+  const render = (refresh: boolean) => {
     show({ status: 'loading' })
     timer = setTimeout(() => {
       pending = pending.then(async () => {
-        if (active) await display(await api().largePreview(projectId, photoId, true))
+        if (!active) return
+        const url = await api().largePreview(projectId, photoId, refresh ? 'refresh' : true)
+        await display(refresh && url ? `${url}${url.includes('?') ? '&' : '?'}rawRefresh=${Date.now()}` : url)
       }).catch(failed)
     }, 100)
+  }
+
+  void api().largePreview(projectId, photoId, 'cached').then(async (url) => {
+    if (!active) return
+    if (!url) return render(false)
+    try {
+      await display(url)
+    } catch {
+      if (active) render(true)
+    }
   }).catch(failed)
 
   return () => {

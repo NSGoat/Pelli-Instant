@@ -134,7 +134,13 @@ impl Engine {
         Ok(())
     }
 
-    pub(crate) fn apple_raw_preview(&self, project_id: &str, photo_id: &str, cached_only: bool) -> Result<String> {
+    pub(crate) fn apple_raw_preview(
+        &self,
+        project_id: &str,
+        photo_id: &str,
+        cached_only: bool,
+        refresh: bool,
+    ) -> Result<String> {
         let _guard = (!cached_only).then(|| self.raw_cache.renderer.lock());
         let state = self.state(project_id)?;
         let source = state
@@ -147,6 +153,13 @@ impl Engine {
 
         let dir = self.project_cache_dir(project_id);
         let cached = dir.join(format!("{photo_id}.apple-v2-{}-{}.jpg", source.modified_ms, source.size));
+        if refresh && !cached_only {
+            match fs::remove_file(&cached) {
+                Ok(()) => (),
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => (),
+                Err(e) => return Err(EngineError::io(&cached, e)),
+            }
+        }
         if !self.raw_cache.touch(self.cache_dir(), &cached, self.raw_budget()) {
             if cached_only {
                 return Ok(String::new());
@@ -221,17 +234,17 @@ mod tests {
         for path in [&thumb, &camera] {
             fs::write(path, b"preserve").unwrap();
         }
-        assert_eq!(engine.apple_raw_preview(&project, &asset.id, true).unwrap(), "");
+        assert_eq!(engine.apple_raw_preview(&project, &asset.id, true, false).unwrap(), "");
         let cached =
             dir.join(format!("{}.apple-v2-{}-{}.jpg", asset.id, asset.primary.modified_ms, asset.primary.size));
         fs::write(&cached, b"cached").unwrap();
-        let url = engine.apple_raw_preview(&project, &asset.id, true).unwrap();
+        let url = engine.apple_raw_preview(&project, &asset.id, true, false).unwrap();
         assert_eq!(url, engine.url_for(&cached));
-        assert_eq!(engine.apple_raw_preview(&project, &asset.id, false).unwrap(), url);
+        assert_eq!(engine.apple_raw_preview(&project, &asset.id, false, false).unwrap(), url);
         engine.clear_raw_previews(&project).unwrap();
         assert!(!cached.exists() && !old.exists());
         assert!(thumb.exists() && camera.exists() && original.exists() && other.exists());
-        assert_eq!(engine.apple_raw_preview(&project, &asset.id, true).unwrap(), "");
+        assert_eq!(engine.apple_raw_preview(&project, &asset.id, true, false).unwrap(), "");
     }
 
     #[test]
