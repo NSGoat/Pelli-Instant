@@ -249,6 +249,9 @@ export const tr: Catalogue<typeof fr> = {
     failed: 'İşaret kaydedilemedi. Lütfen yeniden deneyin.',
   },
   loupe: {
+    rawToggle: "JPEG / RAW arasında geçiş",
+    rawLoading: "Apple RAW işleniyor…",
+    rawUnavailable: "RAW kullanılamıyor. Kameranın JPEG görüntüsü gösteriliyor.",
     backToGrid: 'Izgaraya dön',
     position: '{index} / {total}',
     fit: 'Sığdır',
@@ -360,6 +363,8 @@ export const tr: Catalogue<typeof fr> = {
     compareHint: 'İstediğiniz fotoğrafları karşılaştırmak için onları seçin ({mod}+tıklama), ardından C tuşuna basın.',
   },
   export: {
+    clearRaw: "Dışa aktarmadan sonra projenin RAW önbelleğini temizle",
+    clearRawFailed: "Bazı RAW önizlemeleri temizlenemedi",
     title: 'Ayıklamayı dışa aktar',
     cards: {
       xmp: 'Lightroom için derecelendirmeler',
@@ -544,6 +549,8 @@ export const tr: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Tut (↑ ya da P), ele (↓ ya da X), yıldız ve etiketler sonraki fotoğrafa geçer.',
     },
     cache: {
+      rawLimit: "RAW önizleme önbelleği sınırı",
+      rawHint: "Tüm projeler için geçerlidir. En uzun süredir görüntülenmeyen önizlemeler önce silinir. En az 10 MB.",
       location: 'Konum',
       size: 'Kullanılan alan',
       clear: 'Önbelleği temizle',

@@ -1,8 +1,9 @@
-import { Button, Modal, ModalBody, ModalContent, ModalFooter, Spinner } from '@heroui/react'
+import { Button, Checkbox, Modal, ModalBody, ModalContent, ModalFooter, Spinner } from '@heroui/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ExternalLink, FolderInput, FolderOpen, HardDrive, Images, Tags, UploadCloud, type LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { DECISION_BG } from '@/components/ui/Decision'
+import { supportsRawPreview } from '@/hooks/use-raw-preview'
 import type { ExportOptions, UploadRequest } from '@/lib/contract'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -160,6 +161,8 @@ function ExportContent({ onClose }: { onClose: () => void }) {
   const run = useExportStore((s) => s.run)
   const signInError = useExportStore((s) => s.signInError)
   const [options, setOptions] = useState<ExportOptions>(remembered?.options ?? DEFAULT_EXPORT)
+  // One export only. Never remember this choice across projects.
+  const [clearRaw, setClearRaw] = useState(false)
   const [uploadOn, setUploadOn] = useState(remembered?.upload ?? false)
   const [gallery, setGallery] = useState<GalleryChoice>({
     mode: remembered?.gallery.mode ?? 'new',
@@ -231,6 +234,7 @@ function ExportContent({ onClose }: { onClose: () => void }) {
   const set = <K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => setOptions((o) => ({ ...o, [key]: value }))
   const galleryName = choice.mode === 'new' ? choice.title.trim() : (galleries?.find((g) => g.id === choice.galleryId)?.title ?? '')
   const toSend = choice.which === 'selected' ? counts.selected : counts.selected + counts.toReview
+  const canClearRaw = counts.raw > 0 && supportsRawPreview()
   // XMP sidecars only go next to RAW files: without RAW the output does not apply.
   const xmpOn = options.xmp.enabled && counts.raw > 0
   const localOn = xmpOn || options.copySelected.enabled || options.moveRejected.enabled
@@ -255,10 +259,12 @@ function ExportContent({ onClose }: { onClose: () => void }) {
       : null
     const mapping = xmpExportMapping(usePrefsStore.getState().xmpMapping, useI18nStore.getState().language)
     const revealPath = options.copySelected.enabled && options.copySelected.destination ? options.copySelected.destination : project.rootPath
+    setClearRaw(false)
     void run(project.id, { ...options, fileList: false, xmp: { ...options.xmp, ...mapping, enabled: xmpOn } }, request, {
       revealPath,
       rejectsFolder: options.moveRejected.folderName,
       xmp: xmpOn,
+      clearRaw: canClearRaw && clearRaw,
     })
   }
 
@@ -387,7 +393,14 @@ function ExportContent({ onClose }: { onClose: () => void }) {
       </ModalBody>
 
       <ModalFooter className="items-center px-7 pb-6 pt-2 [@media(max-height:760px)]:pb-4">
-        <p className={cn('mr-auto text-xs', problem ? 'text-warning' : 'text-default-400')}>{problem}</p>
+        <div className="mr-auto min-w-0">
+          {canClearRaw && (
+            <Checkbox size="sm" isSelected={clearRaw} onValueChange={setClearRaw} classNames={{ label: 'text-xs text-default-500' }}>
+              {t('export.clearRaw')}
+            </Checkbox>
+          )}
+          {problem && <p className="text-xs text-warning">{problem}</p>}
+        </div>
         <Button radius="full" variant="light" className="h-11 px-5 text-default-500" onPress={onClose}>
           {t('common.cancel')}
         </Button>

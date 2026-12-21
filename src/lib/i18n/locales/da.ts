@@ -249,6 +249,9 @@ export const da: Catalogue<typeof fr> = {
     failed: 'Markeringen kunne ikke gemmes. Prøv igen.',
   },
   loupe: {
+    rawToggle: "Skift JPEG / RAW",
+    rawLoading: "Behandler Apple RAW…",
+    rawUnavailable: "RAW er ikke tilgængelig. Kameraets JPEG vises.",
     backToGrid: 'Tilbage til gitteret',
     position: '{index} af {total}',
     fit: 'Tilpas',
@@ -360,6 +363,8 @@ export const da: Catalogue<typeof fr> = {
     compareHint: 'Sådan sammenligner du vilkårlige billeder: Markér dem ({mod}-klik), og tryk på C.',
   },
   export: {
+    clearRaw: "Ryd projektets RAW-cache efter eksport",
+    clearRawFailed: "Nogle RAW-forhåndsvisninger kunne ikke ryddes",
     title: 'Eksportér udvalget',
     cards: {
       xmp: 'Bedømmelser til Lightroom',
@@ -544,6 +549,8 @@ export const da: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Behold (↑ eller P), afvis (↓ eller X), stjerner og etiketter går videre til næste billede.',
     },
     cache: {
+      rawLimit: "Grænse for RAW-cache",
+      rawHint: "Gælder alle projekter. De ældst viste forhåndsvisninger fjernes først. Minimum 10 MB.",
       location: 'Placering',
       size: 'Brugt plads',
       clear: 'Ryd cache',

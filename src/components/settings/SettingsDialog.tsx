@@ -1,7 +1,7 @@
 import { Button, Modal, ModalBody, ModalContent } from '@heroui/react'
 import { Toggle } from '@/components/ui/Toggle'
 import { Database, ExternalLink, FolderSearch, Github, Info, Lightbulb, PlayCircle, RotateCcw, ScanEye, ShieldCheck, SlidersHorizontal, Sparkles, Volume2, type LucideIcon } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { AdvisorSettings } from '@/components/advisor/AdvisorSettings'
 import { SensitivityPicker } from '@/components/analysis/SensitivityPicker'
 import { CriteriaList } from '@/components/criteria/CriteriaList'
@@ -179,9 +179,21 @@ function AnalysisPanel() {
 function CachePanel() {
   const t = useT()
   const settings = useAppStore((s) => s.settings)
+  const update = useAppStore((s) => s.updateSettings)
   const clearCache = useAppStore((s) => s.clearCache)
   const [confirm, setConfirm] = useState(false)
   const [clearing, setClearing] = useState(false)
+  // Previews may have been created or cleared since the settings were loaded.
+  useEffect(() => {
+    const before = useAppStore.getState().settings
+    let active = true
+    void api().getSettings().then(({ cacheSizeBytes }) => {
+      if (active && before && useAppStore.getState().settings === before) {
+        useAppStore.setState({ settings: { ...before, cacheSizeBytes } })
+      }
+    }).catch(() => { /* Keep the previous size if the refresh fails. */ })
+    return () => { active = false }
+  }, [])
   if (!settings) return null
   return (
     <div>
@@ -191,6 +203,35 @@ function CachePanel() {
           {isMac() ? t('common.revealInFinder') : t('common.revealInExplorer')}
         </Button>
       </Row>
+      {isMac() && (
+        <Row label={t('settings.cache.rawLimit')} hint={t('settings.cache.rawHint')}>
+          <label className="flex items-center gap-2 text-xs text-default-500">
+            <input
+              key={settings.rawCacheMb}
+              type="number"
+              min={10}
+              max={4294967295}
+              defaultValue={settings.rawCacheMb}
+              aria-label={t('settings.cache.rawLimit')}
+              className="focus-ring tabular w-24 rounded-lg bg-default-100 px-2 py-1.5 text-right text-sm text-foreground"
+              onBlur={({ currentTarget: input }) => {
+                const mb = input.valueAsNumber
+                if (!input.validity.valid || !Number.isInteger(mb)) input.value = String(settings.rawCacheMb)
+                else if (mb !== settings.rawCacheMb) void update({ rawCacheMb: mb })
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') event.currentTarget.blur()
+                if (event.key === 'Escape') {
+                  event.stopPropagation()
+                  event.currentTarget.value = String(settings.rawCacheMb)
+                  event.currentTarget.blur()
+                }
+              }}
+            />
+            MB
+          </label>
+        </Row>
+      )}
       <Row label={t('settings.cache.size')} hint={t('settings.cache.clearHint')}>
         <div className="flex items-center gap-3">
           <span className="tabular text-sm font-semibold text-foreground">{formatBytes(settings.cacheSizeBytes)}</span>

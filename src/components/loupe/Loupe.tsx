@@ -98,9 +98,11 @@ export function Loupe() {
   const toggleRawPreview = useWorkspaceStore((s) => s.toggleRawPreview)
   const canRender = photo?.kind === 'raw' && supportsRawPreview()
   const raw = useRawPreview(projectId, focusId, canRender && rawPreview)
-  const cameraUrl = useLargePreview(projectId, focusId, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
+  // A RAW hit skips both camera layers, including the monochrome thumbnail.
+  const showCamera = !raw.checking && !raw.url
+  const cameraUrl = useLargePreview(projectId, showCamera ? focusId : null, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
 
-  const url = raw.url ?? cameraUrl
+  const url = showCamera ? cameraUrl : raw.url
   const notice = raw.failed ? t('loupe.rawUnavailable') : raw.loading ? t('loupe.rawLoading') : null
 
   // The large close-up, when the fitted photo leaves room for it.
@@ -154,7 +156,7 @@ export function Loupe() {
           <ZoomableImage
             key={photo.id}
             src={url}
-            fallbackSrc={photo.thumbUrl}
+            fallbackSrc={showCamera ? photo.thumbUrl : null}
             photoWidth={photo.width}
             photoHeight={photo.height}
             zoom={zoom}
@@ -179,7 +181,7 @@ export function Loupe() {
               onZoom={() => zoomOnFace(faceIndex)}
             />
           )}
-          {(notice || (!url && chrome.shown)) && (
+          {(notice || (!url && !raw.checking && chrome.shown)) && (
             <span role="status" style={{ left: `calc(50% + ${closeUpInset / 2}px)` }} className="pointer-events-none absolute top-4 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white/80 backdrop-blur-md">{notice ?? t('loupe.loading')}</span>
           )}
           {!zoom.active && chrome.shown && (
@@ -254,9 +256,9 @@ export function Loupe() {
                   aria-keyshortcuts="R"
                   title={`${t('loupe.rawToggle')} (R)`}
                   onClick={toggleRawPreview}
-                  className={cn('focus-ring h-9 rounded-full px-3 text-xs font-semibold tabular transition-colors', raw.url ? 'bg-white text-[#141414]' : 'text-white/80 hover:bg-white/10')}
+                  className={cn('focus-ring h-9 rounded-full px-3 text-xs font-semibold tabular transition-colors', !showCamera ? 'bg-white text-[#141414]' : 'text-white/80 hover:bg-white/10')}
                 >
-                  {raw.url ? 'RAW' : 'JPEG'}
+                  {showCamera ? 'JPEG' : 'RAW'}
                 </button>
               )}
               <button

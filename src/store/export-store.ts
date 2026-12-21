@@ -17,6 +17,7 @@ export interface ExportContext {
   rejectsFolder: string
   /** XMP sidecars were asked for (the Lightroom hint) */
   xmp: boolean
+  clearRaw?: boolean
 }
 
 interface ExportState {
@@ -71,6 +72,16 @@ export function uploadErrorText(code: string | null, message: string | null): st
   return t('export.uploadError', { message: message || code || '' })
 }
 
+// An optional cleanup failure must never turn a successful export into a failure.
+async function clearAfterExport(projectId: string, context: ExportContext | null, report: ExportReport | null) {
+  if (!context?.clearRaw || report?.errors.length !== 0) return
+  try {
+    await api().clearRawPreviews(projectId)
+  } catch {
+    notify({ title: t('export.clearRawFailed'), tone: 'warning' })
+  }
+}
+
 /** Back to the dialog, to see how the upload went. */
 function showReport() {
   useExportStore.getState().show()
@@ -93,6 +104,7 @@ export const useExportStore = create<ExportState>((set, get) => ({
         set({ phase: 'uploading', upload: null })
         await api().uploadToPelli(projectId, upload)
       } else {
+        await clearAfterExport(projectId, context, report)
         set({ phase: 'done' })
         playSound('exportDone')
       }
@@ -160,6 +172,7 @@ export const useExportStore = create<ExportState>((set, get) => ({
 
   onUploadDone: (report) => {
     if (report.projectId !== get().projectId || get().phase !== 'uploading') return
+    if (report.failed === 0) void clearAfterExport(report.projectId, get().context, get().report)
     set({ phase: 'done', uploadReport: report })
     playSound('exportDone')
     if (!get().background) return
