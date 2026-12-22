@@ -108,6 +108,7 @@ export const pt: Catalogue<typeof fr> = {
     back: 'Voltar aos projetos',
   },
   review: {
+    folderUnavailable: "Pasta de origem indispon\u00edvel. Reconecte a unidade ou verifique o local da pasta.",
     chips: { all: 'Todas' },
     backToProjects: 'Projetos',
     tabs: {

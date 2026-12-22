@@ -16,6 +16,7 @@ describe('command transport', () => {
     )
     await api.openFolder('/photos', true)
     await api.setMarks('p1', ['a', 'b'], { flag: 'pick' })
+    await api.projectFolderAvailable('p1')
     await api.startAnalysis('p1', DEFAULT_SETTINGS)
     await api.setSettings({ theme: 'light' })
     await api.largePreview('p1', 'a')
@@ -29,6 +30,7 @@ describe('command transport', () => {
     expect(calls).toEqual([
       [COMMANDS.openFolder, { path: '/photos', recursive: true }],
       [COMMANDS.setMarks, { projectId: 'p1', photoIds: ['a', 'b'], patch: { flag: 'pick' } }],
+      [COMMANDS.projectFolderAvailable, { projectId: 'p1' }],
       [COMMANDS.startAnalysis, { projectId: 'p1', settings: DEFAULT_SETTINGS }],
       [COMMANDS.setSettings, { patch: { theme: 'light' } }],
       [COMMANDS.largePreview, { projectId: 'p1', photoId: 'a' }],

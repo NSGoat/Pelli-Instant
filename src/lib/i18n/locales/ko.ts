@@ -113,6 +113,7 @@ export const ko: Catalogue<typeof fr> = {
     back: '프로젝트로 돌아가기',
   },
   review: {
+    folderUnavailable: "\uc6d0\ubcf8 \ud3f4\ub354\uc5d0 \uc811\uadfc\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \ub4dc\ub77c\uc774\ube0c\ub97c \ub2e4\uc2dc \uc5f0\uacb0\ud558\uac70\ub098 \ud3f4\ub354 \uc704\uce58\ub97c \ud655\uc778\ud558\uc138\uc694.",
     chips: {
       all: '전체',
     },

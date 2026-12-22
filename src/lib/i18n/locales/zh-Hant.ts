@@ -113,6 +113,7 @@ export const zhHant: Catalogue<typeof fr> = {
     back: '返回專案',
   },
   review: {
+    folderUnavailable: "\u7121\u6cd5\u5b58\u53d6\u4f86\u6e90\u8cc7\u6599\u593e\u3002\u8acb\u91cd\u65b0\u9023\u63a5\u78c1\u789f\u6a5f\u6216\u6aa2\u67e5\u8cc7\u6599\u593e\u4f4d\u7f6e\u3002",
     chips: {
       all: '全部',
     },

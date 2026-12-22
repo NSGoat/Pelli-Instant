@@ -982,6 +982,7 @@ export function createMockApi(options: MockOptions = {}): CullApi {
     advisorChatCancel: () => respond(() => advisor.chatCancel(), 10),
 
     pickFolder: () => respond(NEW_FOLDER.rootPath, 350),
+    projectFolderAvailable: async () => true,
     listProjects: async () => {
       await wait(latency)
       const list = [...projects.values()].sort((a, b) => b.lastOpenedAt - a.lastOpenedAt)

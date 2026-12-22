@@ -108,6 +108,7 @@ export const zh: Catalogue<typeof fr> = {
     back: '返回项目列表',
   },
   review: {
+    folderUnavailable: "\u65e0\u6cd5\u8bbf\u95ee\u6e90\u6587\u4ef6\u5939\u3002\u8bf7\u91cd\u65b0\u8fde\u63a5\u9a71\u52a8\u5668\u6216\u68c0\u67e5\u6587\u4ef6\u5939\u4f4d\u7f6e\u3002",
     chips: { all: '全部' },
     backToProjects: '项目',
     tabs: {

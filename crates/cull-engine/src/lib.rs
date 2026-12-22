@@ -581,6 +581,10 @@ impl Engine {
         Ok(())
     }
 
+    pub(crate) fn project_folder_available(&self, project_id: &str) -> Result<bool> {
+        Ok(self.project_row(project_id)?.root_path.is_dir())
+    }
+
     pub(crate) fn project_row(&self, project_id: &str) -> Result<ProjectRow> {
         self.store.lock().project(project_id)?.ok_or_else(|| EngineError::ProjectNotFound(project_id.to_string()))
     }
@@ -935,4 +939,20 @@ impl Engine {
         }
         Ok(())
     }
+}
+
+#[test]
+fn project_folder_can_disappear_and_return_without_reopening() {
+    let tmp = tempfile::tempdir().unwrap();
+    let engine = testing::test_engine(tmp.path(), Arc::new(testing::Recorder::default()));
+    let folder = tmp.path().join("photos");
+    let moved = tmp.path().join("moved");
+    std::fs::create_dir(&folder).unwrap();
+    std::fs::write(folder.join("photo.jpg"), b"test").unwrap();
+    let id = engine.open_folder(&folder, false).unwrap().id;
+    assert!(engine.project_folder_available(&id).unwrap());
+    std::fs::rename(&folder, &moved).unwrap();
+    assert!(!engine.project_folder_available(&id).unwrap());
+    std::fs::rename(&moved, &folder).unwrap();
+    assert!(engine.project_folder_available(&id).unwrap());
 }

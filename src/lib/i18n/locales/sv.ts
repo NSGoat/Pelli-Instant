@@ -108,6 +108,7 @@ export const sv: Catalogue<typeof fr> = {
     back: 'Tillbaka till projekt',
   },
   review: {
+    folderUnavailable: "K\u00e4llmappen \u00e4r inte tillg\u00e4nglig. Anslut enheten igen eller kontrollera mappens plats.",
     chips: { all: 'Alla' },
     backToProjects: 'Projekt',
     tabs: {

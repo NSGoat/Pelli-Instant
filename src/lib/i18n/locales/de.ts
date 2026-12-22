@@ -108,6 +108,7 @@ export const de: Catalogue<typeof fr> = {
     back: 'Zurück zu den Projekten',
   },
   review: {
+    folderUnavailable: "Quellordner nicht verf\u00fcgbar. Schlie\u00dfe das Laufwerk wieder an oder pr\u00fcfe den Ordnerpfad.",
     chips: { all: 'Alle' },
     backToProjects: 'Projekte',
     tabs: {

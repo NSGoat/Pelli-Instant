@@ -52,6 +52,7 @@ export function createInvokeApi(rawInvoke: Invoke, on: Subscribe): CullApi {
     advisorChatCancel: () => call(COMMANDS.advisorChatCancel),
 
     pickFolder: () => call(COMMANDS.pickFolder),
+    projectFolderAvailable: (projectId) => call(COMMANDS.projectFolderAvailable, { projectId }),
     listProjects: () => call(COMMANDS.listProjects),
     openFolder: (path, recursive) => call(COMMANDS.openFolder, { path, recursive }),
     removeProject: (projectId) => call(COMMANDS.removeProject, { projectId }),
