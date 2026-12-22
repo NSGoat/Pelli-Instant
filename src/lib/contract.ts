@@ -812,6 +812,7 @@ export interface CullApi {
 
   /** native folder picker; null when cancelled */
   pickFolder(): Promise<string | null>
+  projectFolderAvailable(projectId: string): Promise<boolean>
   listProjects(): Promise<ProjectSummary[]>
   /** scan the folder (creating the project or reusing the existing one) */
   openFolder(path: string, recursive: boolean): Promise<ProjectSummary>
@@ -958,6 +959,7 @@ export const COMMANDS = {
   advisorChat: 'advisor_chat',
   advisorChatCancel: 'advisor_chat_cancel',
   pickFolder: 'pick_folder',
+  projectFolderAvailable: 'project_folder_available',
   listProjects: 'list_projects',
   openFolder: 'open_folder',
   removeProject: 'remove_project',

@@ -108,6 +108,7 @@ export const nl: Catalogue<typeof fr> = {
     back: 'Terug naar projecten',
   },
   review: {
+    folderUnavailable: "Bronmap niet beschikbaar. Sluit de schijf opnieuw aan of controleer de maplocatie.",
     chips: { all: 'Alle' },
     backToProjects: 'Projecten',
     tabs: {
