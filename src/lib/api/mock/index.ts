@@ -845,10 +845,12 @@ export function createMockApi(options: MockOptions = {}): CullApi {
             cull: settings.cull,
             telemetry: settings.telemetry,
             onboarded: settings.onboarded,
+            rawCacheMb: settings.rawCacheMb,
           }),
         )
         return { ...settings }
       }, 30),
+    clearRawPreviews: async () => {},
     clearCache: () =>
       respond(() => {
         settings = { ...settings, cacheSizeBytes: 0 }

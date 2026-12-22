@@ -1,4 +1,5 @@
 import { Modal, ModalBody, ModalContent, ModalHeader } from '@heroui/react'
+import { supportsRawPreview } from '@/hooks/use-raw-preview'
 import { Toggle } from '@/components/ui/Toggle'
 import { Keyboard } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -57,6 +58,7 @@ export function ShortcutsDialog() {
       rows: [
         { label: 'shortcuts.loupe', keys: [t('shortcuts.space')] },
         { label: 'shortcuts.zoom', keys: ['Z'] },
+        ...(supportsRawPreview() ? [{ label: 'loupe.rawToggle' as const, keys: ['R'] }] : []),
         { label: 'shortcuts.fullscreen', keys: ['F'] },
         { label: 'shortcuts.closeUp', keys: ['V'] },
         { label: 'shortcuts.closeUpFace', keys: ['⇧', 'V'] },
@@ -77,7 +79,7 @@ export function ShortcutsDialog() {
           <span className="text-base font-semibold">{t('shortcuts.title')}</span>
         </ModalHeader>
         <ModalBody className="pb-6">
-          <div className="grid grid-cols-3 gap-6">
+          <div className={supportsRawPreview() ? 'grid grid-cols-[1fr_1fr_1.12fr] gap-6' : 'grid grid-cols-3 gap-6'}>
             {groups.map((g) => (
               <section key={g.title}>
                 <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-default-400">{t(g.title)}</h3>

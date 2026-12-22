@@ -249,6 +249,9 @@ export const cs: Catalogue<typeof fr> = {
     failed: 'Značku se nepodařilo uložit. Zkuste to znovu.',
   },
   loupe: {
+    rawToggle: "Přepnout JPEG / RAW",
+    rawLoading: "Zpracování Apple RAW…",
+    rawUnavailable: "RAW není dostupný. Zobrazuje se JPEG z fotoaparátu.",
     backToGrid: 'Zpět na mřížku',
     position: '{index} z {total}',
     fit: 'Přizpůsobit',
@@ -360,6 +363,8 @@ export const cs: Catalogue<typeof fr> = {
     compareHint: 'Porovnat můžete libovolné fotky: vyberte je ({mod}+kliknutí) a stiskněte C.',
   },
   export: {
+    clearRaw: "Po exportu vyprázdnit mezipaměť RAW projektu",
+    clearRawFailed: "Některé náhledy RAW se nepodařilo vymazat",
     title: 'Exportovat výběr',
     cards: {
       xmp: 'Hodnocení pro Lightroom',
@@ -544,11 +549,13 @@ export const cs: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Ponechání (↑ nebo P), vyřazení (↓ nebo X), hvězdičky a štítky přejdou na další fotku.',
     },
     cache: {
+      rawLimit: "Limit mezipaměti náhledů RAW",
+      rawHint: "Platí pro všechny projekty. Nejdříve se mažou nejdéle nepoužité náhledy. Minimum 100 MB.",
       location: 'Umístění',
-      size: 'Využité místo',
-      clear: 'Vymazat mezipaměť',
+      size: 'Celková mezipaměť aplikace',
+      clear: 'Vymazat mezipaměť aplikace',
       clearHint: 'Náhledy se vytvoří znovu při příštím otevření projektů. Vašich fotek se to netýká.',
-      cleared: 'Mezipaměť vymazána',
+      cleared: 'Mezipaměť aplikace vymazána',
     },
     privacy: {
       telemetry: 'Sdílet statistiky používání',

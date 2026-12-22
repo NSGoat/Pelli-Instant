@@ -242,6 +242,9 @@ export const nl: Catalogue<typeof fr> = {
     failed: 'De markering kon niet worden opgeslagen. Probeer het opnieuw.',
   },
   loupe: {
+    rawToggle: 'Wissel JPEG / RAW',
+    rawLoading: 'Apple RAW wordt verwerkt…',
+    rawUnavailable: 'RAW niet beschikbaar. De JPEG van de camera wordt getoond.',
     backToGrid: 'Terug naar raster',
     position: '{index} van {total}',
     fit: 'Passend',
@@ -353,6 +356,8 @@ export const nl: Catalogue<typeof fr> = {
     compareHint: 'Willekeurige foto’s vergelijken: selecteer ze ({mod}-klik) en druk op C.',
   },
   export: {
+    clearRaw: 'Cache van RAW-voorvertoningen van dit project wissen na export',
+    clearRawFailed: 'Niet alle RAW-voorvertoningen konden worden gewist',
     title: 'Selectie exporteren',
     cards: {
       xmp: 'Beoordelingen voor Lightroom',
@@ -532,8 +537,10 @@ export const nl: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Locatie',
-      size: 'Gebruikte ruimte',
-      clear: 'Cache legen',
+      size: 'Totale appcache',
+      clear: 'Hele cache legen',
+      rawLimit: 'Cachelimiet voor RAW-voorvertoningen',
+      rawHint: 'Gedeeld door alle projecten. De langst niet bekeken voorvertoningen worden eerst verwijderd. Minimaal 100 MB.',
       clearHint: 'De voorvertoningen worden opnieuw aangemaakt wanneer je de projecten weer opent. Je foto’s blijven onaangeroerd.',
       cleared: 'Cache geleegd',
     },

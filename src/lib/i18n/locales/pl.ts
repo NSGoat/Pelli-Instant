@@ -262,6 +262,9 @@ export const pl: Catalogue<typeof fr> = {
     failed: 'Nie udało się zapisać oznaczenia. Spróbuj ponownie.',
   },
   loupe: {
+    rawToggle: 'Przełącz JPEG / RAW',
+    rawLoading: 'Wywoływanie Apple RAW…',
+    rawUnavailable: 'RAW niedostępny. Wyświetlono JPEG z aparatu.',
     backToGrid: 'Wróć do siatki',
     position: '{index} z {total}',
     fit: 'Dopasuj',
@@ -373,6 +376,8 @@ export const pl: Catalogue<typeof fr> = {
     compareHint: 'Aby porównać dowolne zdjęcia: zaznacz je ({mod}+klik), a potem naciśnij C.',
   },
   export: {
+    clearRaw: 'Wyczyść pamięć podręczną podglądów RAW projektu po eksporcie',
+    clearRawFailed: 'Nie udało się usunąć wszystkich podglądów RAW',
     title: 'Eksportuj selekcję',
     cards: {
       xmp: 'Oceny dla Lightrooma',
@@ -602,8 +607,10 @@ export const pl: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Lokalizacja',
-      size: 'Zajęte miejsce',
-      clear: 'Wyczyść pamięć podręczną',
+      size: 'Cała pamięć podręczna aplikacji',
+      clear: 'Wyczyść całą pamięć podręczną',
+      rawLimit: 'Limit pamięci podręcznej podglądów RAW',
+      rawHint: 'Wspólny dla wszystkich projektów. Najpierw usuwane są najdawniej oglądane podglądy. Minimum 100 MB.',
       clearHint: 'Podglądy zostaną wygenerowane ponownie przy następnym otwarciu projektów. Twoje zdjęcia pozostaną nietknięte.',
       cleared: 'Wyczyszczono pamięć podręczną',
     },

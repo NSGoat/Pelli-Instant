@@ -94,10 +94,13 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | <kbd>C</kbd> | Compare |
 | <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Close-up of the main face: eyes, face or head / next face |
 | <kbd>Z</kbd> | Zoom 100 % |
+| <kbd>R</kbd> | Toggle JPEG preview / RAW render (macOS) |
 | <kbd>F</kbd> | Full screen, the photo alone (<kbd>Esc</kbd> to leave) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | AI search (Plus) |
 | <kbd>⌘</kbd> <kbd>E</kbd> | Export |
 | <kbd>?</kbd> | All shortcuts |
+
+On macOS, **R** in the loupe shows a colour render of a supported RAW file. **Settings → Cache** limits these previews to 500 MB by default across all projects. Pelli removes the least recently viewed previews first. In **Export**, you can clear just the current project’s RAW preview cache after a successful export.
 
 On Windows, <kbd>Ctrl</kbd> replaces <kbd>⌘</kbd>.
 

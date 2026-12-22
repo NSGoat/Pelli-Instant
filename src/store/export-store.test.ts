@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { setApi } from '@/lib/api'
 import { createMockApi } from '@/lib/api/mock'
 import { MOCK_SETTINGS } from '@/lib/api/mock/fixtures'
@@ -153,5 +153,58 @@ describe('upload check (mock)', () => {
     const check = await api.uploadCheck('prj-lea-thomas')
     expect(check.rawOnly).toBeLessThan(check.photos)
     expect(check.previewLongEdge === null || check.previewLongEdge >= 2000).toBe(true)
+  })
+})
+
+describe('optional RAW preview cleanup', () => {
+  const local = { ...NO_LOCAL, fileList: true }
+  const context = { ...CONTEXT, clearRaw: true }
+  const report = { xmpWritten: 0, copied: 0, moved: 0, fileListPath: 'list.txt', errors: [] }
+  const uploaded = { projectId: PROJECT, galleryId: 'g', galleryUrl: 'https://example.org', uploaded: 1, failed: 0 }
+
+  it('requires opt-in and a successful export with no file errors', async () => {
+    const api = setup('')
+    const clear = vi.spyOn(api, 'clearRawPreviews')
+    const write = vi.spyOn(api, 'exportProject').mockResolvedValue(report)
+    const { run } = useExportStore.getState()
+    await run(PROJECT, local, null, CONTEXT)
+    write.mockResolvedValueOnce({ ...report, errors: [{ photoId: 'a', message: 'failed' }] })
+    await run(PROJECT, local, null, context)
+    write.mockRejectedValueOnce(new Error('disk full'))
+    await run(PROJECT, local, null, context)
+    expect(clear).not.toHaveBeenCalled()
+    await run(PROJECT, local, null, context)
+    expect(clear.mock.calls).toEqual([[PROJECT]])
+  })
+
+  it('finishes cleanup before reporting an upload complete', async () => {
+    const api = setup('')
+    let finish!: () => void
+    vi.spyOn(api, 'clearRawPreviews').mockReturnValue(new Promise<void>((resolve) => { finish = resolve }))
+    vi.spyOn(api, 'uploadToPelli').mockResolvedValue(undefined)
+    await useExportStore.getState().run(PROJECT, NO_LOCAL, GALLERY, context)
+    const done = useExportStore.getState().onUploadDone(uploaded)
+    expect(useExportStore.getState().phase).toBe('uploading')
+    finish()
+    await done
+    expect(useExportStore.getState().phase).toBe('done')
+  })
+
+  it('waits for the right gallery and preserves previews on failure or cancellation', async () => {
+    const api = setup('')
+    const clear = vi.spyOn(api, 'clearRawPreviews')
+    vi.spyOn(api, 'uploadToPelli').mockResolvedValue(undefined)
+    vi.spyOn(api, 'cancelUpload').mockResolvedValue(undefined)
+    const { run, onUploadDone, cancelUpload } = useExportStore.getState()
+    await run(PROJECT, NO_LOCAL, GALLERY, context)
+    await cancelUpload()
+    onUploadDone(uploaded)
+    await run(PROJECT, NO_LOCAL, GALLERY, context)
+    onUploadDone({ ...uploaded, failed: 1 })
+    await run(PROJECT, NO_LOCAL, GALLERY, context)
+    onUploadDone({ ...uploaded, projectId: 'other' })
+    expect(clear).not.toHaveBeenCalled()
+    await onUploadDone(uploaded)
+    expect(clear.mock.calls).toEqual([[PROJECT]])
   })
 })
