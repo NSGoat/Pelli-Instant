@@ -99,9 +99,9 @@ export function Loupe() {
   const canRender = photo?.kind === 'raw' && supportsRawPreview()
   const raw = useRawPreview(projectId, focusId, canRender && rawPreview)
   const showCamera = !raw.url
-  const cameraUrl = useLargePreview(projectId, showCamera ? focusId : null, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
+  const cameraUrl = useLargePreview(projectId, showCamera && !raw.checking ? focusId : null, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
 
-  const url = showCamera ? cameraUrl : raw.url
+  const url = showCamera ? (raw.checking ? null : cameraUrl) : raw.url
   const notice = raw.failed ? t('loupe.rawUnavailable') : raw.loading ? t('loupe.rawLoading') : null
 
   // The large close-up, when the fitted photo leaves room for it.

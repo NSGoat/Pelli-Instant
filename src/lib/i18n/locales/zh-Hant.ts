@@ -550,12 +550,12 @@ export const zhHant: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "RAW 預覽快取上限",
-      rawHint: "適用於所有專案。優先刪除最久未檢視的預覽。最少 10 MB。",
+      rawHint: "適用於所有專案。優先刪除最久未檢視的預覽。最少 100 MB。",
       location: '位置',
-      size: '已用空間',
-      clear: '清除快取',
+      size: '應用程式快取總量',
+      clear: '清除應用程式快取',
       clearHint: '下次開啟專案時會重新產生預覽。你的照片不會被更動。',
-      cleared: '已清除快取',
+      cleared: '應用程式快取已清除',
     },
     privacy: {
       telemetry: '分享使用統計',

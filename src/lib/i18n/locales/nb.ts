@@ -550,12 +550,12 @@ export const nb: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "Grense for RAW-cache",
-      rawHint: "Gjelder alle prosjekter. De lengst ubrukte forhåndsvisningene slettes først. Minimum 10 MB.",
+      rawHint: "Gjelder alle prosjekter. De lengst ubrukte forhåndsvisningene slettes først. Minimum 100 MB.",
       location: 'Plassering',
-      size: 'Brukt plass',
-      clear: 'Tøm mellomlageret',
+      size: 'Appens totale mellomlager',
+      clear: 'Tøm appens mellomlager',
       clearHint: 'Forhåndsvisningene lages på nytt neste gang prosjektene åpnes. Bildene dine røres ikke.',
-      cleared: 'Mellomlageret er tømt',
+      cleared: 'Appens mellomlager er tømt',
     },
     privacy: {
       telemetry: 'Del bruksstatistikk',

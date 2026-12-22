@@ -540,7 +540,7 @@ export const it: Catalogue<typeof fr> = {
       size: 'Cache totale dell’app',
       clear: 'Svuota tutta la cache',
       rawLimit: 'Limite cache anteprime RAW',
-      rawHint: 'Condiviso tra i progetti. Le anteprime visualizzate meno di recente vengono rimosse per prime. Minimo 10 MB.',
+      rawHint: 'Condiviso tra i progetti. Le anteprime visualizzate meno di recente vengono rimosse per prime. Minimo 100 MB.',
       clearHint: 'Le anteprime verranno rigenerate alla prossima apertura dei progetti. Le tue foto non vengono toccate.',
       cleared: 'Cache svuotata',
     },

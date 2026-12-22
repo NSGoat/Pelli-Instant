@@ -51,10 +51,11 @@ int pelli_render_apple_raw(const char *source, const char *destination) {
                 }
 #endif
                 if (!jpeg.length && raw) jpeg = renderJPEG(raw);
-                return jpeg.length && [jpeg writeToURL:output options:NSDataWritingAtomic error:nil];
+                if (!jpeg.length) return 2;
+                return [jpeg writeToURL:output options:NSDataWritingAtomic error:nil] ? 1 : 3;
             }
         } @catch (NSException *exception) {
-            return 0;
+            return 2;
         }
         return 0;
     }

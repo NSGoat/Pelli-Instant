@@ -550,12 +550,12 @@ export const fi: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "RAW-välimuistin raja",
-      rawHint: "Koskee kaikkia projekteja. Vanhimmat katsellut esikatselut poistetaan ensin. Vähintään 10 MB.",
+      rawHint: "Koskee kaikkia projekteja. Vanhimmat katsellut esikatselut poistetaan ensin. Vähintään 100 MB.",
       location: 'Sijainti',
-      size: 'Käytetty tila',
-      clear: 'Tyhjennä välimuisti',
+      size: 'Sovelluksen koko välimuisti',
+      clear: 'Tyhjennä sovelluksen välimuisti',
       clearHint: 'Esikatselut luodaan uudelleen, kun projektit seuraavan kerran avataan. Kuviisi ei kosketa.',
-      cleared: 'Välimuisti tyhjennetty',
+      cleared: 'Sovelluksen välimuisti tyhjennetty',
     },
     privacy: {
       telemetry: 'Jaa käyttötilastoja',

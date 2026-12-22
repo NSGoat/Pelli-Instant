@@ -550,12 +550,12 @@ export const da: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "Grænse for RAW-cache",
-      rawHint: "Gælder alle projekter. De ældst viste forhåndsvisninger fjernes først. Minimum 10 MB.",
+      rawHint: "Gælder alle projekter. De ældst viste forhåndsvisninger fjernes først. Minimum 100 MB.",
       location: 'Placering',
-      size: 'Brugt plads',
-      clear: 'Ryd cache',
+      size: 'Appens samlede cache',
+      clear: 'Ryd appens cache',
       clearHint: 'Forhåndsvisningerne laves igen, næste gang projekterne åbnes. Dine billeder røres ikke.',
-      cleared: 'Cachen er ryddet',
+      cleared: 'Appens cache er ryddet',
     },
     privacy: {
       telemetry: 'Del brugsstatistik',

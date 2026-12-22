@@ -610,7 +610,7 @@ export const pl: Catalogue<typeof fr> = {
       size: 'Cała pamięć podręczna aplikacji',
       clear: 'Wyczyść całą pamięć podręczną',
       rawLimit: 'Limit pamięci podręcznej podglądów RAW',
-      rawHint: 'Wspólny dla wszystkich projektów. Najpierw usuwane są najdawniej oglądane podglądy. Minimum 10 MB.',
+      rawHint: 'Wspólny dla wszystkich projektów. Najpierw usuwane są najdawniej oglądane podglądy. Minimum 100 MB.',
       clearHint: 'Podglądy zostaną wygenerowane ponownie przy następnym otwarciu projektów. Twoje zdjęcia pozostaną nietknięte.',
       cleared: 'Wyczyszczono pamięć podręczną',
     },

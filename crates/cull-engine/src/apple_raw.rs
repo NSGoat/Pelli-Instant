@@ -20,7 +20,15 @@ fn render(input: &Path, output: &Path) -> Result<()> {
     let source = path(input)?;
     let destination = path(output)?;
     // SAFETY: the two NUL-terminated paths live for this synchronous call. The native function retains neither pointer and catches ObjC exceptions.
-    if unsafe { pelli_render_apple_raw(source.as_ptr(), destination.as_ptr()) } == 0 {
+    let status = unsafe { pelli_render_apple_raw(source.as_ptr(), destination.as_ptr()) };
+    if status != 1 {
+        let reason = match status {
+            0 => "unsupported",
+            2 => "decode failed",
+            3 => "cache write failed",
+            _ => "unknown failure",
+        };
+        log::warn!("Apple RAW preview: {reason}");
         return Err(EngineError::io(input, std::io::Error::other("Apple RAW preview unavailable")));
     }
     Ok(())
@@ -126,7 +134,9 @@ impl Engine {
         for (path, _) in entries.iter().filter(|(p, _)| p.parent() == Some(&dir)) {
             if let Err(e) = fs::remove_file(path) {
                 if e.kind() != std::io::ErrorKind::NotFound {
-                    return Err(EngineError::io(path, e));
+                    let error = EngineError::io(path, e);
+                    *index = None;
+                    return Err(error);
                 }
             }
         }
@@ -257,12 +267,12 @@ mod tests {
         let a = preview(&dir, 1);
         let b = preview(&dir, 2);
         for file in [&a, &b] {
-            fs::OpenOptions::new().write(true).open(file).unwrap().set_len(6_000_000).unwrap();
+            fs::OpenOptions::new().write(true).open(file).unwrap().set_len(60_000_000).unwrap();
             assert!(engine.raw_cache.touch(engine.cache_dir(), file, engine.raw_budget()));
         }
-        engine.set_settings(serde_json::from_str(r#"{"rawCacheMb":10}"#).unwrap()).unwrap();
+        engine.set_settings(serde_json::from_str(r#"{"rawCacheMb":100}"#).unwrap()).unwrap();
         assert!(!a.exists() && b.exists());
         drop(engine);
-        assert_eq!(open().raw_budget(), 10_000_000);
+        assert_eq!(open().raw_budget(), 100_000_000);
     }
 }

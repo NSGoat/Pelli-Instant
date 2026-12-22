@@ -102,6 +102,7 @@ impl AppSettings {
     pub(crate) fn load(store: &Store, cache_dir: &Path) -> AppSettings {
         let mut s: AppSettings =
             store.kv_get(KEY).ok().flatten().and_then(|json| serde_json::from_str(&json).ok()).unwrap_or_default();
+        s.raw_cache_mb = s.raw_cache_mb.max(100);
         s.cache_dir = cache_dir.to_string_lossy().into_owned();
         s
     }
@@ -171,7 +172,7 @@ impl Engine {
                 s.onboarded = o;
             }
             if let Some(mb) = patch.raw_cache_mb {
-                s.raw_cache_mb = mb.max(10);
+                s.raw_cache_mb = mb.max(100);
             }
             let mut stored = s.clone();
             stored.cache_size_bytes = 0;

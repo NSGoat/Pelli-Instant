@@ -540,7 +540,7 @@ export const pt: Catalogue<typeof fr> = {
       size: 'Cache total do aplicativo',
       clear: 'Limpar todo o cache',
       rawLimit: 'Limite do cache de prévias RAW',
-      rawHint: 'Compartilhado entre projetos. As prévias há mais tempo sem visualização são removidas primeiro. Mínimo de 10 MB.',
+      rawHint: 'Compartilhado entre projetos. As prévias há mais tempo sem visualização são removidas primeiro. Mínimo de 100 MB.',
       clearHint: 'As prévias serão geradas de novo na próxima vez que você abrir os projetos. Suas fotos não são alteradas.',
       cleared: 'Cache limpo',
     },
