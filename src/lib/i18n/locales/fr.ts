@@ -538,7 +538,7 @@ export const fr = {
       size: 'Cache total de l’application',
       clear: 'Vider tout le cache',
       rawLimit: 'Limite du cache des aperçus RAW',
-      rawHint: 'Commune à tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. Minimum 10 Mo.',
+      rawHint: 'Commune à tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. Minimum 100 Mo.',
       clearHint: 'Les aperçus seront régénérés à la prochaine ouverture des projets. Vos photos ne sont pas touchées.',
       cleared: 'Cache vidé',
     },

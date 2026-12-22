@@ -540,7 +540,7 @@ export const de: Catalogue<typeof fr> = {
       size: 'Gesamter App-Cache',
       clear: 'Gesamten Cache leeren',
       rawLimit: 'Cache-Limit für RAW-Vorschauen',
-      rawHint: 'Gilt für alle Projekte. Am längsten nicht angesehene Vorschauen werden zuerst entfernt. Mindestens 10 MB.',
+      rawHint: 'Gilt für alle Projekte. Am längsten nicht angesehene Vorschauen werden zuerst entfernt. Mindestens 100 MB.',
       clearHint: 'Die Vorschauen werden beim nächsten Öffnen der Projekte neu erstellt. Ihre Fotos bleiben unangetastet.',
       cleared: 'Cache geleert',
     },

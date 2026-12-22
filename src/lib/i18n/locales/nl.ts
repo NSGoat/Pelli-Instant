@@ -540,7 +540,7 @@ export const nl: Catalogue<typeof fr> = {
       size: 'Totale appcache',
       clear: 'Hele cache legen',
       rawLimit: 'Cachelimiet voor RAW-voorvertoningen',
-      rawHint: 'Gedeeld door alle projecten. De langst niet bekeken voorvertoningen worden eerst verwijderd. Minimaal 10 MB.',
+      rawHint: 'Gedeeld door alle projecten. De langst niet bekeken voorvertoningen worden eerst verwijderd. Minimaal 100 MB.',
       clearHint: 'De voorvertoningen worden opnieuw aangemaakt wanneer je de projecten weer opent. Je foto’s blijven onaangeroerd.',
       cleared: 'Cache geleegd',
     },

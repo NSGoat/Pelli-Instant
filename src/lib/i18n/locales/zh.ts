@@ -537,12 +537,12 @@ export const zh: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "RAW 预览缓存上限",
-      rawHint: "适用于所有项目。优先删除最久未查看的预览。最少 10 MB。",
+      rawHint: "适用于所有项目。优先删除最久未查看的预览。最少 100 MB。",
       location: '位置',
-      size: '已用空间',
-      clear: '清除缓存',
+      size: '应用缓存总量',
+      clear: '清除应用缓存',
       clearHint: '下次打开项目时会重新生成预览图。你的照片不会被改动。',
-      cleared: '缓存已清除',
+      cleared: '应用缓存已清除',
     },
     privacy: {
       telemetry: '分享使用统计',

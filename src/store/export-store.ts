@@ -47,7 +47,7 @@ interface ExportState {
   pollSignIn: () => Promise<void>
   cancelSignIn: () => Promise<void>
   onUploadProgress: (progress: UploadProgress) => void
-  onUploadDone: (report: UploadReport & { projectId: string }) => void
+  onUploadDone: (report: UploadReport & { projectId: string }) => Promise<void>
   onUploadError: (event: { projectId: string; code: string; message: string }) => void
 }
 
@@ -169,9 +169,10 @@ export const useExportStore = create<ExportState>((set, get) => ({
     set({ upload: progress })
   },
 
-  onUploadDone: (report) => {
+  onUploadDone: async (report) => {
     if (report.projectId !== get().projectId || get().phase !== 'uploading') return
-    if (report.failed === 0) void clearAfterExport(report.projectId, get().context, get().report)
+    if (report.failed === 0) await clearAfterExport(report.projectId, get().context, get().report)
+    if (report.projectId !== get().projectId || get().phase !== 'uploading') return
     set({ phase: 'done', uploadReport: report })
     playSound('exportDone')
     if (!get().background) return

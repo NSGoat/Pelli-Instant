@@ -177,6 +177,19 @@ describe('optional RAW preview cleanup', () => {
     expect(clear.mock.calls).toEqual([[PROJECT]])
   })
 
+  it('finishes cleanup before reporting an upload complete', async () => {
+    const api = setup('')
+    let finish!: () => void
+    vi.spyOn(api, 'clearRawPreviews').mockReturnValue(new Promise<void>((resolve) => { finish = resolve }))
+    vi.spyOn(api, 'uploadToPelli').mockResolvedValue(undefined)
+    await useExportStore.getState().run(PROJECT, NO_LOCAL, GALLERY, context)
+    const done = useExportStore.getState().onUploadDone(uploaded)
+    expect(useExportStore.getState().phase).toBe('uploading')
+    finish()
+    await done
+    expect(useExportStore.getState().phase).toBe('done')
+  })
+
   it('waits for the right gallery and preserves previews on failure or cancellation', async () => {
     const api = setup('')
     const clear = vi.spyOn(api, 'clearRawPreviews')
@@ -191,7 +204,7 @@ describe('optional RAW preview cleanup', () => {
     await run(PROJECT, NO_LOCAL, GALLERY, context)
     onUploadDone({ ...uploaded, projectId: 'other' })
     expect(clear).not.toHaveBeenCalled()
-    onUploadDone(uploaded)
+    await onUploadDone(uploaded)
     expect(clear.mock.calls).toEqual([[PROJECT]])
   })
 })

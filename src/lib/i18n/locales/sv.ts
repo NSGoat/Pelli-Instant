@@ -540,7 +540,7 @@ export const sv: Catalogue<typeof fr> = {
       size: 'Appens totala cache',
       clear: 'Töm hela cachen',
       rawLimit: 'Cachegräns för RAW-förhandsvisningar',
-      rawHint: 'Delas mellan projekt. De förhandsvisningar som inte visats på längst tid tas bort först. Minst 10 MB.',
+      rawHint: 'Delas mellan projekt. De förhandsvisningar som inte visats på längst tid tas bort först. Minst 100 MB.',
       clearHint: 'Förhandsvisningarna skapas på nytt nästa gång projekten öppnas. Dina bilder påverkas inte.',
       cleared: 'Cachen har tömts',
     },

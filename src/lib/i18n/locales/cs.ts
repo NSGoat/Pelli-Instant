@@ -550,12 +550,12 @@ export const cs: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "Limit mezipaměti náhledů RAW",
-      rawHint: "Platí pro všechny projekty. Nejdříve se mažou nejdéle nepoužité náhledy. Minimum 10 MB.",
+      rawHint: "Platí pro všechny projekty. Nejdříve se mažou nejdéle nepoužité náhledy. Minimum 100 MB.",
       location: 'Umístění',
-      size: 'Využité místo',
-      clear: 'Vymazat mezipaměť',
+      size: 'Celková mezipaměť aplikace',
+      clear: 'Vymazat mezipaměť aplikace',
       clearHint: 'Náhledy se vytvoří znovu při příštím otevření projektů. Vašich fotek se to netýká.',
-      cleared: 'Mezipaměť vymazána',
+      cleared: 'Mezipaměť aplikace vymazána',
     },
     privacy: {
       telemetry: 'Sdílet statistiky používání',

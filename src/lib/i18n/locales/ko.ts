@@ -550,12 +550,12 @@ export const ko: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "RAW 미리보기 캐시 한도",
-      rawHint: "모든 프로젝트에 적용됩니다. 가장 오래전에 본 미리보기를 먼저 삭제합니다. 최소 10 MB.",
+      rawHint: "모든 프로젝트에 적용됩니다. 가장 오래전에 본 미리보기를 먼저 삭제합니다. 최소 100 MB.",
       location: '위치',
-      size: '사용 중인 공간',
-      clear: '캐시 지우기',
+      size: '전체 앱 캐시',
+      clear: '앱 캐시 지우기',
       clearHint: '다음에 프로젝트를 열 때 미리보기를 다시 만듭니다. 사진은 건드리지 않습니다.',
-      cleared: '캐시를 지웠습니다',
+      cleared: '앱 캐시를 지웠습니다',
     },
     privacy: {
       telemetry: '사용 통계 공유',

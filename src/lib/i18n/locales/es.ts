@@ -540,7 +540,7 @@ export const es: Catalogue<typeof fr> = {
       size: 'Caché total de la aplicación',
       clear: 'Vaciar toda la caché',
       rawLimit: 'Límite de caché de vistas previas RAW',
-      rawHint: 'Se comparte entre proyectos. Se eliminan primero las vistas previas que llevan más tiempo sin verse. Mínimo 10 MB.',
+      rawHint: 'Se comparte entre proyectos. Se eliminan primero las vistas previas que llevan más tiempo sin verse. Mínimo 100 MB.',
       clearHint: 'Las vistas previas se regenerarán la próxima vez que abras los proyectos. Tus fotos no se tocan.',
       cleared: 'Caché vaciada',
     },

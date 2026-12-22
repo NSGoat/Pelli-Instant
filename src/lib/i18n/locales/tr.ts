@@ -550,12 +550,12 @@ export const tr: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "RAW önizleme önbelleği sınırı",
-      rawHint: "Tüm projeler için geçerlidir. En uzun süredir görüntülenmeyen önizlemeler önce silinir. En az 10 MB.",
+      rawHint: "Tüm projeler için geçerlidir. En uzun süredir görüntülenmeyen önizlemeler önce silinir. En az 100 MB.",
       location: 'Konum',
-      size: 'Kullanılan alan',
-      clear: 'Önbelleği temizle',
+      size: 'Toplam uygulama önbelleği',
+      clear: 'Uygulama önbelleğini temizle',
       clearHint: 'Önizlemeler, projeler yeniden açıldığında baştan oluşturulur. Fotoğraflarınıza dokunulmaz.',
-      cleared: 'Önbellek temizlendi',
+      cleared: 'Uygulama önbelleği temizlendi',
     },
     privacy: {
       telemetry: 'Kullanım istatistiklerini paylaş',

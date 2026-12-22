@@ -550,12 +550,12 @@ export const ja: Catalogue<typeof fr> = {
     },
     cache: {
       rawLimit: "RAW プレビューのキャッシュ上限",
-      rawHint: "全プロジェクトに適用。最後に表示した日時が古い順に削除します。最小 10 MB。",
+      rawHint: "全プロジェクトに適用。最後に表示した日時が古い順に削除します。最小 100 MB。",
       location: '場所',
-      size: '使用容量',
-      clear: 'キャッシュを消去',
+      size: 'アプリのキャッシュ合計',
+      clear: 'アプリのキャッシュを消去',
       clearHint: 'プレビューは次にプロジェクトを開いたときに作り直されます。写真には触れません。',
-      cleared: 'キャッシュを消去しました',
+      cleared: 'アプリのキャッシュを消去しました',
     },
     privacy: {
       telemetry: '利用統計を共有',

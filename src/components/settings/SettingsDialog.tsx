@@ -216,7 +216,7 @@ function CachePanel() {
             <input
               key={settings.rawCacheMb}
               type="number"
-              min={10}
+              min={100}
               max={4294967295}
               defaultValue={settings.rawCacheMb}
               aria-label={t('settings.cache.rawLimit')}

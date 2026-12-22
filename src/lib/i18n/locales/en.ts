@@ -540,7 +540,7 @@ export const en: Catalogue<typeof fr> = {
       size: 'Total app cache',
       clear: 'Clear app cache',
       rawLimit: 'RAW preview cache limit',
-      rawHint: 'Applies only to rendered RAW previews across all projects. The least recently viewed are removed first. Minimum 10 MB.',
+      rawHint: 'Applies only to rendered RAW previews across all projects. The least recently viewed are removed first. Minimum 100 MB.',
       clearHint: 'Previews will be regenerated next time projects are opened. Your photos are not touched.',
       cleared: 'Cache cleared',
     },
