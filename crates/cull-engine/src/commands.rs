@@ -195,6 +195,7 @@ pub fn dispatch(engine: &Arc<Engine>, host: &dyn Host, command: &str, args: &Val
         "telemetry_preview" => ok(engine.telemetry_preview()),
 
         "pick_folder" => ok(host.pick_folder().map(|p| p.to_string_lossy().into_owned())),
+        "project_folder_available" => ok(engine.project_folder_available(&arg::<String>(args, "projectId")?)?),
         "list_projects" => {
             let projects = engine.list_projects()?;
             for p in &projects {

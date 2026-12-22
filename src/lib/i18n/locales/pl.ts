@@ -113,6 +113,7 @@ export const pl: Catalogue<typeof fr> = {
     back: 'Wróć do projektów',
   },
   review: {
+    folderUnavailable: "Folder \u017ar\u00f3d\u0142owy jest niedost\u0119pny. Pod\u0142\u0105cz ponownie dysk lub sprawd\u017a lokalizacj\u0119 folderu.",
     chips: { all: 'Wszystkie' },
     backToProjects: 'Projekty',
     tabs: {

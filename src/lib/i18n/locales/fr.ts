@@ -106,6 +106,7 @@ export const fr = {
     back: 'Retour aux projets',
   },
   review: {
+    folderUnavailable: "Dossier source inaccessible. Rebranchez le disque ou v\u00e9rifiez l\u2019emplacement du dossier.",
     chips: { all: 'Toutes' },
     backToProjects: 'Projets',
     tabs: {

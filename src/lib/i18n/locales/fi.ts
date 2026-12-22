@@ -113,6 +113,7 @@ export const fi: Catalogue<typeof fr> = {
     back: 'Takaisin projekteihin',
   },
   review: {
+    folderUnavailable: "L\u00e4hdekansio ei ole k\u00e4ytett\u00e4viss\u00e4. Liit\u00e4 asema uudelleen tai tarkista kansion sijainti.",
     chips: {
       all: 'Kaikki',
     },

@@ -113,6 +113,7 @@ export const nb: Catalogue<typeof fr> = {
     back: 'Tilbake til prosjektene',
   },
   review: {
+    folderUnavailable: "Kildemappen er utilgjengelig. Koble til disken igjen eller sjekk mappeplasseringen.",
     chips: {
       all: 'Alle',
     },

@@ -108,6 +108,7 @@ export const it: Catalogue<typeof fr> = {
     back: 'Torna ai progetti',
   },
   review: {
+    folderUnavailable: "Cartella di origine non disponibile. Ricollega il disco o verifica il percorso.",
     chips: { all: 'Tutte' },
     backToProjects: 'Progetti',
     tabs: {
