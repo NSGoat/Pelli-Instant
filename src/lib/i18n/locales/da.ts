@@ -113,6 +113,7 @@ export const da: Catalogue<typeof fr> = {
     back: 'Tilbage til projekterne',
   },
   review: {
+    folderUnavailable: "Kildemappen er ikke tilg\u00e6ngelig. Tilslut drevet igen, eller kontroll\u00e9r mappens placering.",
     chips: {
       all: 'Alle',
     },

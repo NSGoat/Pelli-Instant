@@ -113,6 +113,7 @@ export const cs: Catalogue<typeof fr> = {
     back: 'Zpět na projekty',
   },
   review: {
+    folderUnavailable: "Zdrojov\u00e1 slo\u017eka nen\u00ed dostupn\u00e1. P\u0159ipojte disk nebo zkontrolujte um\u00edst\u011bn\u00ed slo\u017eky.",
     chips: {
       all: 'Vše',
     },
