@@ -249,9 +249,16 @@ export const da: Catalogue<typeof fr> = {
     failed: 'Markeringen kunne ikke gemmes. Prøv igen.',
   },
   loupe: {
+    rawToggle: "Skift JPEG / RAW",
+    rawLoading: "Behandler RAW…",
+    rawUnavailable: "RAW er ikke tilgængelig. Kameraets JPEG vises.",
     backToGrid: 'Tilbage til gitteret',
     position: '{index} af {total}',
     fit: 'Tilpas',
+    sensorClipping: 'RAW · Rød fuld klipning, gul delvis, blå sort',
+    sensorLoading: 'Analyserer sensordata…',
+    sensorUnavailable: 'Sensordata er ikke tilgængelige',
+    clipping: 'Udbrændte højlys i rødt, sorte skygger i blåt',
     actual: '100 %',
     loading: 'Indlæser forhåndsvisning …',
     previous: 'Forrige billede',
@@ -360,6 +367,8 @@ export const da: Catalogue<typeof fr> = {
     compareHint: 'Sådan sammenligner du vilkårlige billeder: Markér dem ({mod}-klik), og tryk på C.',
   },
   export: {
+    clearRaw: "Ryd projektets RAW-cache efter eksport",
+    clearRawFailed: "Nogle RAW-forhåndsvisninger kunne ikke ryddes",
     title: 'Eksportér udvalget',
     cards: {
       xmp: 'Bedømmelser til Lightroom',
@@ -544,11 +553,13 @@ export const da: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Behold (↑ eller P), afvis (↓ eller X), stjerner og etiketter går videre til næste billede.',
     },
     cache: {
+      rawLimit: "Grænse for RAW-cache",
+      rawHint: "Gælder alle projekter. De ældst viste forhåndsvisninger fjernes først. Minimum 100 MB.",
       location: 'Placering',
-      size: 'Brugt plads',
-      clear: 'Ryd cache',
+      size: 'Appens samlede cache',
+      clear: 'Ryd appens cache',
       clearHint: 'Forhåndsvisningerne laves igen, næste gang projekterne åbnes. Dine billeder røres ikke.',
-      cleared: 'Cachen er ryddet',
+      cleared: 'Appens cache er ryddet',
     },
     privacy: {
       telemetry: 'Del brugsstatistik',

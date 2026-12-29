@@ -249,9 +249,16 @@ export const tr: Catalogue<typeof fr> = {
     failed: 'İşaret kaydedilemedi. Lütfen yeniden deneyin.',
   },
   loupe: {
+    rawToggle: "JPEG / RAW arasında geçiş",
+    rawLoading: "RAW işleniyor…",
+    rawUnavailable: "RAW kullanılamıyor. Kameranın JPEG görüntüsü gösteriliyor.",
     backToGrid: 'Izgaraya dön',
     position: '{index} / {total}',
     fit: 'Sığdır',
+    sensorClipping: 'RAW · Kırmızı tam doygunluk, sarı kısmi, mavi siyah seviyesi',
+    sensorLoading: 'Sensör verileri inceleniyor…',
+    sensorUnavailable: 'Sensör verileri kullanılamıyor',
+    clipping: 'Patlayan parlak alanlar kırmızı, kapanan gölgeler mavi',
     actual: '%100',
     loading: 'Önizleme yükleniyor…',
     previous: 'Önceki fotoğraf',
@@ -360,6 +367,8 @@ export const tr: Catalogue<typeof fr> = {
     compareHint: 'İstediğiniz fotoğrafları karşılaştırmak için onları seçin ({mod}+tıklama), ardından C tuşuna basın.',
   },
   export: {
+    clearRaw: "Dışa aktarmadan sonra projenin RAW önbelleğini temizle",
+    clearRawFailed: "Bazı RAW önizlemeleri temizlenemedi",
     title: 'Ayıklamayı dışa aktar',
     cards: {
       xmp: 'Lightroom için derecelendirmeler',
@@ -544,11 +553,13 @@ export const tr: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Tut (↑ ya da P), ele (↓ ya da X), yıldız ve etiketler sonraki fotoğrafa geçer.',
     },
     cache: {
+      rawLimit: "RAW önizleme önbelleği sınırı",
+      rawHint: "Tüm projeler için geçerlidir. En uzun süredir görüntülenmeyen önizlemeler önce silinir. En az 100 MB.",
       location: 'Konum',
-      size: 'Kullanılan alan',
-      clear: 'Önbelleği temizle',
+      size: 'Toplam uygulama önbelleği',
+      clear: 'Uygulama önbelleğini temizle',
       clearHint: 'Önizlemeler, projeler yeniden açıldığında baştan oluşturulur. Fotoğraflarınıza dokunulmaz.',
-      cleared: 'Önbellek temizlendi',
+      cleared: 'Uygulama önbelleği temizlendi',
     },
     privacy: {
       telemetry: 'Kullanım istatistiklerini paylaş',

@@ -249,9 +249,16 @@ export const ko: Catalogue<typeof fr> = {
     failed: '표시를 저장하지 못했습니다. 다시 시도해 주세요.',
   },
   loupe: {
+    rawToggle: "JPEG / RAW 전환",
+    rawLoading: "RAW 현상 중…",
+    rawUnavailable: "RAW를 사용할 수 없습니다. 카메라 JPEG를 표시합니다.",
     backToGrid: '격자로 돌아가기',
     position: '{index} / {total}',
     fit: '화면에 맞추기',
+    sensorClipping: 'RAW · 빨강 전체 포화, 노랑 부분 포화, 파랑 블랙 레벨',
+    sensorLoading: '센서 데이터 분석 중…',
+    sensorUnavailable: '센서 데이터 사용 불가',
+    clipping: '하이라이트 클리핑은 빨간색, 섀도 클리핑은 파란색',
     actual: '100%',
     loading: '미리보기를 불러오는 중…',
     previous: '이전 사진',
@@ -360,6 +367,8 @@ export const ko: Catalogue<typeof fr> = {
     compareHint: '원하는 사진을 비교하려면 사진을 선택하고({mod}+클릭) C를 누르세요.',
   },
   export: {
+    clearRaw: "내보낸 후 프로젝트의 RAW 캐시 지우기",
+    clearRawFailed: "일부 RAW 미리보기를 지울 수 없습니다",
     title: '셀렉 결과 내보내기',
     cards: {
       xmp: 'Lightroom용 별점',
@@ -544,11 +553,13 @@ export const ko: Catalogue<typeof fr> = {
       autoAdvanceHint: '채택(↑ 또는 P), 제외(↓ 또는 X), 별점, 레이블을 표시하면 다음 사진으로 넘어갑니다.',
     },
     cache: {
+      rawLimit: "RAW 미리보기 캐시 한도",
+      rawHint: "모든 프로젝트에 적용됩니다. 가장 오래전에 본 미리보기를 먼저 삭제합니다. 최소 100 MB.",
       location: '위치',
-      size: '사용 중인 공간',
-      clear: '캐시 지우기',
+      size: '전체 앱 캐시',
+      clear: '앱 캐시 지우기',
       clearHint: '다음에 프로젝트를 열 때 미리보기를 다시 만듭니다. 사진은 건드리지 않습니다.',
-      cleared: '캐시를 지웠습니다',
+      cleared: '앱 캐시를 지웠습니다',
     },
     privacy: {
       telemetry: '사용 통계 공유',

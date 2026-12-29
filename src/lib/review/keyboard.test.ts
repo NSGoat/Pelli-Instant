@@ -76,6 +76,14 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut({ ...key('è'), code: 'Digit7' }, 'grid')).toEqual({ type: 'label', label: 'yellow' })
   })
 
+  it('toggles clipping with J only in the loupe', () => {
+    expect(resolveShortcut(key('j'), 'loupe')).toEqual({ type: 'toggleClipping' })
+    expect(resolveShortcut(key('J', { shiftKey: true }), 'loupe')).toBeNull()
+    expect(resolveShortcut(key('j'), 'grid')).toBeNull()
+    expect(resolveShortcut(key('j'), 'compare')).toBeNull()
+    expect(resolveShortcut(key('j', { metaKey: true }), 'loupe')).toBeNull()
+  })
+
   it('keeps and rejects with the up and down arrows in the loupe', () => {
     expect(resolveShortcut(key('ArrowUp'), 'loupe')).toEqual({ type: 'flag', flag: 'pick' })
     expect(resolveShortcut(key('ArrowDown'), 'loupe')).toEqual({ type: 'flag', flag: 'reject' })
@@ -85,6 +93,14 @@ describe('keyboard shortcuts', () => {
     // The Lightroom keys stay as aliases.
     expect(resolveShortcut(key('p'), 'loupe')).toEqual({ type: 'flag', flag: 'pick' })
     expect(resolveShortcut(key('x'), 'loupe')).toEqual({ type: 'flag', flag: 'reject' })
+  })
+
+  it('reserves R for the loupe and leaves command shortcuts alone', () => {
+    expect(resolveShortcut(key('r'), 'loupe')).toEqual({ type: 'toggleRaw' })
+    expect(resolveShortcut(key('R'), 'loupe')).toEqual({ type: 'toggleRaw' })
+    expect(resolveShortcut(key('r'), 'grid')).toBeNull()
+    expect(resolveShortcut(key('r'), 'compare')).toBeNull()
+    expect(resolveShortcut(key('r', { metaKey: true }), 'loupe')).toBeNull()
   })
 
   it('maps navigation and views', () => {

@@ -242,9 +242,16 @@ export const de: Catalogue<typeof fr> = {
     failed: 'Die Markierung konnte nicht gespeichert werden. Bitte erneut versuchen.',
   },
   loupe: {
+    rawToggle: 'JPEG / RAW wechseln',
+    rawLoading: 'RAW wird entwickelt…',
+    rawUnavailable: 'RAW nicht verfügbar. Das Kamera-JPEG wird angezeigt.',
     backToGrid: 'Zurück zum Raster',
     position: '{index} von {total}',
     fit: 'Einpassen',
+    sensorClipping: 'RAW · Rot voll gesättigt, Gelb teilweise, Blau Schwarzpunkt',
+    sensorLoading: 'Sensordaten werden analysiert…',
+    sensorUnavailable: 'Sensordaten nicht verfügbar',
+    clipping: 'Ausgefressene Lichter rot, abgesoffene Schatten blau',
     actual: '100 %',
     loading: 'Vorschau wird geladen…',
     previous: 'Vorheriges Foto',
@@ -353,6 +360,8 @@ export const de: Catalogue<typeof fr> = {
     compareHint: 'Beliebige Fotos vergleichen: auswählen ({mod}-Klick), dann C drücken.',
   },
   export: {
+    clearRaw: 'RAW-Vorschau-Cache dieses Projekts nach dem Export leeren',
+    clearRawFailed: 'Einige RAW-Vorschauen konnten nicht gelöscht werden',
     title: 'Auswahl exportieren',
     cards: {
       xmp: 'Bewertungen für Lightroom',
@@ -532,8 +541,10 @@ export const de: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Speicherort',
-      size: 'Belegter Speicher',
-      clear: 'Cache leeren',
+      size: 'Gesamter App-Cache',
+      clear: 'Gesamten Cache leeren',
+      rawLimit: 'Cache-Limit für RAW-Vorschauen',
+      rawHint: 'Gilt für alle Projekte. Am längsten nicht angesehene Vorschauen werden zuerst entfernt. Mindestens 100 MB.',
       clearHint: 'Die Vorschauen werden beim nächsten Öffnen der Projekte neu erstellt. Ihre Fotos bleiben unangetastet.',
       cleared: 'Cache geleert',
     },

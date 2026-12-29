@@ -4,6 +4,24 @@ import { useWorkspaceStore } from './workspace-store'
 describe('workspace store', () => {
   beforeEach(() => useWorkspaceStore.getState().reset())
 
+  it('keeps the zoom point when switching previews and resets the mode on leaving Loupe', () => {
+    const ws = useWorkspaceStore.getState()
+    ws.openLoupe()
+    const zoom = { active: true, x: 0.25, y: 0.6 }
+    ws.toggleClipping()
+    ws.setZoom(zoom)
+    ws.toggleRawPreview()
+    expect(useWorkspaceStore.getState()).toMatchObject({ clipping: true, rawPreview: true, zoom })
+    ws.toggleRawPreview()
+    expect(useWorkspaceStore.getState()).toMatchObject({ clipping: true, rawPreview: false, zoom })
+    ws.toggleRawPreview()
+    ws.openCompare(['a', 'b'])
+    ws.closeOverlay()
+    expect(useWorkspaceStore.getState().rawPreview).toBe(true)
+    ws.closeOverlay()
+    expect(useWorkspaceStore.getState().rawPreview).toBe(false)
+  })
+
   it('closes the compare view back to the loupe it was opened from', () => {
     const ws = useWorkspaceStore.getState()
     ws.openLoupe()

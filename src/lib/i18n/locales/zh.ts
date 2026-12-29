@@ -242,9 +242,16 @@ export const zh: Catalogue<typeof fr> = {
     failed: '无法保存标记，请重试。',
   },
   loupe: {
+    rawToggle: "切换 JPEG / RAW",
+    rawLoading: "正在显影 RAW…",
+    rawUnavailable: "RAW 不可用。显示相机 JPEG。",
     backToGrid: '返回网格',
     position: '第 {index} 张，共 {total} 张',
     fit: '适应窗口',
+    sensorClipping: 'RAW · 红色完全饱和，黄色部分饱和，蓝色黑电平',
+    sensorLoading: '正在分析传感器数据…',
+    sensorUnavailable: '传感器数据不可用',
+    clipping: '曝光警告 · 过曝为红色，欠曝为蓝色',
     actual: '100%',
     loading: '正在加载预览…',
     previous: '上一张照片',
@@ -353,6 +360,8 @@ export const zh: Catalogue<typeof fr> = {
     compareHint: '要对比任意照片：先选中它们（{mod} + 点击），然后按 C。',
   },
   export: {
+    clearRaw: "导出后清除此项目的 RAW 预览缓存",
+    clearRawFailed: "无法清除部分 RAW 预览",
     title: '导出筛选结果',
     cards: {
       xmp: 'Lightroom 星级与标记',
@@ -531,11 +540,13 @@ export const zh: Catalogue<typeof fr> = {
       autoAdvanceHint: '保留（↑ 或 P）、剔除（↓ 或 X）、星级和色标操作后都会跳到下一张照片。',
     },
     cache: {
+      rawLimit: "RAW 预览缓存上限",
+      rawHint: "适用于所有项目。优先删除最久未查看的预览。最少 100 MB。",
       location: '位置',
-      size: '已用空间',
-      clear: '清除缓存',
+      size: '应用缓存总量',
+      clear: '清除应用缓存',
       clearHint: '下次打开项目时会重新生成预览图。你的照片不会被改动。',
-      cleared: '缓存已清除',
+      cleared: '应用缓存已清除',
     },
     privacy: {
       telemetry: '分享使用统计',

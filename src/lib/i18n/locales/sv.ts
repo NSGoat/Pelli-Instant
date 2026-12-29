@@ -242,9 +242,16 @@ export const sv: Catalogue<typeof fr> = {
     failed: 'Det gick inte att spara markeringen. Försök igen.',
   },
   loupe: {
+    rawToggle: 'Växla JPEG / RAW',
+    rawLoading: 'Framkallar RAW…',
+    rawUnavailable: 'RAW är inte tillgängligt. Kamerans JPEG visas.',
     backToGrid: 'Tillbaka till rutnätet',
     position: '{index} av {total}',
     fit: 'Anpassa',
+    sensorClipping: 'RAW · Rött full mättnad, gul delvis, blått svartnivå',
+    sensorLoading: 'Analyserar sensordata…',
+    sensorUnavailable: 'Sensordata saknas',
+    clipping: 'Utfrätta högdagrar i rött, igensotade skuggor i blått',
     actual: '100 %',
     loading: 'Laddar förhandsvisning…',
     previous: 'Föregående bild',
@@ -353,6 +360,8 @@ export const sv: Catalogue<typeof fr> = {
     compareHint: 'Jämför valfria bilder: markera dem ({mod}-klick) och tryck på C.',
   },
   export: {
+    clearRaw: 'Töm projektets cache för RAW-förhandsvisningar efter export',
+    clearRawFailed: 'Det gick inte att rensa alla RAW-förhandsvisningar',
     title: 'Exportera urvalet',
     cards: {
       xmp: 'Betyg för Lightroom',
@@ -532,8 +541,10 @@ export const sv: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Plats',
-      size: 'Använt utrymme',
-      clear: 'Töm cachen',
+      size: 'Appens totala cache',
+      clear: 'Töm hela cachen',
+      rawLimit: 'Cachegräns för RAW-förhandsvisningar',
+      rawHint: 'Delas mellan projekt. De förhandsvisningar som inte visats på längst tid tas bort först. Minst 100 MB.',
       clearHint: 'Förhandsvisningarna skapas på nytt nästa gång projekten öppnas. Dina bilder påverkas inte.',
       cleared: 'Cachen har tömts',
     },

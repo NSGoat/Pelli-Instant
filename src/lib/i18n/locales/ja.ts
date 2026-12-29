@@ -249,9 +249,16 @@ export const ja: Catalogue<typeof fr> = {
     failed: 'マークを保存できませんでした。もう一度お試しください。',
   },
   loupe: {
+    rawToggle: "JPEG / RAW を切り替え",
+    rawLoading: "RAW を現像中…",
+    rawUnavailable: "RAW を利用できません。カメラの JPEG を表示します。",
     backToGrid: 'グリッドに戻る',
     position: '{index} / {total}',
     fit: '全体表示',
+    sensorClipping: 'RAW · 赤は完全飽和、黄は部分飽和、青は黒レベル',
+    sensorLoading: 'センサーデータを解析中…',
+    sensorUnavailable: 'センサーデータを利用できません',
+    clipping: '白飛びを赤、黒つぶれを青で表示',
     actual: '100%',
     loading: 'プレビューを読み込み中…',
     previous: '前の写真',
@@ -360,6 +367,8 @@ export const ja: Catalogue<typeof fr> = {
     compareHint: '好きな写真を比較するには、写真を選択し（{mod}＋クリック）、Cキーを押します。',
   },
   export: {
+    clearRaw: "書き出し後にプロジェクトの RAW キャッシュを削除",
+    clearRawFailed: "一部の RAW プレビューを削除できませんでした",
     title: 'セレクト結果を書き出す',
     cards: {
       xmp: 'Lightroom用のレーティング',
@@ -544,11 +553,13 @@ export const ja: Catalogue<typeof fr> = {
       autoAdvanceHint: '採用（↑またはP）、除外（↓またはX）、星、ラベルを付けると次の写真に進みます。',
     },
     cache: {
+      rawLimit: "RAW プレビューのキャッシュ上限",
+      rawHint: "全プロジェクトに適用。最後に表示した日時が古い順に削除します。最小 100 MB。",
       location: '場所',
-      size: '使用容量',
-      clear: 'キャッシュを消去',
+      size: 'アプリのキャッシュ合計',
+      clear: 'アプリのキャッシュを消去',
       clearHint: 'プレビューは次にプロジェクトを開いたときに作り直されます。写真には触れません。',
-      cleared: 'キャッシュを消去しました',
+      cleared: 'アプリのキャッシュを消去しました',
     },
     privacy: {
       telemetry: '利用統計を共有',

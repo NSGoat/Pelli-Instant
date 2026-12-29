@@ -249,9 +249,16 @@ export const zhHant: Catalogue<typeof fr> = {
     failed: '無法儲存標記，請再試一次。',
   },
   loupe: {
+    rawToggle: "切換 JPEG / RAW",
+    rawLoading: "正在顯影 RAW…",
+    rawUnavailable: "RAW 無法使用。顯示相機 JPEG。",
     backToGrid: '返回格狀檢視',
     position: '{index} / {total}',
     fit: '符合視窗',
+    sensorClipping: 'RAW · 紅色完全飽和，黃色部分飽和，藍色黑位',
+    sensorLoading: '正在分析感光元件資料…',
+    sensorUnavailable: '感光元件資料無法使用',
+    clipping: '曝光警告 · 過曝為紅色，欠曝為藍色',
     actual: '100%',
     loading: '正在載入預覽…',
     previous: '上一張照片',
@@ -360,6 +367,8 @@ export const zhHant: Catalogue<typeof fr> = {
     compareHint: '想比較任意照片：先選取（{mod}+按一下），再按 C。',
   },
   export: {
+    clearRaw: "匯出後清除此專案的 RAW 預覽快取",
+    clearRawFailed: "無法清除部分 RAW 預覽",
     title: '匯出挑片結果',
     cards: {
       xmp: 'Lightroom 星等與標籤',
@@ -544,11 +553,13 @@ export const zhHant: Catalogue<typeof fr> = {
       autoAdvanceHint: '留用（↑ 或 P）、排除（↓ 或 X）、星等與標籤會跳到下一張照片。',
     },
     cache: {
+      rawLimit: "RAW 預覽快取上限",
+      rawHint: "適用於所有專案。優先刪除最久未檢視的預覽。最少 100 MB。",
       location: '位置',
-      size: '已用空間',
-      clear: '清除快取',
+      size: '應用程式快取總量',
+      clear: '清除應用程式快取',
       clearHint: '下次開啟專案時會重新產生預覽。你的照片不會被更動。',
-      cleared: '已清除快取',
+      cleared: '應用程式快取已清除',
     },
     privacy: {
       telemetry: '分享使用統計',

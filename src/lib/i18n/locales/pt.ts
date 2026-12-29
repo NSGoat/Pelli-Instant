@@ -242,9 +242,16 @@ export const pt: Catalogue<typeof fr> = {
     failed: 'Não foi possível salvar a marcação. Tente novamente.',
   },
   loupe: {
+    rawToggle: 'Alternar JPEG / RAW',
+    rawLoading: 'Processando RAW…',
+    rawUnavailable: 'RAW indisponível. Exibindo o JPEG da câmera.',
     backToGrid: 'Voltar à grade',
     position: '{index} de {total}',
     fit: 'Ajustar',
+    sensorClipping: 'RAW · Vermelho saturação total, amarelo parcial, azul nível de preto',
+    sensorLoading: 'Analisando dados do sensor…',
+    sensorUnavailable: 'Dados do sensor indisponíveis',
+    clipping: 'Altas luzes estouradas em vermelho, sombras fechadas em azul',
     actual: '100%',
     loading: 'Carregando a prévia…',
     previous: 'Foto anterior',
@@ -353,6 +360,8 @@ export const pt: Catalogue<typeof fr> = {
     compareHint: 'Para comparar quaisquer fotos: selecione-as ({mod}-clique) e pressione C.',
   },
   export: {
+    clearRaw: 'Limpar cache de prévias RAW do projeto após exportar',
+    clearRawFailed: 'Não foi possível limpar todas as prévias RAW',
     title: 'Exportar a seleção',
     cards: {
       xmp: 'Classificações para o Lightroom',
@@ -532,8 +541,10 @@ export const pt: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Local',
-      size: 'Espaço usado',
-      clear: 'Limpar o cache',
+      size: 'Cache total do aplicativo',
+      clear: 'Limpar todo o cache',
+      rawLimit: 'Limite do cache de prévias RAW',
+      rawHint: 'Compartilhado entre projetos. As prévias há mais tempo sem visualização são removidas primeiro. Mínimo de 100 MB.',
       clearHint: 'As prévias serão geradas de novo na próxima vez que você abrir os projetos. Suas fotos não são alteradas.',
       cleared: 'Cache limpo',
     },
