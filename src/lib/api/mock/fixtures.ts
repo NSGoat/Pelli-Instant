@@ -231,6 +231,7 @@ export const MOCK_SETTINGS: AppSettings = {
   cull: { ...DEFAULT_SETTINGS },
   telemetry: true,
   onboarded: true,
+  rawCacheMb: 500,
   cacheDir: '/Users/camille/Library/Caches/io.pelli.instant',
   cacheSizeBytes: 1_934_000_000,
 }

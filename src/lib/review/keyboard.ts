@@ -29,6 +29,7 @@ export type ShortcutAction =
   | { type: 'closeUp' }
   /** the next face in that close-up (⇧V) */
   | { type: 'closeUpFace' }
+  | { type: 'toggleRaw' }
   | { type: 'undo' }
   | { type: 'help' }
   | { type: 'winner'; index: number }
@@ -127,6 +128,7 @@ export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutActio
   if (key === 's') return { type: 'choose' }
   if (key === 'f') return { type: 'fullscreen' }
   if (key === 'c') return { type: 'compare' }
+  if (key === 'r' && context === 'loupe') return { type: 'toggleRaw' }
   if (key === 'g') return { type: 'group' }
   if (key === 'z') return { type: 'zoom' }
   if (key === 'j' && context === 'loupe') return { type: 'toggleClipping' }

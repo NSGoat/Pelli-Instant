@@ -25,6 +25,7 @@ export function createInvokeApi(rawInvoke: Invoke, on: Subscribe): CullApi {
     getSettings: () => call(COMMANDS.getSettings),
     setSettings: (patch) => call(COMMANDS.setSettings, { patch }),
     clearCache: () => call(COMMANDS.clearCache),
+    clearRawPreviews: (projectId) => call(COMMANDS.clearRawPreviews, { projectId }),
 
     authStatus: () => call(COMMANDS.authStatus),
     authStart: () => call(COMMANDS.authStart),
@@ -62,7 +63,14 @@ export function createInvokeApi(rawInvoke: Invoke, on: Subscribe): CullApi {
     recompute: (projectId, settings) => call(COMMANDS.recompute, { projectId, settings }),
 
     setMarks: (projectId, photoIds, patch) => call(COMMANDS.setMarks, { projectId, photoIds, patch }),
-    largePreview: (projectId, photoId) => call(COMMANDS.largePreview, { projectId, photoId }),
+    largePreview: (projectId, photoId, appleRaw) =>
+      call(COMMANDS.largePreview, {
+        projectId,
+        photoId,
+        ...(appleRaw && { appleRaw: true }),
+        ...(appleRaw === 'cached' && { cachedOnly: true }),
+        ...(appleRaw === 'refresh' && { refresh: true }),
+      }),
     search: (projectId, query) => call(COMMANDS.search, { projectId, query }),
     statsOverview: () => call(COMMANDS.statsOverview),
 

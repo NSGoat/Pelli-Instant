@@ -19,6 +19,8 @@ interface WorkspaceState {
   clipping: boolean
   toggleClipping: () => void
   zoom: ZoomState
+  rawPreview: boolean
+  toggleRawPreview: () => void
   /** the loupe's photo alone, the window in full screen (F); only in the loupe */
   fullscreen: boolean
   /** face picked for the loupe's close-up; another photo goes back to its main face */
@@ -59,13 +61,16 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   closeUpFace: null,
   closeUpFits: false,
   searchFocusTick: 0,
-  openLoupe: () => set({ mode: 'loupe', zoom: NO_ZOOM }),
+  rawPreview: false,
+  toggleRawPreview: () => set((s) => ({ rawPreview: !s.rawPreview })),
+  openLoupe: () => set({ mode: 'loupe', rawPreview: false, zoom: NO_ZOOM }),
   // Compare opened from the loupe goes back to it (same photo); anything else to the grid.
   closeOverlay: () => {
     const { mode, compareFrom } = get()
-    set({ mode: mode === 'compare' && compareFrom === 'loupe' ? 'loupe' : 'grid', compareFrom: 'grid', zoom: NO_ZOOM, compareIds: [], fullscreen: false })
+    const backToLoupe = mode === 'compare' && compareFrom === 'loupe'
+    set({ mode: backToLoupe ? 'loupe' : 'grid', rawPreview: backToLoupe && get().rawPreview, compareFrom: 'grid', zoom: NO_ZOOM, compareIds: [], fullscreen: false })
   },
-  toggleLoupe: () => set({ mode: get().mode === 'loupe' ? 'grid' : 'loupe', zoom: NO_ZOOM, fullscreen: false }),
+  toggleLoupe: () => set({ rawPreview: false, mode: get().mode === 'loupe' ? 'grid' : 'loupe', zoom: NO_ZOOM, fullscreen: false }),
   openCompare: (ids) => {
     if (ids.length < 2) return
     const { mode, compareFrom } = get()
@@ -89,5 +94,5 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   setCloseUpFace: (photoId, index) => set({ closeUpFace: { photoId, index } }),
   setCloseUpFits: (closeUpFits) => set({ closeUpFits }),
   requestSearchFocus: () => set({ searchFocusTick: get().searchFocusTick + 1 }),
-  reset: () => set({ clipping: false, mode: 'grid', compareFrom: 'grid', compareIds: [], comparePage: 0, zoom: NO_ZOOM, fullscreen: false, closeUpFace: null }),
+  reset: () => set({ clipping: false, rawPreview: false, mode: 'grid', compareFrom: 'grid', compareIds: [], comparePage: 0, zoom: NO_ZOOM, fullscreen: false, closeUpFace: null }),
 }))
