@@ -249,6 +249,9 @@ export const nb: Catalogue<typeof fr> = {
     failed: 'Merket kunne ikke lagres. Prøv igjen.',
   },
   loupe: {
+    rawToggle: "Bytt JPEG / RAW",
+    rawLoading: "Fremkaller Apple RAW…",
+    rawUnavailable: "RAW er utilgjengelig. Viser kameraets JPEG.",
     backToGrid: 'Tilbake til rutenettet',
     position: '{index} av {total}',
     fit: 'Tilpass',
@@ -360,6 +363,8 @@ export const nb: Catalogue<typeof fr> = {
     compareHint: 'Slik sammenligner du hvilke som helst bilder: Marker dem ({mod}-klikk) og trykk C.',
   },
   export: {
+    clearRaw: "Tøm prosjektets RAW-cache etter eksport",
+    clearRawFailed: "Noen RAW-forhåndsvisninger kunne ikke slettes",
     title: 'Eksporter utvalget',
     cards: {
       xmp: 'Vurderinger til Lightroom',
@@ -544,11 +549,13 @@ export const nb: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Behold (↑ eller P), avvis (↓ eller X), stjerner og etiketter går videre til neste bilde.',
     },
     cache: {
+      rawLimit: "Grense for RAW-cache",
+      rawHint: "Gjelder alle prosjekter. De lengst ubrukte forhåndsvisningene slettes først. Minimum 100 MB.",
       location: 'Plassering',
-      size: 'Brukt plass',
-      clear: 'Tøm mellomlageret',
+      size: 'Appens totale mellomlager',
+      clear: 'Tøm appens mellomlager',
       clearHint: 'Forhåndsvisningene lages på nytt neste gang prosjektene åpnes. Bildene dine røres ikke.',
-      cleared: 'Mellomlageret er tømt',
+      cleared: 'Appens mellomlager er tømt',
     },
     privacy: {
       telemetry: 'Del bruksstatistikk',

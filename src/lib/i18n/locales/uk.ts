@@ -249,6 +249,9 @@ export const uk: Catalogue<typeof fr> = {
     failed: 'Не вдалося зберегти позначку. Спробуйте ще раз.',
   },
   loupe: {
+    rawToggle: "Перемкнути JPEG / RAW",
+    rawLoading: "Обробка Apple RAW…",
+    rawUnavailable: "RAW недоступний. Показано JPEG камери.",
     backToGrid: 'Назад до сітки',
     position: '{index} з {total}',
     fit: 'Умістити',
@@ -360,6 +363,8 @@ export const uk: Catalogue<typeof fr> = {
     compareHint: 'Щоб порівняти будь-які фото, виберіть їх ({mod}+клацання) і натисніть C.',
   },
   export: {
+    clearRaw: "Очистити кеш RAW проєкту після експорту",
+    clearRawFailed: "Не вдалося видалити деякі перегляди RAW",
     title: 'Експорт відбору',
     cards: {
       xmp: 'Рейтинги для Lightroom',
@@ -544,11 +549,13 @@ export const uk: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Залишити (↑ або P), відхилити (↓ або X), зірки та мітки переходять до наступного фото.',
     },
     cache: {
+      rawLimit: "Ліміт кешу переглядів RAW",
+      rawHint: "Для всіх проєктів. Спочатку видаляються найдавніше переглянуті зображення. Мінімум 100 МБ.",
       location: 'Розташування',
-      size: 'Використано місця',
-      clear: 'Очистити кеш',
+      size: 'Загальний кеш застосунку',
+      clear: 'Очистити кеш застосунку',
       clearHint: 'Зображення буде створено заново, коли ви знову відкриєте проєкти. Ваші фото не змінюються.',
-      cleared: 'Кеш очищено',
+      cleared: 'Кеш застосунку очищено',
     },
     privacy: {
       telemetry: 'Ділитися статистикою використання',
