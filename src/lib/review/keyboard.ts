@@ -107,7 +107,7 @@ export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutActio
 
   if (context === 'compare') {
     const digit = digitOf(e)
-    if (digit !== null && digit >= 1 && digit <= 4) return { type: 'winner', index: digit - 1 }
+    if (digit !== null && digit >= 1 && digit <= 4 && !e.shiftKey) return { type: 'winner', index: digit - 1 }
     if (key === 'ArrowLeft' || key === 'ArrowRight') return { type: 'page', delta: key === 'ArrowLeft' ? -1 : 1 }
     if (key === 'z') return { type: 'zoom' }
     if (key === 'c') return { type: 'escape' }

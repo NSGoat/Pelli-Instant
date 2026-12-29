@@ -150,7 +150,7 @@ describe('keyboard shortcuts', () => {
     expect(resolveShortcut(key('f'), 'compare')).toBeNull()
   })
 
-  it('uses 1–4 to pick the winner and arrows to page in compare', () => {
+  it('uses 1–4 to choose a winner and arrows to page in compare', () => {
     expect(resolveShortcut(key('1'), 'compare')).toEqual({ type: 'winner', index: 0 })
     expect(resolveShortcut(key('4'), 'compare')).toEqual({ type: 'winner', index: 3 })
     expect(resolveShortcut(key('5'), 'compare')).toBeNull()
