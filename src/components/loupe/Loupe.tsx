@@ -134,6 +134,7 @@ export function Loupe() {
   const closeUpInset = closeUpShown ? PHOTO_PADDING + closeUp : 0
   const closeUpLabel = closeUpFits ? t(closeUpOpen ? 'loupe.closeUp.hide' : 'loupe.closeUp.show') : t('loupe.closeUp.unavailable')
   const zoomOnFace = (i: number) => {
+    setCloseUpFace(photo.id, i)
     const { bbox } = photo.faces[i]
     setZoom({ active: true, x: bbox.x + bbox.w / 2, y: bbox.y + bbox.h / 2 })
   }
