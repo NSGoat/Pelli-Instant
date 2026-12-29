@@ -94,13 +94,16 @@ Looking for an open-source alternative to Aftershoot, Narrative Select or Filter
 | <kbd>C</kbd> | Compare |
 | <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Close-up of the main face: eyes, face or head / next face |
 | <kbd>Z</kbd> | Zoom 100 % |
-| <kbd>R</kbd> | Toggle JPEG preview / RAW render (macOS) |
+| <kbd>R</kbd> | Toggle JPEG preview / RAW render |
+| <kbd>J</kbd> | Toggle clipping warnings for the displayed source |
 | <kbd>F</kbd> | Full screen, the photo alone (<kbd>Esc</kbd> to leave) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | AI search (Plus) |
 | <kbd>⌘</kbd> <kbd>E</kbd> | Export |
 | <kbd>?</kbd> | All shortcuts |
 
-On macOS, **R** in the loupe shows a colour render of a supported RAW file. **Settings → Cache** limits these previews to 500 MB by default across all projects. Pelli removes the least recently viewed previews first. In **Export**, you can clear just the current project’s RAW preview cache after a successful export.
+**J** follows the source displayed in the loupe. In JPEG mode, red marks pure white and blue marks pure black. In RAW mode, Pelli checks the sensor samples in each 2×2 Bayer cell. Red means all four samples reached the white level, yellow means some did, and blue means all four are at or below black level. These warnings do not predict recovery. Unsupported sensor data shows an unavailable message. A camera JPEG fallback always uses JPEG warnings.
+
+**R** shows a colour render of a supported RAW file using Apple Core Image on macOS and FlashRaw on Windows. Pelli generates sensor masks on demand. They share the RAW preview cache. **Settings → Cache** limits these previews to 500 MB by default across all projects. Pelli removes the least recently viewed previews first. In **Export**, you can clear just the current project’s RAW preview cache after a successful export.
 
 On Windows, <kbd>Ctrl</kbd> replaces <kbd>⌘</kbd>.
 

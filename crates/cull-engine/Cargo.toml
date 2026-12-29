@@ -20,6 +20,7 @@ cull-analysis.workspace = true
 cull-ml.workspace = true
 cull-advisor.workspace = true
 image.workspace = true
+flashraw = { version = "=0.7.2", default-features = false, features = ["rayon", "simd"] }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

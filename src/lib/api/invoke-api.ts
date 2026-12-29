@@ -63,11 +63,12 @@ export function createInvokeApi(rawInvoke: Invoke, on: Subscribe): CullApi {
     recompute: (projectId, settings) => call(COMMANDS.recompute, { projectId, settings }),
 
     setMarks: (projectId, photoIds, patch) => call(COMMANDS.setMarks, { projectId, photoIds, patch }),
-    largePreview: (projectId, photoId, appleRaw) =>
+    largePreview: (projectId, photoId, appleRaw, sensorMask) =>
       call(COMMANDS.largePreview, {
         projectId,
         photoId,
         ...(appleRaw && { appleRaw: true }),
+        ...(sensorMask && { sensorMask: true }),
         ...(appleRaw === 'cached' && { cachedOnly: true }),
         ...(appleRaw === 'refresh' && { refresh: true }),
       }),

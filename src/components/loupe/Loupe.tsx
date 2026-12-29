@@ -5,7 +5,7 @@ import { AnimatePresence } from 'framer-motion'
 import { AdvisorChat } from '@/components/advisor/AdvisorChat'
 import { MarkFlash } from '@/components/review/MarkFlash'
 import { useElementSize } from '@/hooks/use-element-size'
-import { supportsRawPreview, useRawPreview } from '@/hooks/use-raw-preview'
+import { matchingFrame, supportsRawPreview, useRawPreview } from '@/hooks/use-raw-preview'
 import { useLargePreview } from '@/hooks/use-large-preview'
 import { closeUpFaceIndex, zoomTarget } from '@/hooks/use-workspace-keyboard'
 import { cn } from '@/lib/cn'
@@ -101,10 +101,15 @@ export function Loupe() {
   const canRender = photo?.kind === 'raw' && supportsRawPreview()
   const raw = useRawPreview(projectId, focusId, canRender && rawPreview)
   const showCamera = !raw.url
+  const sensor = useRawPreview(projectId, focusId, clipping && !showCamera, true)
+  const mask = matchingFrame(raw.aspect, sensor.aspect) ? sensor.url : null
+  const clippingLabel = t(showCamera ? 'loupe.clipping' : 'loupe.sensorClipping')
   const cameraUrl = useLargePreview(projectId, showCamera && !raw.checking ? focusId : null, [nextFrame, ids[index + 1], ids[index - 1], ids[index + 2]])
 
   const url = showCamera ? (raw.checking ? null : cameraUrl) : raw.url
-  const notice = raw.failed ? t('loupe.rawUnavailable') : raw.loading ? t('loupe.rawLoading') : null
+  const notice = raw.failed ? t('loupe.rawUnavailable') : raw.loading ? t('loupe.rawLoading')
+    : sensor.failed || (sensor.url && !mask) ? t('loupe.sensorUnavailable')
+    : sensor.checking || sensor.loading ? t('loupe.sensorLoading') : null
 
   // The large close-up, when the fitted photo leaves room for it.
   const closeUpOpen = usePrefsStore((s) => s.closeUpOpen)
@@ -162,7 +167,8 @@ export function Loupe() {
             photoHeight={photo.height}
             zoom={zoom}
             onZoom={setZoom}
-            clipping={clipping}
+            clipping={clipping && showCamera}
+            sensorMask={mask}
             faces={photo.faces}
             highlight={hoverFace}
             // Full screen: the photo alone, the bar only passes over it.
@@ -266,9 +272,9 @@ export function Loupe() {
               <button
                 type="button"
                 aria-pressed={clipping}
-                aria-label={t('loupe.clipping')}
+                aria-label={clippingLabel}
                 aria-keyshortcuts="J"
-                title={`${t('loupe.clipping')} (J)`}
+                title={`${clippingLabel} (J)`}
                 onClick={toggleClipping}
                 className={cn('focus-ring flex size-9 items-center justify-center rounded-full', clipping ? 'bg-white text-[#141414]' : 'text-white/70 hover:bg-white/10 hover:text-white')}
               >

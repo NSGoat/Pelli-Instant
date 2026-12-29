@@ -78,6 +78,7 @@ describe('keyboard shortcuts', () => {
 
   it('toggles clipping with J only in the loupe', () => {
     expect(resolveShortcut(key('j'), 'loupe')).toEqual({ type: 'toggleClipping' })
+    expect(resolveShortcut(key('J', { shiftKey: true }), 'loupe')).toBeNull()
     expect(resolveShortcut(key('j'), 'grid')).toBeNull()
     expect(resolveShortcut(key('j'), 'compare')).toBeNull()
     expect(resolveShortcut(key('j', { metaKey: true }), 'loupe')).toBeNull()

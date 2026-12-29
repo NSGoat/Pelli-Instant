@@ -56,6 +56,7 @@ export function ZoomableImage({
   zoom,
   onZoom,
   clipping = false,
+  sensorMask,
   dim = false,
   highlight,
   faces = [],
@@ -71,6 +72,7 @@ export function ZoomableImage({
   zoom: ZoomState
   onZoom: (zoom: Partial<ZoomState>) => void
   clipping?: boolean
+  sensorMask?: string | null
   dim?: boolean
   highlight?: number | null
   faces?: FaceView[]
@@ -165,20 +167,22 @@ export function ZoomableImage({
         </svg>
       )}
       {view && shown && (
-        <img
-          src={shown}
-          alt=""
-          draggable={false}
+        <div
           className={cn('absolute left-0 top-0 max-w-none origin-top-left select-none', dim && 'opacity-60', !src && 'blur-[1.5px]')}
           style={{
-            filter: clipping ? `url(#${filterId})` : undefined,
             width: iw,
             height: ih,
             transform: `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.scale})`,
             transition: dragging ? 'none' : 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms',
             boxShadow: '0 12px 40px rgba(0,0,0,0.25)',
           }}
-        />
+        >
+          <img src={shown} alt="" draggable={false} className="size-full"
+            style={{ filter: clipping ? `url(#${filterId})` : undefined }} />
+          {sensorMask && (
+            <img src={sensorMask} alt="" draggable={false} className="pointer-events-none absolute inset-0 size-full" />
+          )}
+        </div>
       )}
       {hbox && (
         <span

@@ -131,7 +131,7 @@ export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutActio
   if (key === 'r' && context === 'loupe') return { type: 'toggleRaw' }
   if (key === 'g') return { type: 'group' }
   if (key === 'z') return { type: 'zoom' }
-  if (key === 'j' && context === 'loupe') return { type: 'toggleClipping' }
+  if (key === 'j' && !e.shiftKey && context === 'loupe') return { type: 'toggleClipping' }
   if (key === 'a' && context === 'loupe') return { type: 'advisor' }
   if (key === 'v' && context === 'loupe') return { type: e.shiftKey ? 'closeUpFace' : 'closeUp' }
 

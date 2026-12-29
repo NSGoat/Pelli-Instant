@@ -178,7 +178,6 @@ impl Engine {
             stored.cache_size_bytes = 0;
             self.store.lock().kv_set(KEY, &serde_json::to_string(&stored)?)?;
         }
-        #[cfg(target_os = "macos")]
         if patch.raw_cache_mb.is_some() {
             self.trim_raw_previews();
         }

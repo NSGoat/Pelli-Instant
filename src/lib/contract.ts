@@ -828,8 +828,8 @@ export interface CullApi {
   recompute(projectId: string, settings: CullSettings): Promise<ProjectData>
 
   setMarks(projectId: string, photoIds: string[], patch: Partial<UserMark>): Promise<PhotoView[]>
-  /** Camera by default. On macOS, 'cached' returns an existing RAW URL or an empty string without rendering. */
-  largePreview(projectId: string, photoId: string, appleRaw?: boolean | 'cached' | 'refresh'): Promise<string>
+  /** Camera by default. A sensor mask is an oriented PNG. 'cached' returns an existing RAW URL or an empty string without rendering. */
+  largePreview(projectId: string, photoId: string, rawMode?: boolean | 'cached' | 'refresh', sensorMask?: boolean): Promise<string>
   /** AI search, part of Plus: error `plusRequired` without it */
   search(projectId: string, query: string): Promise<SearchHit[]>
   /** statistics across every shoot, computed on this computer; `detail` only with Plus */

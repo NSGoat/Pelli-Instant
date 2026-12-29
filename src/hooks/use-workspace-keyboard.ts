@@ -181,6 +181,7 @@ export function useWorkspaceKeyboard(): void {
       if (document.querySelector('[data-slot="base"][role="dialog"], [role="menu"]')) return
       const action = resolveShortcut(e, useWorkspaceStore.getState().mode)
       if (!action) return
+      if (action.type === 'toggleClipping' && e.repeat) return
       if (action.type === 'toggleRaw') {
         const { photos, focusId } = useReviewStore.getState()
         if (e.repeat || !focusId || photos[focusId]?.kind !== 'raw' || !supportsRawPreview()) return

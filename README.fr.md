@@ -94,13 +94,16 @@ Vous cherchez une alternative open source à Aftershoot, Narrative Select ou Fil
 | <kbd>C</kbd> | Comparer |
 | <kbd>V</kbd> / <kbd>⇧</kbd> <kbd>V</kbd> (loupe) | Gros plan du visage principal : yeux, visage ou tête / visage suivant |
 | <kbd>Z</kbd> | Zoom 100 % |
-| <kbd>R</kbd> | Basculer JPEG / RAW dans la loupe (macOS) |
+| <kbd>R</kbd> | Basculer JPEG / RAW dans la loupe |
+| <kbd>J</kbd> | Afficher ou masquer les alertes d’écrêtage |
 | <kbd>F</kbd> | Plein écran, la photo seule (<kbd>Échap</kbd> pour sortir) |
 | <kbd>⌘</kbd> <kbd>F</kbd> | Recherche IA (Plus) |
 | <kbd>⌘</kbd> <kbd>E</kbd> | Exporter |
 | <kbd>?</kbd> | Tous les raccourcis |
 
-Sur macOS, **R** dans la loupe affiche un rendu en couleur des fichiers RAW compatibles. **Réglages → Cache** limite ces aperçus à 500 Mo par défaut pour tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. À l’export, vous pouvez vider le cache des aperçus RAW du projet en cours une fois l’export réussi.
+**J** suit la source affichée dans la loupe. En JPEG, le rouge indique le blanc pur et le bleu le noir pur. En RAW, chaque bloc Bayer de 2×2 photosites apparaît en rouge si les quatre valeurs atteignent le seuil de saturation, en jaune si seulement certaines l’atteignent et en bleu si toutes sont au niveau du noir ou en dessous. Ces alertes ne prédisent pas la récupération. Un message signale les données indisponibles.
+
+**R** affiche un rendu en couleur des fichiers RAW compatibles avec Apple Core Image sur macOS et FlashRaw sur Windows. Les masques sont calculés à la demande et partagent le cache RAW. **Réglages → Cache** limite ces aperçus à 500 Mo par défaut pour tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. À l’export, vous pouvez vider le cache des aperçus RAW du projet en cours une fois l’export réussi.
 
 Sous Windows, <kbd>Ctrl</kbd> remplace <kbd>⌘</kbd>. Sur un clavier AZERTY, les chiffres se tapent sans <kbd>Maj</kbd>.
 

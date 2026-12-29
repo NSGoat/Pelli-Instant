@@ -93,6 +93,7 @@ distributed with the app.
 
 ## Software
 
+- [FlashRaw](https://github.com/ybouane/flashraw) and its decoder crates (MIT / Apache-2.0).
 - ONNX Runtime (Microsoft, MIT) through `ort` (pyke.io, MIT / Apache-2.0);
   Windows builds ship `DirectML.dll` (Microsoft, MIT).
 - `jpeg-encoder` (MIT / Apache-2.0 and IJG licence). **This software is based
