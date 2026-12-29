@@ -16,6 +16,8 @@ interface WorkspaceState {
   compareFrom: 'grid' | 'loupe'
   compareIds: string[]
   comparePage: number
+  clipping: boolean
+  toggleClipping: () => void
   zoom: ZoomState
   /** the loupe's photo alone, the window in full screen (F); only in the loupe */
   fullscreen: boolean
@@ -50,6 +52,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   compareFrom: 'grid',
   compareIds: [],
   comparePage: 0,
+  clipping: false,
+  toggleClipping: () => set((s) => ({ clipping: !s.clipping })),
   zoom: NO_ZOOM,
   fullscreen: false,
   closeUpFace: null,
@@ -85,5 +89,5 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   setCloseUpFace: (photoId, index) => set({ closeUpFace: { photoId, index } }),
   setCloseUpFits: (closeUpFits) => set({ closeUpFits }),
   requestSearchFocus: () => set({ searchFocusTick: get().searchFocusTick + 1 }),
-  reset: () => set({ mode: 'grid', compareFrom: 'grid', compareIds: [], comparePage: 0, zoom: NO_ZOOM, fullscreen: false, closeUpFace: null }),
+  reset: () => set({ clipping: false, mode: 'grid', compareFrom: 'grid', compareIds: [], comparePage: 0, zoom: NO_ZOOM, fullscreen: false, closeUpFace: null }),
 }))

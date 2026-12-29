@@ -245,6 +245,7 @@ export const de: Catalogue<typeof fr> = {
     backToGrid: 'Zurück zum Raster',
     position: '{index} von {total}',
     fit: 'Einpassen',
+    clipping: 'Ausgefressene Lichter rot, abgesoffene Schatten blau',
     actual: '100 %',
     loading: 'Vorschau wird geladen…',
     previous: 'Vorheriges Foto',

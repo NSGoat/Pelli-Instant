@@ -245,6 +245,7 @@ export const en: Catalogue<typeof fr> = {
     backToGrid: 'Back to grid',
     position: '{index} of {total}',
     fit: 'Fit',
+    clipping: 'Clipping on preview · Red highlights, blue shadows',
     actual: '100%',
     loading: 'Loading preview…',
     previous: 'Previous photo',

@@ -245,6 +245,7 @@ export const ru: Catalogue<typeof fr> = {
     backToGrid: 'К сетке',
     position: '{index} из {total}',
     fit: 'Вписать',
+    clipping: 'Пересветы красным, провалы в тенях синим',
     actual: '100%',
     loading: 'Загрузка превью…',
     previous: 'Предыдущий кадр',

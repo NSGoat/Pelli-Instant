@@ -252,6 +252,7 @@ export const ja: Catalogue<typeof fr> = {
     backToGrid: 'グリッドに戻る',
     position: '{index} / {total}',
     fit: '全体表示',
+    clipping: '白飛びを赤、黒つぶれを青で表示',
     actual: '100%',
     loading: 'プレビューを読み込み中…',
     previous: '前の写真',

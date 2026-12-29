@@ -252,6 +252,7 @@ export const cs: Catalogue<typeof fr> = {
     backToGrid: 'Zpět na mřížku',
     position: '{index} z {total}',
     fit: 'Přizpůsobit',
+    clipping: 'Přepaly červeně, slité stíny modře',
     actual: '100 %',
     loading: 'Načítání náhledu…',
     previous: 'Předchozí fotka',

@@ -245,6 +245,7 @@ export const it: Catalogue<typeof fr> = {
     backToGrid: 'Torna alla griglia',
     position: '{index} di {total}',
     fit: 'Adatta',
+    clipping: 'Alte luci bruciate in rosso, ombre chiuse in blu',
     actual: '100%',
     loading: 'Caricamento dell’anteprima…',
     previous: 'Foto precedente',

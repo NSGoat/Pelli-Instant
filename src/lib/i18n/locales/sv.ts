@@ -245,6 +245,7 @@ export const sv: Catalogue<typeof fr> = {
     backToGrid: 'Tillbaka till rutnätet',
     position: '{index} av {total}',
     fit: 'Anpassa',
+    clipping: 'Utfrätta högdagrar i rött, igensotade skuggor i blått',
     actual: '100 %',
     loading: 'Laddar förhandsvisning…',
     previous: 'Föregående bild',

@@ -252,6 +252,7 @@ export const uk: Catalogue<typeof fr> = {
     backToGrid: 'Назад до сітки',
     position: '{index} з {total}',
     fit: 'Умістити',
+    clipping: 'Пересвіти червоним, провали в тінях синім',
     actual: '100 %',
     loading: 'Завантаження зображення…',
     previous: 'Попереднє фото',

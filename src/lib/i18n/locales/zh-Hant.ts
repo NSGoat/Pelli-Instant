@@ -252,6 +252,7 @@ export const zhHant: Catalogue<typeof fr> = {
     backToGrid: '返回格狀檢視',
     position: '{index} / {total}',
     fit: '符合視窗',
+    clipping: '曝光警告 · 過曝為紅色，欠曝為藍色',
     actual: '100%',
     loading: '正在載入預覽…',
     previous: '上一張照片',

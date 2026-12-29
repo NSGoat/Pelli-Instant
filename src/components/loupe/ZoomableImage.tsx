@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react'
+import { useId, useRef, useState, type PointerEvent } from 'react'
 import { useElementSize } from '@/hooks/use-element-size'
 import type { FaceView, NormRect } from '@/lib/contract'
 import { cn } from '@/lib/cn'
@@ -55,6 +55,7 @@ export function ZoomableImage({
   photoHeight,
   zoom,
   onZoom,
+  clipping = false,
   dim = false,
   highlight,
   faces = [],
@@ -69,6 +70,7 @@ export function ZoomableImage({
   photoHeight: number | null
   zoom: ZoomState
   onZoom: (zoom: Partial<ZoomState>) => void
+  clipping?: boolean
   dim?: boolean
   highlight?: number | null
   faces?: FaceView[]
@@ -79,6 +81,7 @@ export function ZoomableImage({
   left?: number
   label: string
 }) {
+  const filterId = useId()
   const ref = useRef<HTMLDivElement>(null)
   const { width: cw, height: ch } = useElementSize(ref)
   const drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean } | null>(null)
@@ -142,6 +145,25 @@ export function ZoomableImage({
       }}
       className={cn('relative h-full w-full touch-none overflow-hidden', zoom.active ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in')}
     >
+      {clipping && (
+        <svg width="0" height="0" aria-hidden className="absolute">
+          <defs>
+            {/* For opaque sRGB previews, the channel sum ranges from 0 to 765
+                in byte units. Only the two endpoints produce nonzero alpha. */}
+            <filter id={filterId} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+              <feColorMatrix in="SourceGraphic" result="highlights"
+                values="0 0 0 0 1  0 0 0 0 0  0 0 0 0 0  255 255 255 0 -764" />
+              <feColorMatrix in="SourceGraphic" result="shadows"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 1  -255 -255 -255 0 1" />
+              <feMerge>
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="highlights" />
+                <feMergeNode in="shadows" />
+              </feMerge>
+            </filter>
+          </defs>
+        </svg>
+      )}
       {view && shown && (
         <img
           src={shown}
@@ -149,6 +171,7 @@ export function ZoomableImage({
           draggable={false}
           className={cn('absolute left-0 top-0 max-w-none origin-top-left select-none', dim && 'opacity-60', !src && 'blur-[1.5px]')}
           style={{
+            filter: clipping ? `url(#${filterId})` : undefined,
             width: iw,
             height: ih,
             transform: `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.scale})`,

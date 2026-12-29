@@ -265,6 +265,7 @@ export const pl: Catalogue<typeof fr> = {
     backToGrid: 'Wróć do siatki',
     position: '{index} z {total}',
     fit: 'Dopasuj',
+    clipping: 'Prześwietlenia na czerwono, niedoświetlenia na niebiesko',
     actual: '100%',
     loading: 'Ładowanie podglądu…',
     previous: 'Poprzednie zdjęcie',

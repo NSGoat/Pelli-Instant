@@ -21,6 +21,7 @@ export type ShortcutAction =
   | { type: 'selectAll' }
   | { type: 'search' }
   | { type: 'export' }
+  | { type: 'toggleClipping' }
   | { type: 'zoom' }
   /** the local advisor's comment, in the loupe's inspector (A) */
   | { type: 'advisor' }
@@ -128,6 +129,7 @@ export function resolveShortcut(e: KeyInput, context: KeyContext): ShortcutActio
   if (key === 'c') return { type: 'compare' }
   if (key === 'g') return { type: 'group' }
   if (key === 'z') return { type: 'zoom' }
+  if (key === 'j' && context === 'loupe') return { type: 'toggleClipping' }
   if (key === 'a' && context === 'loupe') return { type: 'advisor' }
   if (key === 'v' && context === 'loupe') return { type: e.shiftKey ? 'closeUpFace' : 'closeUp' }
 

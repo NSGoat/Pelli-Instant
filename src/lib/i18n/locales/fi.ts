@@ -252,6 +252,7 @@ export const fi: Catalogue<typeof fr> = {
     backToGrid: 'Takaisin ruudukkoon',
     position: '{index} / {total}',
     fit: 'Sovita',
+    clipping: 'Puhkipalaneet valot punaisella, tukkeutuneet varjot sinisellä',
     actual: '100 %',
     loading: 'Ladataan esikatselua…',
     previous: 'Edellinen kuva',

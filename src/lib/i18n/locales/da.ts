@@ -252,6 +252,7 @@ export const da: Catalogue<typeof fr> = {
     backToGrid: 'Tilbage til gitteret',
     position: '{index} af {total}',
     fit: 'Tilpas',
+    clipping: 'Udbrændte højlys i rødt, sorte skygger i blåt',
     actual: '100 %',
     loading: 'Indlæser forhåndsvisning …',
     previous: 'Forrige billede',

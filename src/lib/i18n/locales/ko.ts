@@ -252,6 +252,7 @@ export const ko: Catalogue<typeof fr> = {
     backToGrid: '격자로 돌아가기',
     position: '{index} / {total}',
     fit: '화면에 맞추기',
+    clipping: '하이라이트 클리핑은 빨간색, 섀도 클리핑은 파란색',
     actual: '100%',
     loading: '미리보기를 불러오는 중…',
     previous: '이전 사진',

@@ -245,6 +245,7 @@ export const nl: Catalogue<typeof fr> = {
     backToGrid: 'Terug naar raster',
     position: '{index} van {total}',
     fit: 'Passend',
+    clipping: 'Uitgebeten hooglichten in rood, dichtgelopen schaduwen in blauw',
     actual: '100%',
     loading: 'Voorvertoning laden…',
     previous: 'Vorige foto',

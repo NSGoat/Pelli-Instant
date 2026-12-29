@@ -243,6 +243,7 @@ export const fr = {
     backToGrid: 'Retour à la grille',
     position: '{index} sur {total}',
     fit: 'Ajuster',
+    clipping: 'Écrêtage · Hautes lumières en rouge, ombres en bleu',
     actual: '100 %',
     loading: 'Chargement de l’aperçu…',
     previous: 'Photo précédente',

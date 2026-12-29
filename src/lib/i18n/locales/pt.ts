@@ -245,6 +245,7 @@ export const pt: Catalogue<typeof fr> = {
     backToGrid: 'Voltar à grade',
     position: '{index} de {total}',
     fit: 'Ajustar',
+    clipping: 'Altas luzes estouradas em vermelho, sombras fechadas em azul',
     actual: '100%',
     loading: 'Carregando a prévia…',
     previous: 'Foto anterior',

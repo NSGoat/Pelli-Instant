@@ -245,6 +245,7 @@ export const zh: Catalogue<typeof fr> = {
     backToGrid: '返回网格',
     position: '第 {index} 张，共 {total} 张',
     fit: '适应窗口',
+    clipping: '曝光警告 · 过曝为红色，欠曝为蓝色',
     actual: '100%',
     loading: '正在加载预览…',
     previous: '上一张照片',

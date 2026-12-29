@@ -113,6 +113,9 @@ function run(action: ShortcutAction): void {
     case 'export':
       app.openDialog('export')
       break
+    case 'toggleClipping':
+      ws.toggleClipping()
+      break
     case 'zoom':
       if (ws.mode === 'grid') {
         if (!review.focusId) break

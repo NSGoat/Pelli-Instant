@@ -56,6 +56,7 @@ export function ShortcutsDialog() {
       title: 'shortcuts.views',
       rows: [
         { label: 'shortcuts.loupe', keys: [t('shortcuts.space')] },
+        { label: 'loupe.clipping', keys: ['J'] },
         { label: 'shortcuts.zoom', keys: ['Z'] },
         { label: 'shortcuts.fullscreen', keys: ['F'] },
         { label: 'shortcuts.closeUp', keys: ['V'] },

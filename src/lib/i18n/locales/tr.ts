@@ -252,6 +252,7 @@ export const tr: Catalogue<typeof fr> = {
     backToGrid: 'Izgaraya dön',
     position: '{index} / {total}',
     fit: 'Sığdır',
+    clipping: 'Patlayan parlak alanlar kırmızı, kapanan gölgeler mavi',
     actual: '%100',
     loading: 'Önizleme yükleniyor…',
     previous: 'Önceki fotoğraf',

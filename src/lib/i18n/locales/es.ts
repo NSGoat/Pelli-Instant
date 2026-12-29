@@ -245,6 +245,7 @@ export const es: Catalogue<typeof fr> = {
     backToGrid: 'Volver a la cuadrícula',
     position: '{index} de {total}',
     fit: 'Ajustar',
+    clipping: 'Luces quemadas en rojo, sombras empastadas en azul',
     actual: '100 %',
     loading: 'Cargando la vista previa…',
     previous: 'Foto anterior',

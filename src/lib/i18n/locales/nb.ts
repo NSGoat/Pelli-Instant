@@ -252,6 +252,7 @@ export const nb: Catalogue<typeof fr> = {
     backToGrid: 'Tilbake til rutenettet',
     position: '{index} av {total}',
     fit: 'Tilpass',
+    clipping: 'Utbrente høylys i rødt, gjengrodde skygger i blått',
     actual: '100 %',
     loading: 'Laster forhåndsvisning …',
     previous: 'Forrige bilde',

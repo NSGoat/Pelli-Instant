@@ -1,5 +1,5 @@
 import { Button, Tooltip } from '@heroui/react'
-import { Award, ChevronLeft, ChevronRight, Layers, LayoutGrid, Maximize2, Minimize2, PanelRight, ScanFace } from 'lucide-react'
+import { Award, Contrast, ChevronLeft, ChevronRight, Layers, LayoutGrid, Maximize2, Minimize2, PanelRight, ScanFace } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { AdvisorChat } from '@/components/advisor/AdvisorChat'
@@ -89,6 +89,8 @@ export function Loupe() {
   const toggleFullscreen = useWorkspaceStore((s) => s.toggleFullscreen)
   const inspectorOpen = usePrefsStore((s) => s.inspectorOpen)
   const toggleInspector = usePrefsStore((s) => s.toggleInspector)
+  const clipping = useWorkspaceStore((s) => s.clipping)
+  const toggleClipping = useWorkspaceStore((s) => s.toggleClipping)
   const [hoverFace, setHoverFace] = useState<number | null>(null)
   const chatting = useAdvisorStore((s) => s.chat !== null && s.chat.photoId === focusId)
   const chrome = useIdleChrome(fullscreen)
@@ -151,6 +153,7 @@ export function Loupe() {
             photoHeight={photo.height}
             zoom={zoom}
             onZoom={setZoom}
+            clipping={clipping}
             faces={photo.faces}
             highlight={hoverFace}
             // Full screen: the photo alone, the bar only passes over it.
@@ -238,6 +241,17 @@ export function Loupe() {
               <span className="mx-1 h-6 w-px bg-white/10" aria-hidden />
               <MarkControls photo={photo} />
               <span className="mx-1 h-6 w-px bg-white/10" aria-hidden />
+              <button
+                type="button"
+                aria-pressed={clipping}
+                aria-label={t('loupe.clipping')}
+                aria-keyshortcuts="J"
+                title={`${t('loupe.clipping')} (J)`}
+                onClick={toggleClipping}
+                className={cn('focus-ring flex size-9 items-center justify-center rounded-full', clipping ? 'bg-white text-[#141414]' : 'text-white/70 hover:bg-white/10 hover:text-white')}
+              >
+                <Contrast className="size-4" />
+              </button>
               <button
                 type="button"
                 aria-pressed={zoom.active}
