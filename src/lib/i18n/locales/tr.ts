@@ -113,6 +113,7 @@ export const tr: Catalogue<typeof fr> = {
     back: 'Projelere dön',
   },
   review: {
+    folderUnavailable: "Kaynak klas\u00f6re eri\u015filemiyor. S\u00fcr\u00fcc\u00fcy\u00fc yeniden ba\u011flay\u0131n veya klas\u00f6r konumunu kontrol edin.",
     chips: {
       all: 'Tümü',
     },

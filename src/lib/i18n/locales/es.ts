@@ -108,6 +108,7 @@ export const es: Catalogue<typeof fr> = {
     back: 'Volver a los proyectos',
   },
   review: {
+    folderUnavailable: "Carpeta de origen no disponible. Vuelve a conectar la unidad o comprueba la ubicaci\u00f3n.",
     chips: { all: 'Todas' },
     backToProjects: 'Proyectos',
     tabs: {

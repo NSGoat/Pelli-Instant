@@ -108,6 +108,7 @@ export const en: Catalogue<typeof fr> = {
     back: 'Back to projects',
   },
   review: {
+    folderUnavailable: "Source folder unavailable. Reconnect the drive or check the folder location.",
     chips: { all: 'All' },
     backToProjects: 'Projects',
     tabs: {
