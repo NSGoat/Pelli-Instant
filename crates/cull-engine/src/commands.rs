@@ -135,6 +135,11 @@ pub fn dispatch(engine: &Arc<Engine>, host: &dyn Host, command: &str, args: &Val
             let patch: SettingsPatch = arg(args, "patch")?;
             ok(engine.set_settings(patch)?)
         }
+        #[cfg(target_os = "macos")]
+        "clear_raw_previews" => {
+            engine.clear_raw_previews(&arg::<String>(args, "projectId")?)?;
+            Ok(Value::Null)
+        }
         "clear_cache" => {
             engine.clear_cache()?;
             ok(engine.get_settings())
@@ -195,6 +200,7 @@ pub fn dispatch(engine: &Arc<Engine>, host: &dyn Host, command: &str, args: &Val
         "telemetry_preview" => ok(engine.telemetry_preview()),
 
         "pick_folder" => ok(host.pick_folder().map(|p| p.to_string_lossy().into_owned())),
+        "project_folder_available" => ok(engine.project_folder_available(&arg::<String>(args, "projectId")?)?),
         "list_projects" => {
             let projects = engine.list_projects()?;
             for p in &projects {
@@ -242,7 +248,15 @@ pub fn dispatch(engine: &Arc<Engine>, host: &dyn Host, command: &str, args: &Val
             ok(engine.set_marks(&arg::<String>(args, "projectId")?, &ids, patch)?)
         }
         "large_preview" => {
-            ok(engine.large_preview(&arg::<String>(args, "projectId")?, &arg::<String>(args, "photoId")?)?)
+            let project_id = arg::<String>(args, "projectId")?;
+            let photo_id = arg::<String>(args, "photoId")?;
+            #[cfg(target_os = "macos")]
+            if arg::<Option<bool>>(args, "appleRaw")?.unwrap_or(false) {
+                let cached_only = arg::<Option<bool>>(args, "cachedOnly")?.unwrap_or(false);
+                let refresh = arg::<Option<bool>>(args, "refresh")?.unwrap_or(false);
+                return ok(engine.apple_raw_preview(&project_id, &photo_id, cached_only, refresh)?);
+            }
+            ok(engine.large_preview(&project_id, &photo_id)?)
         }
         "search" => ok(engine.search(&arg::<String>(args, "projectId")?, &arg::<String>(args, "query")?)?),
         "stats_overview" => ok(engine.stats_overview()?),

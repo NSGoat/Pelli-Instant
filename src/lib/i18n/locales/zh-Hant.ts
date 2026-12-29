@@ -113,6 +113,7 @@ export const zhHant: Catalogue<typeof fr> = {
     back: '返回專案',
   },
   review: {
+    folderUnavailable: "\u7121\u6cd5\u5b58\u53d6\u4f86\u6e90\u8cc7\u6599\u593e\u3002\u8acb\u91cd\u65b0\u9023\u63a5\u78c1\u789f\u6a5f\u6216\u6aa2\u67e5\u8cc7\u6599\u593e\u4f4d\u7f6e\u3002",
     chips: {
       all: '全部',
     },
@@ -249,6 +250,9 @@ export const zhHant: Catalogue<typeof fr> = {
     failed: '無法儲存標記，請再試一次。',
   },
   loupe: {
+    rawToggle: "切換 JPEG / RAW",
+    rawLoading: "正在顯影 Apple RAW…",
+    rawUnavailable: "RAW 無法使用。顯示相機 JPEG。",
     backToGrid: '返回格狀檢視',
     position: '{index} / {total}',
     fit: '符合視窗',
@@ -360,6 +364,8 @@ export const zhHant: Catalogue<typeof fr> = {
     compareHint: '想比較任意照片：先選取（{mod}+按一下），再按 C。',
   },
   export: {
+    clearRaw: "匯出後清除此專案的 RAW 預覽快取",
+    clearRawFailed: "無法清除部分 RAW 預覽",
     title: '匯出挑片結果',
     cards: {
       xmp: 'Lightroom 星等與標籤',
@@ -544,11 +550,13 @@ export const zhHant: Catalogue<typeof fr> = {
       autoAdvanceHint: '留用（↑ 或 P）、排除（↓ 或 X）、星等與標籤會跳到下一張照片。',
     },
     cache: {
+      rawLimit: "RAW 預覽快取上限",
+      rawHint: "適用於所有專案。優先刪除最久未檢視的預覽。最少 100 MB。",
       location: '位置',
-      size: '已用空間',
-      clear: '清除快取',
+      size: '應用程式快取總量',
+      clear: '清除應用程式快取',
       clearHint: '下次開啟專案時會重新產生預覽。你的照片不會被更動。',
-      cleared: '已清除快取',
+      cleared: '應用程式快取已清除',
     },
     privacy: {
       telemetry: '分享使用統計',

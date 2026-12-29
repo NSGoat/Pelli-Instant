@@ -54,7 +54,7 @@ export function MarkControls({ photo }: { photo: PhotoView }) {
           type="button"
           aria-keyshortcuts="S"
           title={`${t('marks.chooseHint')} (S)`}
-          onClick={() => void choose({ id: photo.id, advance: false })}
+          onClick={(event) => event.shiftKey ? void mark({ flag: 'pick' }, { ids, advance: false }) : void choose({ id: photo.id, advance: false })}
           className={cn(pill, 'animate-fade-in bg-[#5840f0]/25 text-[#ddd7ff] hover:bg-[#5840f0]/40 hover:text-white')}
         >
           <Crown className="size-4" strokeWidth={2.2} />

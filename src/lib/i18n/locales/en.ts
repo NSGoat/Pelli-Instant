@@ -108,6 +108,7 @@ export const en: Catalogue<typeof fr> = {
     back: 'Back to projects',
   },
   review: {
+    folderUnavailable: "Source folder unavailable. Reconnect the drive or check the folder location.",
     chips: { all: 'All' },
     backToProjects: 'Projects',
     tabs: {
@@ -242,6 +243,9 @@ export const en: Catalogue<typeof fr> = {
     failed: 'Could not save the mark. Please try again.',
   },
   loupe: {
+    rawToggle: 'Toggle JPEG preview / RAW render',
+    rawLoading: 'Rendering Apple RAW…',
+    rawUnavailable: 'RAW unavailable. Showing the camera JPEG.',
     backToGrid: 'Back to grid',
     position: '{index} of {total}',
     fit: 'Fit',
@@ -353,6 +357,8 @@ export const en: Catalogue<typeof fr> = {
     compareHint: 'To compare any photos: select them ({mod}-click), then press C.',
   },
   export: {
+    clearRaw: 'Clear this project’s RAW preview cache after export',
+    clearRawFailed: 'Couldn’t clear all RAW previews',
     title: 'Export the cull',
     cards: {
       xmp: 'Ratings for Lightroom',
@@ -532,8 +538,10 @@ export const en: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Location',
-      size: 'Space used',
-      clear: 'Clear cache',
+      size: 'Total app cache',
+      clear: 'Clear app cache',
+      rawLimit: 'RAW preview cache limit',
+      rawHint: 'Applies only to rendered RAW previews across all projects. The least recently viewed are removed first. Minimum 100 MB.',
       clearHint: 'Previews will be regenerated next time projects are opened. Your photos are not touched.',
       cleared: 'Cache cleared',
     },

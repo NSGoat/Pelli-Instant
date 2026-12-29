@@ -51,6 +51,7 @@ pub struct AppSettings {
     pub telemetry: bool,
     /// The welcome tour is done.
     pub onboarded: bool,
+    pub raw_cache_mb: u32,
     /// Filled when sent to the UI.
     pub cache_dir: String,
     pub cache_size_bytes: u64,
@@ -67,6 +68,7 @@ impl Default for AppSettings {
             cull: CullSettings::default(),
             telemetry: true,
             onboarded: false,
+            raw_cache_mb: 500,
             cache_dir: String::new(),
             cache_size_bytes: 0,
         }
@@ -86,6 +88,7 @@ pub struct SettingsPatch {
     pub cull: Option<CullSettings>,
     pub telemetry: Option<bool>,
     pub onboarded: Option<bool>,
+    pub raw_cache_mb: Option<u32>,
 }
 
 const KEY: &str = "app_settings";
@@ -99,6 +102,7 @@ impl AppSettings {
     pub(crate) fn load(store: &Store, cache_dir: &Path) -> AppSettings {
         let mut s: AppSettings =
             store.kv_get(KEY).ok().flatten().and_then(|json| serde_json::from_str(&json).ok()).unwrap_or_default();
+        s.raw_cache_mb = s.raw_cache_mb.max(100);
         s.cache_dir = cache_dir.to_string_lossy().into_owned();
         s
     }
@@ -167,9 +171,16 @@ impl Engine {
             if let Some(o) = patch.onboarded {
                 s.onboarded = o;
             }
+            if let Some(mb) = patch.raw_cache_mb {
+                s.raw_cache_mb = mb.max(100);
+            }
             let mut stored = s.clone();
             stored.cache_size_bytes = 0;
             self.store.lock().kv_set(KEY, &serde_json::to_string(&stored)?)?;
+        }
+        #[cfg(target_os = "macos")]
+        if patch.raw_cache_mb.is_some() {
+            self.trim_raw_previews();
         }
         if reload_models {
             self.reload_models();
@@ -235,6 +246,7 @@ mod tests {
         })
         .unwrap();
         let obj = old.as_object_mut().unwrap();
+        obj.remove("rawCacheMb");
         obj.remove("telemetry");
         obj.remove("onboarded");
         obj.insert("noAccount".into(), true.into());
@@ -246,6 +258,7 @@ mod tests {
         assert_eq!(s.precision, Precision::Maximum);
         assert!(s.telemetry && !s.onboarded);
         assert_eq!(s.cache_dir, "/cache");
+        assert_eq!(s.raw_cache_mb, 500);
         // Even a partial file keeps what it has.
         store.kv_set(KEY, r#"{"theme":"system"}"#).unwrap();
         let s = AppSettings::load(&store, Path::new("/cache"));

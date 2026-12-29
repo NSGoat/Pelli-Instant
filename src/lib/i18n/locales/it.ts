@@ -108,6 +108,7 @@ export const it: Catalogue<typeof fr> = {
     back: 'Torna ai progetti',
   },
   review: {
+    folderUnavailable: "Cartella di origine non disponibile. Ricollega il disco o verifica il percorso.",
     chips: { all: 'Tutte' },
     backToProjects: 'Progetti',
     tabs: {
@@ -242,6 +243,9 @@ export const it: Catalogue<typeof fr> = {
     failed: 'Impossibile salvare la marcatura. Riprova.',
   },
   loupe: {
+    rawToggle: 'Alterna JPEG / RAW',
+    rawLoading: 'Elaborazione RAW Apple…',
+    rawUnavailable: 'RAW non disponibile. Viene mostrato il JPEG della fotocamera.',
     backToGrid: 'Torna alla griglia',
     position: '{index} di {total}',
     fit: 'Adatta',
@@ -353,6 +357,8 @@ export const it: Catalogue<typeof fr> = {
     compareHint: 'Per confrontare qualsiasi foto: selezionale ({mod}-clic), poi premi C.',
   },
   export: {
+    clearRaw: 'Svuota la cache delle anteprime RAW del progetto dopo l’esportazione',
+    clearRawFailed: 'Impossibile eliminare tutte le anteprime RAW',
     title: 'Esporta la selezione',
     cards: {
       xmp: 'Valutazioni per Lightroom',
@@ -532,8 +538,10 @@ export const it: Catalogue<typeof fr> = {
     },
     cache: {
       location: 'Posizione',
-      size: 'Spazio occupato',
-      clear: 'Svuota la cache',
+      size: 'Cache totale dell’app',
+      clear: 'Svuota tutta la cache',
+      rawLimit: 'Limite cache anteprime RAW',
+      rawHint: 'Condiviso tra i progetti. Le anteprime visualizzate meno di recente vengono rimosse per prime. Minimo 100 MB.',
       clearHint: 'Le anteprime verranno rigenerate alla prossima apertura dei progetti. Le tue foto non vengono toccate.',
       cleared: 'Cache svuotata',
     },

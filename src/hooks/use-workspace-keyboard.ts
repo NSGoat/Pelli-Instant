@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { PhotoView } from '@/lib/contract'
+import { supportsRawPreview } from './use-raw-preview'
 import { isTypingTarget, leftToControl, resolveShortcut, type KeyTarget, type ShortcutAction } from '@/lib/review/keyboard'
 import { mainFace, nextFraming } from '@/lib/review/close-up'
 import { useAppStore } from '@/store/app-store'
@@ -27,11 +28,6 @@ export function zoomTarget(photoId: string | null): { x: number; y: number } {
   return face ? { x: face.bbox.x + face.bbox.w / 2, y: face.bbox.y + face.bbox.h * 0.45 } : { x: 0.5, y: 0.5 }
 }
 
-/**
- * Choose (1–4) in the compare view, the same rule as S: keeps that photo,
- * rejects the others shown on this page and the other selected photos of the
- * comparison; to-review photos of other pages, never seen, don't move.
- */
 export function pickCompareWinner(index: number): void {
   const ws = useWorkspaceStore.getState()
   const page = ws.compareIds.slice(ws.comparePage * COMPARE_PAGE_SIZE, ws.comparePage * COMPARE_PAGE_SIZE + COMPARE_PAGE_SIZE)
@@ -39,6 +35,14 @@ export function pickCompareWinner(index: number): void {
   if (!winner) return
   void useReviewStore.getState().choose({ id: winner, seen: page, pool: ws.compareIds, advance: false })
   ws.closeOverlay()
+}
+
+export function toggleCompareKeep(index: number): void {
+  const ws = useWorkspaceStore.getState()
+  const id = ws.compareIds[ws.comparePage * COMPARE_PAGE_SIZE + index]
+  const review = useReviewStore.getState()
+  const photo = id ? review.photos[id] : undefined
+  if (photo) void review.mark({ flag: photo.mark.flag === 'pick' ? 'none' : 'pick' }, { ids: [id], advance: false })
 }
 
 /** Face shown in the loupe's close-up: the one picked on this photo, else the main one; -1 without faces. */
@@ -113,6 +117,9 @@ function run(action: ShortcutAction): void {
     case 'export':
       app.openDialog('export')
       break
+    case 'toggleRaw':
+      ws.toggleRawPreview()
+      break
     case 'zoom':
       if (ws.mode === 'grid') {
         if (!review.focusId) break
@@ -154,6 +161,12 @@ function run(action: ShortcutAction): void {
 /** Global keyboard of the review workspace (Lightroom/Photo Mechanic keys). */
 export function useWorkspaceKeyboard(): void {
   useEffect(() => {
+    const held = new Map<string, { index: number; id: string; marked: boolean }>()
+    const numberKey = (e: KeyboardEvent) => /^(?:Digit|Numpad)([1-4])$/.exec(e.code)?.[1] ?? (/^[1-4]$/.test(e.key) ? e.key : null)
+    const comparedId = (index: number) => {
+      const ws = useWorkspaceStore.getState()
+      return ws.mode === 'compare' ? ws.compareIds[ws.comparePage * COMPARE_PAGE_SIZE + index] : undefined
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing) return
       const app = useAppStore.getState()
@@ -172,12 +185,61 @@ export function useWorkspaceKeyboard(): void {
       }
       if (isTypingTarget(e.target) || leftToControl(e.key, e.target as KeyTarget | null)) return
       if (document.querySelector('[data-slot="base"][role="dialog"], [role="menu"]')) return
-      const action = resolveShortcut(e, useWorkspaceStore.getState().mode)
+      const ws = useWorkspaceStore.getState()
+      if (ws.mode === 'compare' && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        const digit = numberKey(e)
+        if (digit) {
+          const index = Number(digit) - 1
+          const id = comparedId(index)
+          if (id) {
+            e.preventDefault()
+            const key = e.code || digit
+            if (!e.repeat && !held.has(key)) {
+              for (const previous of held.values()) previous.marked = true
+              held.set(key, { index, id, marked: held.size > 0 })
+            }
+            return
+          }
+        }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          const current = [...held.values()].at(-1)
+          if (current && comparedId(current.index) === current.id) {
+            e.preventDefault()
+            current.marked = true
+            if (!e.repeat) void useReviewStore.getState().mark({ flag: e.key === 'ArrowUp' ? 'pick' : 'reject' }, { ids: [current.id], advance: false })
+            return
+          }
+        }
+      }
+      const action = resolveShortcut(e, ws.mode)
       if (!action) return
+      if (action.type === 'toggleRaw') {
+        const { photos, focusId } = useReviewStore.getState()
+        if (e.repeat || !focusId || photos[focusId]?.kind !== 'raw' || !supportsRawPreview()) return
+      }
       e.preventDefault()
       run(action)
     }
+    const onKeyUp = (e: KeyboardEvent) => {
+      const digit = numberKey(e)
+      if (!digit) return
+      const key = e.code || digit
+      const current = held.get(key)
+      if (!current) return
+      held.delete(key)
+      const app = useAppStore.getState()
+      if (!current.marked && !app.dialog && !app.openError && app.screen === 'workspace' && comparedId(current.index) === current.id && !document.querySelector('[data-slot="base"][role="dialog"], [role="menu"]')) {
+        pickCompareWinner(current.index)
+      }
+    }
+    const cancelHeld = () => held.clear()
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('blur', cancelHeld)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('blur', cancelHeld)
+    }
   }, [])
 }

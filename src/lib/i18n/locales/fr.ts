@@ -106,6 +106,7 @@ export const fr = {
     back: 'Retour aux projets',
   },
   review: {
+    folderUnavailable: "Dossier source inaccessible. Rebranchez le disque ou v\u00e9rifiez l\u2019emplacement du dossier.",
     chips: { all: 'Toutes' },
     backToProjects: 'Projets',
     tabs: {
@@ -240,6 +241,9 @@ export const fr = {
     failed: 'Impossible d’enregistrer le marquage. Réessayez.',
   },
   loupe: {
+    rawToggle: 'Basculer JPEG / RAW',
+    rawLoading: 'Développement du RAW Apple…',
+    rawUnavailable: 'RAW indisponible. Affichage du JPEG du boîtier.',
     backToGrid: 'Retour à la grille',
     position: '{index} sur {total}',
     fit: 'Ajuster',
@@ -351,6 +355,8 @@ export const fr = {
     compareHint: 'Pour comparer n’importe quelles photos : sélectionnez-les ({mod}-clic), puis appuyez sur C.',
   },
   export: {
+    clearRaw: 'Vider le cache des aperçus RAW du projet après l’export',
+    clearRawFailed: 'Certains aperçus RAW n’ont pas pu être effacés',
     title: 'Exporter le tri',
     cards: {
       xmp: 'Notes pour Lightroom',
@@ -530,8 +536,10 @@ export const fr = {
     },
     cache: {
       location: 'Emplacement',
-      size: 'Espace utilisé',
-      clear: 'Vider le cache',
+      size: 'Cache total de l’application',
+      clear: 'Vider tout le cache',
+      rawLimit: 'Limite du cache des aperçus RAW',
+      rawHint: 'Commune à tous les projets. Les aperçus consultés le moins récemment sont supprimés en premier. Minimum 100 Mo.',
       clearHint: 'Les aperçus seront régénérés à la prochaine ouverture des projets. Vos photos ne sont pas touchées.',
       cleared: 'Cache vidé',
     },

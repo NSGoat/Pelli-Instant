@@ -17,6 +17,7 @@ export interface ExportContext {
   rejectsFolder: string
   /** XMP sidecars were asked for (the Lightroom hint) */
   xmp: boolean
+  clearRaw?: boolean
 }
 
 interface ExportState {
@@ -46,7 +47,7 @@ interface ExportState {
   pollSignIn: () => Promise<void>
   cancelSignIn: () => Promise<void>
   onUploadProgress: (progress: UploadProgress) => void
-  onUploadDone: (report: UploadReport & { projectId: string }) => void
+  onUploadDone: (report: UploadReport & { projectId: string }) => Promise<void>
   onUploadError: (event: { projectId: string; code: string; message: string }) => void
 }
 
@@ -71,6 +72,15 @@ export function uploadErrorText(code: string | null, message: string | null): st
   return t('export.uploadError', { message: message || code || '' })
 }
 
+async function clearAfterExport(projectId: string, context: ExportContext | null, report: ExportReport | null) {
+  if (!context?.clearRaw || report?.errors.length !== 0) return
+  try {
+    await api().clearRawPreviews(projectId)
+  } catch {
+    notify({ title: t('export.clearRawFailed'), tone: 'warning' })
+  }
+}
+
 /** Back to the dialog, to see how the upload went. */
 function showReport() {
   useExportStore.getState().show()
@@ -93,6 +103,7 @@ export const useExportStore = create<ExportState>((set, get) => ({
         set({ phase: 'uploading', upload: null })
         await api().uploadToPelli(projectId, upload)
       } else {
+        await clearAfterExport(projectId, context, report)
         set({ phase: 'done' })
         playSound('exportDone')
       }
@@ -158,7 +169,9 @@ export const useExportStore = create<ExportState>((set, get) => ({
     set({ upload: progress })
   },
 
-  onUploadDone: (report) => {
+  onUploadDone: async (report) => {
+    if (report.projectId !== get().projectId || get().phase !== 'uploading') return
+    if (report.failed === 0) await clearAfterExport(report.projectId, get().context, get().report)
     if (report.projectId !== get().projectId || get().phase !== 'uploading') return
     set({ phase: 'done', uploadReport: report })
     playSound('exportDone')

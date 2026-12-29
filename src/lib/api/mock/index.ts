@@ -845,10 +845,12 @@ export function createMockApi(options: MockOptions = {}): CullApi {
             cull: settings.cull,
             telemetry: settings.telemetry,
             onboarded: settings.onboarded,
+            rawCacheMb: settings.rawCacheMb,
           }),
         )
         return { ...settings }
       }, 30),
+    clearRawPreviews: async () => {},
     clearCache: () =>
       respond(() => {
         settings = { ...settings, cacheSizeBytes: 0 }
@@ -982,6 +984,7 @@ export function createMockApi(options: MockOptions = {}): CullApi {
     advisorChatCancel: () => respond(() => advisor.chatCancel(), 10),
 
     pickFolder: () => respond(NEW_FOLDER.rootPath, 350),
+    projectFolderAvailable: async () => true,
     listProjects: async () => {
       await wait(latency)
       const list = [...projects.values()].sort((a, b) => b.lastOpenedAt - a.lastOpenedAt)

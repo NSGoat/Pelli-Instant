@@ -1,10 +1,10 @@
 import { Button } from '@heroui/react'
-import { Award, ChevronLeft, ChevronRight, ImageIcon, LayoutGrid, Link2 } from 'lucide-react'
+import { Award, Check, ChevronLeft, ChevronRight, ImageIcon, LayoutGrid, Link2 } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { ZoomableImage } from '@/components/loupe/ZoomableImage'
 import { DecisionDot, DECISION_TEXT } from '@/components/ui/Decision'
 import { ReasonIcon } from '@/components/ui/ReasonIcon'
-import { pickCompareWinner } from '@/hooks/use-workspace-keyboard'
+import { pickCompareWinner, toggleCompareKeep } from '@/hooks/use-workspace-keyboard'
 import { useLargePreview } from '@/hooks/use-large-preview'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
@@ -52,8 +52,21 @@ const Pane = memo(function Pane({ id, index, best }: { id: string; index: number
           ))}
         </div>
         {photo.assessment && <span className="tabular w-8 text-right text-sm font-semibold text-foreground">{formatNumber(Math.round(photo.assessment.score))}</span>}
-        <Button size="sm" variant="flat" radius="lg" className="h-7 min-w-0 px-2.5 text-xs font-semibold" onPress={() => pickCompareWinner(index)} title={t('compare.pickKey', { key: index + 1 })}>
-          {t('compare.pick')}
+        <Button
+          size="sm"
+          variant={photo.mark.flag === 'pick' ? 'solid' : 'flat'}
+          color={photo.mark.flag === 'pick' ? 'success' : 'default'}
+          radius="lg"
+          className="h-7 min-w-0 gap-1 px-2.5 text-xs font-semibold"
+          aria-pressed={photo.mark.flag === 'pick'}
+          onPress={() => toggleCompareKeep(index)}
+        >
+          <Check className="size-3.5" aria-hidden />
+          {t('marks.pick')}
+          <kbd className="font-sans text-[10px] opacity-60">{index + 1} ↑</kbd>
+        </Button>
+        <Button size="sm" variant="flat" radius="lg" className="h-7 min-w-0 gap-1 px-2.5 text-xs font-semibold" onPress={(event) => event.shiftKey ? toggleCompareKeep(index) : pickCompareWinner(index)} title={t('marks.chooseHint')}>
+          {t('marks.choose')}
           <kbd className="font-sans text-[10px] opacity-60">{index + 1}</kbd>
         </Button>
       </div>
@@ -61,7 +74,7 @@ const Pane = memo(function Pane({ id, index, best }: { id: string; index: number
   )
 })
 
-/** 2–4 photos side by side with synced zoom/pan; one key picks the winner. */
+/** 2–4 photos side by side with synced zoom/pan. */
 export function CompareView() {
   const t = useT()
   const ids = useWorkspaceStore((s) => s.compareIds)
@@ -96,7 +109,7 @@ export function CompareView() {
           <Link2 className="size-3.5" aria-hidden />
           {t('compare.syncedZoom')}
         </span>
-        <p className="mx-auto hidden text-xs text-default-400 lg:block">{t('compare.hint')}</p>
+        <p className="mx-auto hidden text-xs text-default-400 lg:block">{`1–4: ${t('marks.choose')} · 1–4 + ↑: ${t('marks.pick')} · 1–4 + ↓: ${t('marks.reject')} · ← → · Z · Esc`}</p>
         {pages > 1 && (
           <div className="flex items-center gap-1">
             <Button isIconOnly size="sm" variant="light" radius="lg" className="h-8 w-8 min-w-8" aria-label={t('compare.previousPage')} isDisabled={page === 0} onPress={() => setPage(page - 1)}>

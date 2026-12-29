@@ -735,6 +735,7 @@ export interface AppSettings {
   telemetry: boolean
   /** the welcome was finished once (first launch); default false */
   onboarded: boolean
+  rawCacheMb: number
   cacheDir: string
   cacheSizeBytes: number
 }
@@ -748,6 +749,7 @@ export interface CullApi {
   getSettings(): Promise<AppSettings>
   setSettings(patch: Partial<Omit<AppSettings, 'cacheDir' | 'cacheSizeBytes'>>): Promise<AppSettings>
   clearCache(): Promise<AppSettings>
+  clearRawPreviews(projectId: string): Promise<void>
 
   /** optional Pelli account (a Pro or Ultra plan includes Plus) */
   authStatus(): Promise<AuthState>
@@ -812,6 +814,7 @@ export interface CullApi {
 
   /** native folder picker; null when cancelled */
   pickFolder(): Promise<string | null>
+  projectFolderAvailable(projectId: string): Promise<boolean>
   listProjects(): Promise<ProjectSummary[]>
   /** scan the folder (creating the project or reusing the existing one) */
   openFolder(path: string, recursive: boolean): Promise<ProjectSummary>
@@ -826,8 +829,8 @@ export interface CullApi {
   recompute(projectId: string, settings: CullSettings): Promise<ProjectData>
 
   setMarks(projectId: string, photoIds: string[], patch: Partial<UserMark>): Promise<PhotoView[]>
-  /** large (2560 px) preview URL, generated on demand */
-  largePreview(projectId: string, photoId: string): Promise<string>
+  /** Camera by default. On macOS, 'cached' returns an existing RAW URL or an empty string without rendering. */
+  largePreview(projectId: string, photoId: string, appleRaw?: boolean | 'cached' | 'refresh'): Promise<string>
   /** AI search, part of Plus: error `plusRequired` without it */
   search(projectId: string, query: string): Promise<SearchHit[]>
   /** statistics across every shoot, computed on this computer; `detail` only with Plus */
@@ -935,6 +938,7 @@ export const COMMANDS = {
   getSettings: 'get_settings',
   setSettings: 'set_settings',
   clearCache: 'clear_cache',
+  clearRawPreviews: 'clear_raw_previews',
   authStatus: 'auth_status',
   authStart: 'auth_start',
   authPoll: 'auth_poll',
@@ -958,6 +962,7 @@ export const COMMANDS = {
   advisorChat: 'advisor_chat',
   advisorChatCancel: 'advisor_chat_cancel',
   pickFolder: 'pick_folder',
+  projectFolderAvailable: 'project_folder_available',
   listProjects: 'list_projects',
   openFolder: 'open_folder',
   removeProject: 'remove_project',

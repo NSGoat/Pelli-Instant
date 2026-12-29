@@ -113,6 +113,7 @@ export const fi: Catalogue<typeof fr> = {
     back: 'Takaisin projekteihin',
   },
   review: {
+    folderUnavailable: "L\u00e4hdekansio ei ole k\u00e4ytett\u00e4viss\u00e4. Liit\u00e4 asema uudelleen tai tarkista kansion sijainti.",
     chips: {
       all: 'Kaikki',
     },
@@ -249,6 +250,9 @@ export const fi: Catalogue<typeof fr> = {
     failed: 'Merkintää ei voitu tallentaa. Yritä uudelleen.',
   },
   loupe: {
+    rawToggle: "Vaihda JPEG / RAW",
+    rawLoading: "Käsitellään Apple RAW -kuvaa…",
+    rawUnavailable: "RAW ei ole saatavilla. Näytetään kameran JPEG.",
     backToGrid: 'Takaisin ruudukkoon',
     position: '{index} / {total}',
     fit: 'Sovita',
@@ -360,6 +364,8 @@ export const fi: Catalogue<typeof fr> = {
     compareHint: 'Voit vertailla mitä tahansa kuvia: valitse ne ({mod}-napsautus) ja paina C.',
   },
   export: {
+    clearRaw: "Tyhjennä projektin RAW-välimuisti viennin jälkeen",
+    clearRawFailed: "Kaikkia RAW-esikatseluja ei voitu poistaa",
     title: 'Vie lajittelu',
     cards: {
       xmp: 'Luokitukset Lightroomiin',
@@ -544,11 +550,13 @@ export const fi: Catalogue<typeof fr> = {
       autoAdvanceHint: 'Säilytä (↑ tai P), hylkää (↓ tai X), tähdet ja värimerkit siirtävät seuraavaan kuvaan.',
     },
     cache: {
+      rawLimit: "RAW-välimuistin raja",
+      rawHint: "Koskee kaikkia projekteja. Vanhimmat katsellut esikatselut poistetaan ensin. Vähintään 100 MB.",
       location: 'Sijainti',
-      size: 'Käytetty tila',
-      clear: 'Tyhjennä välimuisti',
+      size: 'Sovelluksen koko välimuisti',
+      clear: 'Tyhjennä sovelluksen välimuisti',
       clearHint: 'Esikatselut luodaan uudelleen, kun projektit seuraavan kerran avataan. Kuviisi ei kosketa.',
-      cleared: 'Välimuisti tyhjennetty',
+      cleared: 'Sovelluksen välimuisti tyhjennetty',
     },
     privacy: {
       telemetry: 'Jaa käyttötilastoja',
