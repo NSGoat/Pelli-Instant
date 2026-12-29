@@ -20,11 +20,19 @@ export function compareCandidates(): string[] {
   return review.visibleIds.slice(index, index + 2)
 }
 
-/** Zoom target of the loupe: the sharpest face, else the centre. */
+/** Zoom target of the loupe: explicit selection, then highest sharpness, then centre. */
 export function zoomTarget(photoId: string | null): { x: number; y: number } {
   const photo = photoId ? useReviewStore.getState().photos[photoId] : undefined
-  const face = photo?.faces[mainFace(photo.faces)]
-  return face ? { x: face.bbox.x + face.bbox.w / 2, y: face.bbox.y + face.bbox.h * 0.45 } : { x: 0.5, y: 0.5 }
+  const picked = useWorkspaceStore.getState().closeUpFace
+  let face = picked && picked.photoId === photoId ? photo?.faces[picked.index] : undefined
+  if (!face) {
+    for (const candidate of photo?.faces ?? []) {
+      if (candidate.sharpness !== null && candidate.sharpness > (face?.sharpness ?? -Infinity)) {
+        face = candidate
+      }
+    }
+  }
+  return face ? { x: face.bbox.x + face.bbox.w / 2, y: face.bbox.y + face.bbox.h / 2 } : { x: 0.5, y: 0.5 }
 }
 
 /**

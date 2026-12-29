@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { DEFAULT_SETTINGS, type CullApi } from '@/lib/contract'
 import { setApi } from '@/lib/api'
 import { createMockApi } from '@/lib/api/mock'
-import { pickCompareWinner } from '@/hooks/use-workspace-keyboard'
+import { pickCompareWinner, zoomTarget } from '@/hooks/use-workspace-keyboard'
 import { setNotifier, type ToastInput } from '@/lib/notify'
 import { burstFrames, groupOrder } from '@/lib/review/view'
 import { usePrefsStore } from './prefs-store'
@@ -312,4 +312,26 @@ describe('review store', () => {
     expect(useReviewStore.getState().photos[id].thumbUrl).toBe('blob:thumb')
     expect(useReviewStore.getState().filters.tab).toBe('rejected')
   })
+})
+
+it('zooms to the picked face, then the sharpest measured face, then the centre', async () => {
+  const { data } = await setup()
+  const photo = data.photos.find((p) => p.faces.length > 0)!
+  const large = { ...photo.faces[0], sharpness: 0.6, bbox: { x: 0, y: 0, w: 0.5, h: 0.5 } }
+  const sharp = { ...large, sharpness: 0.9, bbox: { x: 0.75, y: 0.5, w: 0.25, h: 0.25 } }
+  const setFaces = (faces: typeof photo.faces) =>
+    useReviewStore.setState((s) => ({ photos: { ...s.photos, [photo.id]: { ...photo, faces } } }))
+  const ws = useWorkspaceStore.getState()
+  ws.reset()
+  setFaces([large, sharp])
+  expect(zoomTarget(photo.id)).toEqual({ x: 0.875, y: 0.625 })
+  ws.setCloseUpFace(photo.id, 0)
+  expect(zoomTarget(photo.id)).toEqual({ x: 0.25, y: 0.25 })
+  ws.setCloseUpFace('another-photo', 0)
+  expect(zoomTarget(photo.id)).toEqual({ x: 0.875, y: 0.625 })
+  setFaces([{ ...large, sharpness: null }])
+  expect(zoomTarget(photo.id)).toEqual({ x: 0.5, y: 0.5 })
+  setFaces([])
+  expect(zoomTarget(photo.id)).toEqual({ x: 0.5, y: 0.5 })
+  ws.reset()
 })
